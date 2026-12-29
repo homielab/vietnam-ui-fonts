@@ -11,6 +11,7 @@ Nine weights from Thin to Black, upright and italic, as variable and static font
 - The `:be:` ligature, which drew a company logo, is gone.
 - Tabular figures (`font-variant-numeric: tabular-nums`), so numbers line up in tables and don't jump when they change.
 - The acute accent of italic `ĺ` is back at its place, next to the letter.
+- `¤`, the dashes and the comma accents now lean in the italic at every weight.
 
 Everything else, letter shapes and spacing included, stays as it was drawn.
 
