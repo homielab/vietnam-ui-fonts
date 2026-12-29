@@ -7,5 +7,5 @@
 - Numbers line up in tables and stop jumping when they change, with `font-variant-numeric: tabular-nums`.
 - The accent of italic `ĺ` no longer floats far above the letter.
 - Italic `¤`, dashes and comma accents now lean like the letters.
-- New characters: `ǎ ǐ ǒ ǔ` and the other pinyin vowels, `Ω Δ π ∑ √ ∞`, arrows, `✓`, `′ ″`, `₿` and `№`.
+- New characters: `ǎ ǐ ǒ ǔ` and the other pinyin vowels, `Ω Δ μ π τ φ ω ∑ √ ∞`, arrows, `✓`, `′ ″`, `₿` and `№`.
 - A web package, `@homielab/vietnam-ui-sans`: one import, about 50 KB for a page in Vietnamese or English.

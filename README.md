@@ -36,7 +36,7 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 - Tabular figures (`font-variant-numeric: tabular-nums`), so numbers line up in tables and don't jump when they change.
 - The acute accent of italic `ĺ` is back at its place, next to the letter.
 - `¤`, the dashes and the comma accents now lean in the italic at every weight.
-- New characters: `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `Ω Δ π ∑ √ ∞`, `← ↑ → ↓ ↔`, `✓`, `′ ″`, `₿`, `№` and the non-breaking hyphen.
+- New characters: `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `Ω Δ μ π τ φ ω ∑ √ ∞`, `← ↑ → ↓ ↔`, `✓`, `′ ″`, `₿`, `№` and the non-breaking hyphen.
 
 Everything else, letter shapes and spacing included, stays as it was drawn.
 
