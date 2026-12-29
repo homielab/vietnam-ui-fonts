@@ -4,6 +4,9 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Fixed:** with `ss02` on, `ł` no longer touches the letter after it, as in `żółty` and `łza`.
+- **Fixed:** in the ExtraLight weight, `ąj`, `Ęj`, `ųj` and `Tī` no longer touch.
+
 ## [1.1.1] - 2026-12-29
 
 - **Fixed:** accented letters of 12 more languages no longer touch the character beside them: `ąj`, `ľk`, `ď”`, `ï)`, `Yï`.

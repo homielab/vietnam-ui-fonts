@@ -116422,7 +116422,7 @@ nodes = (
 );
 }
 );
-width = 262;
+width = 361;
 },
 {
 anchors = (
@@ -116473,7 +116473,7 @@ nodes = (
 );
 }
 );
-width = 330;
+width = 419;
 },
 {
 anchors = (
@@ -121286,14 +121286,14 @@ ydieresis = {
 idieresis = 0;
 };
 Aogonek = {
-j = 0;
-y = -25;
+j = 34;
+y = -20;
 };
 aogonek = {
-j = 0;
+j = 17;
 };
 aogonek.ss01 = {
-j = 0;
+j = 14;
 };
 dcaron = {
 b = 0;
@@ -121321,7 +121321,7 @@ yacute = 0;
 zcaron = 0;
 };
 Eogonek = {
-j = 0;
+j = 15;
 };
 Imacron = {
 Icaron = 11;
@@ -121339,10 +121339,10 @@ quotedblright = 0;
 quoteright = 0;
 };
 Iogonek = {
-j = 0;
+j = 9;
 };
 iogonek = {
-j = 0;
+j = 8;
 };
 lcommaaccent = {
 j = 0;
@@ -121396,7 +121396,7 @@ parenright = 0;
 rcaron = 0;
 };
 uogonek = {
-j = 0;
+j = 8;
 };
 Ydieresis = {
 idieresis = -10;

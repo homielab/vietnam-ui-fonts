@@ -68,7 +68,7 @@ def tight_pairs(font, weight, pairs=PAIRS, gap=GAP, **features) -> dict[str, flo
     return found
 
 
-@pytest.mark.parametrize("weight", [100, 400, 550, 700, 900])
+@pytest.mark.parametrize("weight", [100, 200, 400, 550, 700, 900])
 @pytest.mark.parametrize("path", VARIABLE, ids=lambda path: path.stem)
 def test_accents_keep_clear_of_the_next_character(path, weight):
     assert tight_pairs(load(path), weight) == {}
@@ -92,12 +92,14 @@ def language_pairs(alphabet: str) -> list[str]:
     return sorted(pairs)
 
 
-@pytest.mark.parametrize("weight", [100, 400, 700, 900])
+@pytest.mark.parametrize("weight", [100, 200, 400, 700, 900])
 @pytest.mark.parametrize("path", VARIABLE, ids=lambda path: path.stem)
 @pytest.mark.parametrize("language", ALPHABETS)
 def test_other_languages_keep_clear_too(language, path, weight):
-    pairs = language_pairs(ALPHABETS[language])
-    assert tight_pairs(load(path), weight, pairs) == {}
+    font, pairs = load(path), language_pairs(ALPHABETS[language])
+    assert tight_pairs(font, weight, pairs) == {}
+    apart = [pair for pair in pairs if font.names(pair, ss02=True) != font.names(pair)]
+    assert tight_pairs(font, weight, apart, ss02=True) == {}
 
 
 @pytest.mark.parametrize("weight", [100, 400, 700, 900])
