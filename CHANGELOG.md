@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
 - **Added:** stylistic set `ss02`, where `I l 0 6 9` are easy to tell apart, and a slashed zero (`zero`).
 - **Added:** keyboard keys `⌘ ⇧ ⌥ ⌃ ⌫ ↵`, arrows `↕ ↖ ↗ ↘ ↙`, and `✕ ★ ☆`.
 - **Added:** `Vietnam UI Sans Fallback` in the web package, so text does not jump while the font loads.
