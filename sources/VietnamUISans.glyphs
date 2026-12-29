@@ -146,6 +146,15 @@ name = tnum;
 {
 code = "sub [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf] by [zero one two three four five six seven eight nine];";
 name = pnum;
+},
+{
+code = "sub I by I.ss02;\012sub Iacute by Iacute.ss02;\012sub Icircumflex by Icircumflex.ss02;\012sub Idieresis by Idieresis.ss02;\012sub Idotaccent by Idotaccent.ss02;\012sub Idotbelow by Idotbelow.ss02;\012sub Igrave by Igrave.ss02;\012sub Ihookabove by Ihookabove.ss02;\012sub Imacron by Imacron.ss02;\012sub Iogonek by Iogonek.ss02;\012sub Itilde by Itilde.ss02;\012sub Icaron by Icaron.ss02;\012sub l by l.ss02;\012sub lacute by lacute.ss02;\012sub lcaron by lcaron.ss02;\012sub lslash by lslash.ss02;\012sub lcommaaccent by lcommaaccent.ss02;\012sub six by six.ss02;\012sub six.tf by six.tf.ss02;\012sub nine by nine.ss02;\012sub nine.tf by nine.tf.ss02;\012sub zero by zero.zero;\012sub zero.tf by zero.tf.zero;";
+name = ss02;
+notes = "Name: Easy to tell apart: I l 0 6 9";
+},
+{
+code = "sub zero by zero.zero;\012sub zero.tf by zero.tf.zero;";
+name = zero;
 }
 );
 fontMaster = (
@@ -113417,6 +113426,4226 @@ width = 1010;
 }
 );
 unicode = 03C9;
+},
+{
+glyphname = I.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 740}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{205, 0}";
+},
+{
+name = ogonek;
+position = "{254, 0}";
+},
+{
+name = top;
+position = "{205, 740}";
+},
+{
+name = topleft;
+position = "{101, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 740}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Iacute.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{226, 980}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"290 980 LINE",
+"248 980 LINE",
+"164 828 LINE",
+"198 828 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{268, 991}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"358 1001 LINE",
+"260 1001 LINE",
+"174 821 LINE",
+"255 820 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{315, 1008}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"432 989 LINE",
+"262 989 LINE",
+"185 810 LINE",
+"318 809 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Icircumflex.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{308, 859}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"84 818 LINE",
+"176 942 LINE",
+"268 818 LINE",
+"306 818 LINE",
+"194 970 LINE",
+"158 970 LINE",
+"46 818 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{368, 874}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"140 816 LINE",
+"215 923 LINE",
+"291 816 LINE",
+"377 816 LINE",
+"256 983 LINE",
+"175 983 LINE",
+"54 816 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{454, 890}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"183 799 LINE",
+"251 901 LINE",
+"318 799 LINE",
+"459 799 LINE",
+"324 988 LINE",
+"177 988 LINE",
+"42 799 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Idieresis.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 912}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"265 840 OFFCURVE",
+"281 856 OFFCURVE",
+"281 876 CURVE",
+"281 895 OFFCURVE",
+"265 912 OFFCURVE",
+"245 912 CURVE",
+"225 912 OFFCURVE",
+"210 895 OFFCURVE",
+"210 876 CURVE",
+"210 856 OFFCURVE",
+"225 840 OFFCURVE",
+"245 840 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"126 840 OFFCURVE",
+"142 856 OFFCURVE",
+"142 876 CURVE",
+"142 895 OFFCURVE",
+"126 912 OFFCURVE",
+"106 912 CURVE",
+"86 912 OFFCURVE",
+"70 895 OFFCURVE",
+"70 876 CURVE",
+"70 856 OFFCURVE",
+"86 840 OFFCURVE",
+"106 840 CURVE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{215, 944}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"345 820 OFFCURVE",
+"372 848 OFFCURVE",
+"372 882 CURVE",
+"372 916 OFFCURVE",
+"345 944 OFFCURVE",
+"310 944 CURVE",
+"274 944 OFFCURVE",
+"248 916 OFFCURVE",
+"248 882 CURVE",
+"248 849 OFFCURVE",
+"274 820 OFFCURVE",
+"310 820 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"155 820 OFFCURVE",
+"182 848 OFFCURVE",
+"182 882 CURVE",
+"182 916 OFFCURVE",
+"155 944 OFFCURVE",
+"120 944 CURVE",
+"84 944 OFFCURVE",
+"58 916 OFFCURVE",
+"58 882 CURVE",
+"58 849 OFFCURVE",
+"84 820 OFFCURVE",
+"120 820 CURVE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 983}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"434 788 OFFCURVE",
+"477 832 OFFCURVE",
+"477 885 CURVE",
+"477 940 OFFCURVE",
+"434 983 OFFCURVE",
+"375 983 CURVE",
+"315 983 OFFCURVE",
+"273 940 OFFCURVE",
+"273 885 CURVE",
+"273 832 OFFCURVE",
+"315 788 OFFCURVE",
+"375 788 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"183 788 OFFCURVE",
+"226 832 OFFCURVE",
+"226 885 CURVE",
+"226 940 OFFCURVE",
+"183 983 OFFCURVE",
+"124 983 CURVE",
+"64 983 OFFCURVE",
+"22 940 OFFCURVE",
+"22 885 CURVE",
+"22 832 OFFCURVE",
+"64 788 OFFCURVE",
+"124 788 CURVE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Idotaccent.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 957}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"195 845 OFFCURVE",
+"211 861 OFFCURVE",
+"211 881 CURVE",
+"211 900 OFFCURVE",
+"195 916 OFFCURVE",
+"175 916 CURVE",
+"155 916 OFFCURVE",
+"140 900 OFFCURVE",
+"140 881 CURVE",
+"140 861 OFFCURVE",
+"155 845 OFFCURVE",
+"175 845 CURVE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{215, 957}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"250 840 OFFCURVE",
+"277 868 OFFCURVE",
+"277 902 CURVE",
+"277 936 OFFCURVE",
+"250 964 OFFCURVE",
+"215 964 CURVE",
+"179 964 OFFCURVE",
+"153 936 OFFCURVE",
+"153 902 CURVE",
+"153 869 OFFCURVE",
+"179 840 OFFCURVE",
+"215 840 CURVE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 1026}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"313 792 OFFCURVE",
+"359 840 OFFCURVE",
+"359 896 CURVE",
+"359 954 OFFCURVE",
+"313 1000 OFFCURVE",
+"250 1000 CURVE",
+"187 1000 OFFCURVE",
+"142 954 OFFCURVE",
+"142 896 CURVE",
+"142 840 OFFCURVE",
+"187 792 OFFCURVE",
+"250 792 CURVE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Idotbelow.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, -200}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 740}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"196 -192 OFFCURVE",
+"212 -175 OFFCURVE",
+"212 -154 CURVE",
+"212 -134 OFFCURVE",
+"196 -117 OFFCURVE",
+"174 -117 CURVE",
+"154 -117 OFFCURVE",
+"138 -134 OFFCURVE",
+"138 -154 CURVE",
+"138 -175 OFFCURVE",
+"154 -192 OFFCURVE",
+"174 -192 CURVE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, -250}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{215, 740}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"252 -227 OFFCURVE",
+"280 -198 OFFCURVE",
+"280 -162 CURVE",
+"280 -126 OFFCURVE",
+"252 -97 OFFCURVE",
+"215 -97 CURVE",
+"177 -97 OFFCURVE",
+"150 -126 OFFCURVE",
+"150 -162 CURVE",
+"150 -197 OFFCURVE",
+"177 -227 OFFCURVE",
+"215 -227 CURVE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, -274}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 740}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"301 -260 OFFCURVE",
+"339 -220 OFFCURVE",
+"339 -171 CURVE",
+"339 -121 OFFCURVE",
+"301 -82 OFFCURVE",
+"250 -82 CURVE",
+"197 -82 OFFCURVE",
+"160 -121 OFFCURVE",
+"160 -171 CURVE",
+"160 -220 OFFCURVE",
+"197 -260 OFFCURVE",
+"250 -260 CURVE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Igrave.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{126, 982}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"190 828 LINE",
+"104 980 LINE",
+"64 980 LINE",
+"156 828 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{162, 1009}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"260 821 LINE",
+"174 1001 LINE",
+"76 1001 LINE",
+"179 820 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{175, 1050}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"318 810 LINE",
+"241 989 LINE",
+"71 989 LINE",
+"185 809 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Ihookabove.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{182, 1012}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"192 814 LINE",
+"192 865 LINE",
+"168 838 LINE",
+"192 849 LINE",
+"248 874 OFFCURVE",
+"266 904 OFFCURVE",
+"266 934 CURVE",
+"266 975 OFFCURVE",
+"234 1005 OFFCURVE",
+"184 1005 CURVE",
+"132 1005 OFFCURVE",
+"102 975 OFFCURVE",
+"102 928 CURVE",
+"130 928 LINE",
+"130 951 OFFCURVE",
+"142 977 OFFCURVE",
+"184 977 CURVE",
+"222 977 OFFCURVE",
+"236 953 OFFCURVE",
+"236 933 CURVE",
+"236 907 OFFCURVE",
+"216 888 OFFCURVE",
+"188 874 CURVE",
+"176 868 LINE",
+"168 864 OFFCURVE",
+"164 856 OFFCURVE",
+"164 846 CURVE",
+"164 814 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{221, 1038}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"248 813 LINE",
+"248 873 LINE",
+"218 828 LINE",
+"252 844 LINE",
+"308 871 OFFCURVE",
+"332 903 OFFCURVE",
+"332 941 CURVE",
+"332 992 OFFCURVE",
+"288 1034 OFFCURVE",
+"218 1034 CURVE",
+"141 1034 OFFCURVE",
+"107 982 OFFCURVE",
+"108 933 CURVE",
+"174 933 LINE",
+"174 944 OFFCURVE",
+"179 976 OFFCURVE",
+"219 976 CURVE",
+"249 976 OFFCURVE",
+"263 957 OFFCURVE",
+"263 939 CURVE",
+"263 920 OFFCURVE",
+"249 904 OFFCURVE",
+"217 888 CURVE",
+"203 881 LINE",
+"187 873 OFFCURVE",
+"183 858 OFFCURVE",
+"183 845 CURVE",
+"183 813 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{255, 1071}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"302 795 LINE",
+"302 866 LINE",
+"264 801 LINE",
+"307 825 LINE",
+"351 849 OFFCURVE",
+"393 878 OFFCURVE",
+"393 932 CURVE",
+"393 993 OFFCURVE",
+"339 1046 OFFCURVE",
+"251 1046 CURVE",
+"153 1046 OFFCURVE",
+"115 976 OFFCURVE",
+"117 920 CURVE",
+"218 920 LINE",
+"218 920 OFFCURVE",
+"218 957 OFFCURVE",
+"253 957 CURVE",
+"272 957 OFFCURVE",
+"285 944 OFFCURVE",
+"285 928 CURVE",
+"285 906 OFFCURVE",
+"269 896 OFFCURVE",
+"244 883 CURVE",
+"228 875 LINE",
+"208 865 OFFCURVE",
+"200 848 OFFCURVE",
+"200 828 CURVE",
+"200 795 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Imacron.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 941}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"316 848 LINE",
+"316 878 LINE",
+"36 878 LINE",
+"36 848 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{215, 941}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"367 836 LINE",
+"367 908 LINE",
+"63 908 LINE",
+"63 836 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 940}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"420 818 LINE",
+"420 920 LINE",
+"80 920 LINE",
+"80 818 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Iogonek.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 740}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"216 -149 OFFCURVE",
+"236 -143 OFFCURVE",
+"236 -143 CURVE",
+"236 -115 LINE",
+"236 -115 OFFCURVE",
+"216 -120 OFFCURVE",
+"196 -120 CURVE",
+"156 -120 OFFCURVE",
+"134 -100 OFFCURVE",
+"134 -71 CURVE",
+"134 -23 OFFCURVE",
+"192 0 OFFCURVE",
+"192 0 CURVE",
+"172 12 LINE",
+"172 12 OFFCURVE",
+"104 -13 OFFCURVE",
+"104 -75 CURVE",
+"104 -119 OFFCURVE",
+"138 -149 OFFCURVE",
+"192 -149 CURVE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{215, 740}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"281 -170 OFFCURVE",
+"304 -164 OFFCURVE",
+"304 -164 CURVE",
+"304 -101 LINE",
+"304 -101 OFFCURVE",
+"285 -106 OFFCURVE",
+"267 -106 CURVE",
+"229 -106 OFFCURVE",
+"210 -87 OFFCURVE",
+"210 -63 CURVE",
+"210 -21 OFFCURVE",
+"264 0 OFFCURVE",
+"264 0 CURVE",
+"226 21 LINE",
+"226 21 OFFCURVE",
+"132 -2 OFFCURVE",
+"132 -80 CURVE",
+"132 -130 OFFCURVE",
+"172 -170 OFFCURVE",
+"251 -170 CURVE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 740}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"355 -194 OFFCURVE",
+"381 -189 OFFCURVE",
+"381 -189 CURVE",
+"381 -87 LINE",
+"381 -87 OFFCURVE",
+"365 -90 OFFCURVE",
+"349 -90 CURVE",
+"311 -90 OFFCURVE",
+"297 -73 OFFCURVE",
+"297 -55 CURVE",
+"297 -19 OFFCURVE",
+"346 0 OFFCURVE",
+"346 0 CURVE",
+"287 29 LINE",
+"287 29 OFFCURVE",
+"166 9 OFFCURVE",
+"166 -87 CURVE",
+"166 -144 OFFCURVE",
+"210 -194 OFFCURVE",
+"320 -194 CURVE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Itilde.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = top;
+position = "{176, 935}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"280 831 OFFCURVE",
+"300 878 OFFCURVE",
+"300 936 CURVE",
+"270 936 LINE",
+"270 889 OFFCURVE",
+"260 860 OFFCURVE",
+"236 860 CURVE",
+"196 860 OFFCURVE",
+"182 941 OFFCURVE",
+"118 941 CURVE",
+"70 941 OFFCURVE",
+"52 894 OFFCURVE",
+"52 836 CURVE",
+"82 836 LINE",
+"82 884 OFFCURVE",
+"92 912 OFFCURVE",
+"118 912 CURVE",
+"160 912 OFFCURVE",
+"176 831 OFFCURVE",
+"236 831 CURVE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{215, 0}";
+},
+{
+name = ogonek;
+position = "{264, 0}";
+},
+{
+name = top;
+position = "{215, 952}";
+},
+{
+name = topleft;
+position = "{111, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"353 827 OFFCURVE",
+"372 895 OFFCURVE",
+"372 957 CURVE",
+"308 957 LINE",
+"308 920 OFFCURVE",
+"298 897 OFFCURVE",
+"277 897 CURVE",
+"241 897 OFFCURVE",
+"221 962 OFFCURVE",
+"148 962 CURVE",
+"77 962 OFFCURVE",
+"58 895 OFFCURVE",
+"58 833 CURVE",
+"122 833 LINE",
+"122 869 OFFCURVE",
+"131 893 OFFCURVE",
+"154 893 CURVE",
+"191 893 OFFCURVE",
+"211 827 OFFCURVE",
+"283 827 CURVE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = top;
+position = "{250, 972}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"419 822 OFFCURVE",
+"436 912 OFFCURVE",
+"436 981 CURVE",
+"343 981 LINE",
+"343 947 OFFCURVE",
+"337 928 OFFCURVE",
+"318 928 CURVE",
+"284 928 OFFCURVE",
+"252 987 OFFCURVE",
+"179 987 CURVE",
+"88 987 OFFCURVE",
+"71 897 OFFCURVE",
+"71 828 CURVE",
+"164 828 LINE",
+"164 862 OFFCURVE",
+"170 881 OFFCURVE",
+"190 881 CURVE",
+"226 881 OFFCURVE",
+"255 822 OFFCURVE",
+"328 822 CURVE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = Icaron.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{176, 0}";
+},
+{
+name = ogonek;
+position = "{192, 0}";
+},
+{
+name = topleft;
+position = "{86, 740}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"158 0 LINE",
+"192 0 LINE",
+"192 740 LINE",
+"158 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 706 LINE",
+"288 706 LINE",
+"288 740 LINE",
+"62 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"62 0 LINE",
+"288 0 LINE",
+"288 34 LINE",
+"62 34 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"194 818 LINE",
+"304 970 LINE",
+"268 970 LINE",
+"166 833 LINE",
+"186 833 LINE",
+"82 970 LINE",
+"46 970 LINE",
+"156 818 LINE"
+);
+}
+);
+width = 350;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{205, 0}";
+},
+{
+name = ogonek;
+position = "{254, 0}";
+},
+{
+name = topleft;
+position = "{101, 700}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"156 0 LINE",
+"254 0 LINE",
+"254 740 LINE",
+"156 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 656 LINE",
+"356 656 LINE",
+"356 740 LINE",
+"54 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"54 0 LINE",
+"356 0 LINE",
+"356 84 LINE",
+"54 84 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"246 805 LINE",
+"367 972 LINE",
+"281 972 LINE",
+"179 828 LINE",
+"231 828 LINE",
+"130 972 LINE",
+"44 972 LINE",
+"165 805 LINE"
+);
+}
+);
+width = 410;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{250, 0}";
+},
+{
+name = ogonek;
+position = "{346, 0}";
+},
+{
+name = topleft;
+position = "{124, 736}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"154 0 LINE",
+"346 0 LINE",
+"346 740 LINE",
+"154 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 594 LINE",
+"464 594 LINE",
+"464 740 LINE",
+"36 740 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"36 0 LINE",
+"464 0 LINE",
+"464 146 LINE",
+"36 146 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"323 800 LINE",
+"458 989 LINE",
+"317 989 LINE",
+"225 849 LINE",
+"275 850 LINE",
+"182 989 LINE",
+"41 989 LINE",
+"176 800 LINE"
+);
+}
+);
+width = 500;
+}
+);
+},
+{
+glyphname = l.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{106, 0}";
+},
+{
+name = center;
+position = "{106, 500}";
+},
+{
+name = top;
+position = "{106, 763}";
+},
+{
+name = topright;
+position = "{193, 1000}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"123 760 LINE",
+"88 760 LINE",
+"88 120 LINE",
+"88 50 OFFCURVE",
+"138 0 OFFCURVE",
+"208 0 CURVE",
+"222 0 LINE",
+"222 34 LINE",
+"208 34 LINE",
+"161 34 OFFCURVE",
+"123 72 OFFCURVE",
+"123 119 CURVE",
+"123 760 LINE"
+);
+}
+);
+width = 262;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{126, 0}";
+},
+{
+name = center;
+position = "{126, 500}";
+},
+{
+name = top;
+position = "{126, 763}";
+},
+{
+name = topright;
+position = "{253, 1000}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"173 760 LINE",
+"78 760 LINE",
+"78 178 LINE",
+"78 75 OFFCURVE",
+"153 0 OFFCURVE",
+"256 0 CURVE",
+"294 0 LINE",
+"294 84 LINE",
+"256 84 LINE",
+"210 84 OFFCURVE",
+"173 121 OFFCURVE",
+"173 167 CURVE",
+"173 760 LINE"
+);
+}
+);
+width = 330;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{151, 0}";
+},
+{
+name = center;
+position = "{151, 500}";
+},
+{
+name = top;
+position = "{151, 760}";
+},
+{
+name = topright;
+position = "{286, 1000}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"246 760 LINE",
+"56 760 LINE",
+"56 268 LINE",
+"56 113 OFFCURVE",
+"169 0 OFFCURVE",
+"324 0 CURVE",
+"392 0 LINE",
+"392 150 LINE",
+"324 150 LINE",
+"281 150 OFFCURVE",
+"246 185 OFFCURVE",
+"246 228 CURVE",
+"246 760 LINE"
+);
+}
+);
+width = 418;
+}
+);
+leftKerningGroup = l;
+},
+{
+glyphname = lacute.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{106, 0}";
+},
+{
+name = center;
+position = "{106, 500}";
+},
+{
+name = top;
+position = "{157, 1003}";
+},
+{
+name = topright;
+position = "{193, 1000}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"123 760 LINE",
+"88 760 LINE",
+"88 120 LINE",
+"88 50 OFFCURVE",
+"138 0 OFFCURVE",
+"208 0 CURVE",
+"222 0 LINE",
+"222 34 LINE",
+"208 34 LINE",
+"161 34 OFFCURVE",
+"123 72 OFFCURVE",
+"123 119 CURVE",
+"123 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"220 1003 LINE",
+"179 1003 LINE",
+"94 851 LINE",
+"128 851 LINE"
+);
+}
+);
+width = 262;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{136, 0}";
+},
+{
+name = center;
+position = "{136, 500}";
+},
+{
+name = top;
+position = "{189, 1014}";
+},
+{
+name = topright;
+position = "{263, 1000}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"173 760 LINE",
+"78 760 LINE",
+"78 178 LINE",
+"78 75 OFFCURVE",
+"153 0 OFFCURVE",
+"256 0 CURVE",
+"294 0 LINE",
+"294 84 LINE",
+"256 84 LINE",
+"210 84 OFFCURVE",
+"173 121 OFFCURVE",
+"173 167 CURVE",
+"173 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"279 1024 LINE",
+"181 1024 LINE",
+"95 844 LINE",
+"176 843 LINE"
+);
+}
+);
+width = 330;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{151, 0}";
+},
+{
+name = center;
+position = "{151, 500}";
+},
+{
+name = top;
+position = "{216, 1028}";
+},
+{
+name = topright;
+position = "{286, 1000}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"246 760 LINE",
+"56 760 LINE",
+"56 268 LINE",
+"56 113 OFFCURVE",
+"169 0 OFFCURVE",
+"324 0 CURVE",
+"392 0 LINE",
+"392 150 LINE",
+"324 150 LINE",
+"281 150 OFFCURVE",
+"246 185 OFFCURVE",
+"246 228 CURVE",
+"246 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"333 1009 LINE",
+"163 1009 LINE",
+"86 830 LINE",
+"219 829 LINE"
+);
+}
+);
+width = 418;
+}
+);
+leftKerningGroup = l;
+},
+{
+glyphname = lcaron.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{106, 0}";
+},
+{
+name = center;
+position = "{106, 500}";
+},
+{
+name = top;
+position = "{106, 763}";
+},
+{
+name = topright;
+position = "{193, 1000}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"123 760 LINE",
+"88 760 LINE",
+"88 120 LINE",
+"88 50 OFFCURVE",
+"138 0 OFFCURVE",
+"208 0 CURVE",
+"222 0 LINE",
+"222 34 LINE",
+"208 34 LINE",
+"161 34 OFFCURVE",
+"123 72 OFFCURVE",
+"123 119 CURVE",
+"123 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"229 611 LINE",
+"239 760 LINE",
+"205 760 LINE",
+"205 611 LINE"
+);
+}
+);
+width = 262;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{126, 0}";
+},
+{
+name = center;
+position = "{126, 500}";
+},
+{
+name = top;
+position = "{126, 763}";
+},
+{
+name = topright;
+position = "{253, 1000}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"173 760 LINE",
+"78 760 LINE",
+"78 178 LINE",
+"78 75 OFFCURVE",
+"153 0 OFFCURVE",
+"256 0 CURVE",
+"294 0 LINE",
+"294 84 LINE",
+"256 84 LINE",
+"210 84 OFFCURVE",
+"173 121 OFFCURVE",
+"173 167 CURVE",
+"173 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"317 555 LINE",
+"354 760 LINE",
+"265 760 LINE",
+"255 555 LINE"
+);
+}
+);
+width = 330;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{151, 0}";
+},
+{
+name = center;
+position = "{151, 500}";
+},
+{
+name = top;
+position = "{151, 760}";
+},
+{
+name = topright;
+position = "{286, 1000}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"246 760 LINE",
+"56 760 LINE",
+"56 268 LINE",
+"56 113 OFFCURVE",
+"169 0 OFFCURVE",
+"324 0 CURVE",
+"392 0 LINE",
+"392 150 LINE",
+"324 150 LINE",
+"281 150 OFFCURVE",
+"246 185 OFFCURVE",
+"246 228 CURVE",
+"246 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"413 522 LINE",
+"474 760 LINE",
+"323 760 LINE",
+"313 522 LINE"
+);
+}
+);
+width = 418;
+}
+);
+leftKerningGroup = l;
+},
+{
+glyphname = lslash.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{180, 0}";
+},
+{
+name = center;
+position = "{180, 500}";
+},
+{
+name = top;
+position = "{180, 763}";
+},
+{
+name = topright;
+position = "{267, 1000}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"123 760 LINE",
+"88 760 LINE",
+"88 120 LINE",
+"88 50 OFFCURVE",
+"138 0 OFFCURVE",
+"208 0 CURVE",
+"222 0 LINE",
+"222 34 LINE",
+"208 34 LINE",
+"161 34 OFFCURVE",
+"123 72 OFFCURVE",
+"123 119 CURVE",
+"123 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"321 441 LINE",
+"321 474 LINE",
+"38 340 LINE",
+"38 307 LINE"
+);
+}
+);
+width = 262;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{199, 0}";
+},
+{
+name = center;
+position = "{199, 500}";
+},
+{
+name = top;
+position = "{199, 763}";
+},
+{
+name = topright;
+position = "{326, 1000}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"173 760 LINE",
+"78 760 LINE",
+"78 178 LINE",
+"78 75 OFFCURVE",
+"153 0 OFFCURVE",
+"256 0 CURVE",
+"294 0 LINE",
+"294 84 LINE",
+"256 84 LINE",
+"210 84 OFFCURVE",
+"173 121 OFFCURVE",
+"173 167 CURVE",
+"173 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"389 405 LINE",
+"389 487 LINE",
+"28 381 LINE",
+"28 299 LINE"
+);
+}
+);
+width = 330;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{201, 0}";
+},
+{
+name = center;
+position = "{201, 500}";
+},
+{
+name = top;
+position = "{201, 760}";
+},
+{
+name = topright;
+position = "{336, 1000}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"246 760 LINE",
+"56 760 LINE",
+"56 268 LINE",
+"56 113 OFFCURVE",
+"169 0 OFFCURVE",
+"324 0 CURVE",
+"392 0 LINE",
+"392 150 LINE",
+"324 150 LINE",
+"281 150 OFFCURVE",
+"246 185 OFFCURVE",
+"246 228 CURVE",
+"246 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"396 409 LINE",
+"396 543 LINE",
+"6 351 LINE",
+"6 217 LINE"
+);
+}
+);
+width = 418;
+}
+);
+leftKerningGroup = l;
+},
+{
+glyphname = lcommaaccent.ss02;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+position = "{106, -230}";
+},
+{
+name = center;
+position = "{106, 500}";
+},
+{
+name = top;
+position = "{106, 763}";
+},
+{
+name = topright;
+position = "{193, 1000}";
+}
+);
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"123 760 LINE",
+"88 760 LINE",
+"88 120 LINE",
+"88 50 OFFCURVE",
+"138 0 OFFCURVE",
+"208 0 CURVE",
+"222 0 LINE",
+"222 34 LINE",
+"208 34 LINE",
+"161 34 OFFCURVE",
+"123 72 OFFCURVE",
+"123 119 CURVE",
+"123 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"90 -213 LINE",
+"105 -190 LINE",
+"135 -144 OFFCURVE",
+"147 -127 OFFCURVE",
+"147 -107 CURVE",
+"147 -82 OFFCURVE",
+"128 -70 OFFCURVE",
+"108 -70 CURVE",
+"82 -70 OFFCURVE",
+"69 -89 OFFCURVE",
+"69 -108 CURVE",
+"69 -126 OFFCURVE",
+"82 -145 OFFCURVE",
+"108 -145 CURVE",
+"117 -145 OFFCURVE",
+"127 -142 OFFCURVE",
+"137 -135 CURVE",
+"121 -121 LINE",
+"65 -213 LINE"
+);
+}
+);
+width = 262;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{136, -230}";
+},
+{
+name = center;
+position = "{136, 500}";
+},
+{
+name = top;
+position = "{136, 763}";
+},
+{
+name = topright;
+position = "{263, 1000}";
+}
+);
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"173 760 LINE",
+"78 760 LINE",
+"78 178 LINE",
+"78 75 OFFCURVE",
+"153 0 OFFCURVE",
+"256 0 CURVE",
+"294 0 LINE",
+"294 84 LINE",
+"256 84 LINE",
+"210 84 OFFCURVE",
+"173 121 OFFCURVE",
+"173 167 CURVE",
+"173 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"123 -262 LINE",
+"130 -252 LINE",
+"175 -188 OFFCURVE",
+"202 -149 OFFCURVE",
+"202 -111 CURVE",
+"202 -70 OFFCURVE",
+"172 -46 OFFCURVE",
+"135 -46 CURVE",
+"101 -46 OFFCURVE",
+"70 -70 OFFCURVE",
+"70 -109 CURVE",
+"70 -146 OFFCURVE",
+"97 -172 OFFCURVE",
+"132 -172 CURVE",
+"141 -172 OFFCURVE",
+"148 -170 OFFCURVE",
+"156 -166 CURVE",
+"147 -141 LINE",
+"73 -262 LINE"
+);
+}
+);
+width = 330;
+},
+{
+anchors = (
+{
+name = bottom;
+position = "{151, -230}";
+},
+{
+name = center;
+position = "{151, 500}";
+},
+{
+name = top;
+position = "{151, 760}";
+},
+{
+name = topright;
+position = "{286, 1000}";
+}
+);
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"246 760 LINE",
+"56 760 LINE",
+"56 268 LINE",
+"56 113 OFFCURVE",
+"169 0 OFFCURVE",
+"324 0 CURVE",
+"392 0 LINE",
+"392 150 LINE",
+"324 150 LINE",
+"281 150 OFFCURVE",
+"246 185 OFFCURVE",
+"246 228 CURVE",
+"246 760 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"143 -263 LINE",
+"148 -255 LINE",
+"195 -188 OFFCURVE",
+"217 -153 OFFCURVE",
+"217 -118 CURVE",
+"217 -79 OFFCURVE",
+"188 -52 OFFCURVE",
+"150 -52 CURVE",
+"111 -52 OFFCURVE",
+"85 -80 OFFCURVE",
+"85 -116 CURVE",
+"85 -152 OFFCURVE",
+"113 -180 OFFCURVE",
+"149 -180 CURVE",
+"155 -180 OFFCURVE",
+"155 -179 OFFCURVE",
+"159 -179 CURVE",
+"162 -153 LINE",
+"97 -263 LINE"
+);
+}
+);
+width = 418;
+}
+);
+leftKerningGroup = l;
+},
+{
+glyphname = six.ss02;
+layers = (
+{
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"81 99 OFFCURVE",
+"187 -10 OFFCURVE",
+"323 -10 CURVE",
+"459 -10 OFFCURVE",
+"565 99 OFFCURVE",
+"565 238 CURVE",
+"565 377 OFFCURVE",
+"459 486 OFFCURVE",
+"323 486 CURVE",
+"187 486 OFFCURVE",
+"81 377 OFFCURVE",
+"81 238 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"116 358 OFFCURVE",
+"207 452 OFFCURVE",
+"323 452 CURVE",
+"439 452 OFFCURVE",
+"530 358 OFFCURVE",
+"530 238 CURVE",
+"530 118 OFFCURVE",
+"439 24 OFFCURVE",
+"323 24 CURVE",
+"207 24 OFFCURVE",
+"116 118 OFFCURVE",
+"116 238 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"160 371 LINE",
+"441 740 LINE",
+"401 740 LINE",
+"133 392 LINE"
+);
+}
+);
+width = 646;
+},
+{
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"78 100 OFFCURVE",
+"193 -10 OFFCURVE",
+"340 -10 CURVE",
+"487 -10 OFFCURVE",
+"602 100 OFFCURVE",
+"602 240 CURVE",
+"602 380 OFFCURVE",
+"487 490 OFFCURVE",
+"340 490 CURVE",
+"193 490 OFFCURVE",
+"78 380 OFFCURVE",
+"78 240 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"175 334 OFFCURVE",
+"248 407 OFFCURVE",
+"340 407 CURVE",
+"432 407 OFFCURVE",
+"505 334 OFFCURVE",
+"505 240 CURVE",
+"505 146 OFFCURVE",
+"432 73 OFFCURVE",
+"340 73 CURVE",
+"248 73 OFFCURVE",
+"175 146 OFFCURVE",
+"175 240 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"198 322 LINE",
+"478 740 LINE",
+"365 740 LINE",
+"120 375 LINE"
+);
+}
+);
+width = 680;
+},
+{
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"48 105 OFFCURVE",
+"184 -10 OFFCURVE",
+"356 -10 CURVE",
+"529 -10 OFFCURVE",
+"664 105 OFFCURVE",
+"664 252 CURVE",
+"664 399 OFFCURVE",
+"529 514 OFFCURVE",
+"356 514 CURVE",
+"184 514 OFFCURVE",
+"48 399 OFFCURVE",
+"48 252 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"232 314 OFFCURVE",
+"287 362 OFFCURVE",
+"356 362 CURVE",
+"426 362 OFFCURVE",
+"480 314 OFFCURVE",
+"480 252 CURVE",
+"480 190 OFFCURVE",
+"426 142 OFFCURVE",
+"356 142 CURVE",
+"287 142 OFFCURVE",
+"232 190 OFFCURVE",
+"232 252 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"237 279 LINE",
+"526 740 LINE",
+"306 740 LINE",
+"83 372 LINE"
+);
+}
+);
+width = 713;
+}
+);
+},
+{
+glyphname = six.tf.ss02;
+layers = (
+{
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"68 99 OFFCURVE",
+"174 -10 OFFCURVE",
+"310 -10 CURVE",
+"446 -10 OFFCURVE",
+"552 99 OFFCURVE",
+"552 238 CURVE",
+"552 377 OFFCURVE",
+"446 486 OFFCURVE",
+"310 486 CURVE",
+"174 486 OFFCURVE",
+"68 377 OFFCURVE",
+"68 238 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"103 358 OFFCURVE",
+"194 452 OFFCURVE",
+"310 452 CURVE",
+"426 452 OFFCURVE",
+"517 358 OFFCURVE",
+"517 238 CURVE",
+"517 118 OFFCURVE",
+"426 24 OFFCURVE",
+"310 24 CURVE",
+"194 24 OFFCURVE",
+"103 118 OFFCURVE",
+"103 238 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"147 371 LINE",
+"428 740 LINE",
+"388 740 LINE",
+"120 392 LINE"
+);
+}
+);
+width = 620;
+},
+{
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"68 100 OFFCURVE",
+"183 -10 OFFCURVE",
+"330 -10 CURVE",
+"477 -10 OFFCURVE",
+"592 100 OFFCURVE",
+"592 240 CURVE",
+"592 380 OFFCURVE",
+"477 490 OFFCURVE",
+"330 490 CURVE",
+"183 490 OFFCURVE",
+"68 380 OFFCURVE",
+"68 240 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"165 334 OFFCURVE",
+"238 407 OFFCURVE",
+"330 407 CURVE",
+"422 407 OFFCURVE",
+"495 334 OFFCURVE",
+"495 240 CURVE",
+"495 146 OFFCURVE",
+"422 73 OFFCURVE",
+"330 73 CURVE",
+"238 73 OFFCURVE",
+"165 146 OFFCURVE",
+"165 240 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"188 322 LINE",
+"468 740 LINE",
+"355 740 LINE",
+"110 375 LINE"
+);
+}
+);
+width = 660;
+},
+{
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"50 105 OFFCURVE",
+"186 -10 OFFCURVE",
+"358 -10 CURVE",
+"530 -10 OFFCURVE",
+"666 105 OFFCURVE",
+"666 252 CURVE",
+"666 399 OFFCURVE",
+"530 514 OFFCURVE",
+"358 514 CURVE",
+"186 514 OFFCURVE",
+"50 399 OFFCURVE",
+"50 252 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"234 314 OFFCURVE",
+"289 362 OFFCURVE",
+"358 362 CURVE",
+"427 362 OFFCURVE",
+"482 314 OFFCURVE",
+"482 252 CURVE",
+"482 190 OFFCURVE",
+"427 142 OFFCURVE",
+"358 142 CURVE",
+"289 142 OFFCURVE",
+"234 190 OFFCURVE",
+"234 252 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"238 279 LINE",
+"528 740 LINE",
+"307 740 LINE",
+"84 372 LINE"
+);
+}
+);
+width = 716;
+}
+);
+},
+{
+glyphname = nine.ss02;
+layers = (
+{
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"565 641 OFFCURVE",
+"459 750 OFFCURVE",
+"323 750 CURVE",
+"187 750 OFFCURVE",
+"81 641 OFFCURVE",
+"81 502 CURVE",
+"81 363 OFFCURVE",
+"187 254 OFFCURVE",
+"323 254 CURVE",
+"459 254 OFFCURVE",
+"565 363 OFFCURVE",
+"565 502 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"530 382 OFFCURVE",
+"439 288 OFFCURVE",
+"323 288 CURVE",
+"207 288 OFFCURVE",
+"116 382 OFFCURVE",
+"116 502 CURVE",
+"116 622 OFFCURVE",
+"207 716 OFFCURVE",
+"323 716 CURVE",
+"439 716 OFFCURVE",
+"530 622 OFFCURVE",
+"530 502 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"486 369 LINE",
+"205 0 LINE",
+"245 0 LINE",
+"513 348 LINE"
+);
+}
+);
+width = 646;
+},
+{
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"602 640 OFFCURVE",
+"487 750 OFFCURVE",
+"340 750 CURVE",
+"193 750 OFFCURVE",
+"78 640 OFFCURVE",
+"78 500 CURVE",
+"78 360 OFFCURVE",
+"193 250 OFFCURVE",
+"340 250 CURVE",
+"487 250 OFFCURVE",
+"602 360 OFFCURVE",
+"602 500 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"505 406 OFFCURVE",
+"432 333 OFFCURVE",
+"340 333 CURVE",
+"248 333 OFFCURVE",
+"175 406 OFFCURVE",
+"175 500 CURVE",
+"175 594 OFFCURVE",
+"248 667 OFFCURVE",
+"340 667 CURVE",
+"432 667 OFFCURVE",
+"505 594 OFFCURVE",
+"505 500 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"482 418 LINE",
+"202 0 LINE",
+"315 0 LINE",
+"560 365 LINE"
+);
+}
+);
+width = 680;
+},
+{
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"664 635 OFFCURVE",
+"529 750 OFFCURVE",
+"356 750 CURVE",
+"184 750 OFFCURVE",
+"48 635 OFFCURVE",
+"48 488 CURVE",
+"48 341 OFFCURVE",
+"184 226 OFFCURVE",
+"356 226 CURVE",
+"529 226 OFFCURVE",
+"664 341 OFFCURVE",
+"664 488 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"480 426 OFFCURVE",
+"426 378 OFFCURVE",
+"356 378 CURVE",
+"287 378 OFFCURVE",
+"232 426 OFFCURVE",
+"232 488 CURVE",
+"232 550 OFFCURVE",
+"287 598 OFFCURVE",
+"356 598 CURVE",
+"426 598 OFFCURVE",
+"480 550 OFFCURVE",
+"480 488 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"476 461 LINE",
+"186 0 LINE",
+"407 0 LINE",
+"630 368 LINE"
+);
+}
+);
+width = 713;
+}
+);
+},
+{
+glyphname = nine.tf.ss02;
+layers = (
+{
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"552 641 OFFCURVE",
+"446 750 OFFCURVE",
+"310 750 CURVE",
+"174 750 OFFCURVE",
+"68 641 OFFCURVE",
+"68 502 CURVE",
+"68 363 OFFCURVE",
+"174 254 OFFCURVE",
+"310 254 CURVE",
+"446 254 OFFCURVE",
+"552 363 OFFCURVE",
+"552 502 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"517 382 OFFCURVE",
+"426 288 OFFCURVE",
+"310 288 CURVE",
+"194 288 OFFCURVE",
+"103 382 OFFCURVE",
+"103 502 CURVE",
+"103 622 OFFCURVE",
+"194 716 OFFCURVE",
+"310 716 CURVE",
+"426 716 OFFCURVE",
+"517 622 OFFCURVE",
+"517 502 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"473 369 LINE",
+"192 0 LINE",
+"232 0 LINE",
+"500 348 LINE"
+);
+}
+);
+width = 620;
+},
+{
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"592 640 OFFCURVE",
+"477 750 OFFCURVE",
+"330 750 CURVE",
+"183 750 OFFCURVE",
+"68 640 OFFCURVE",
+"68 500 CURVE",
+"68 360 OFFCURVE",
+"183 250 OFFCURVE",
+"330 250 CURVE",
+"477 250 OFFCURVE",
+"592 360 OFFCURVE",
+"592 500 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"495 406 OFFCURVE",
+"422 333 OFFCURVE",
+"330 333 CURVE",
+"238 333 OFFCURVE",
+"165 406 OFFCURVE",
+"165 500 CURVE",
+"165 594 OFFCURVE",
+"238 667 OFFCURVE",
+"330 667 CURVE",
+"422 667 OFFCURVE",
+"495 594 OFFCURVE",
+"495 500 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"472 418 LINE",
+"192 0 LINE",
+"305 0 LINE",
+"550 365 LINE"
+);
+}
+);
+width = 660;
+},
+{
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"666 635 OFFCURVE",
+"530 750 OFFCURVE",
+"358 750 CURVE",
+"186 750 OFFCURVE",
+"50 635 OFFCURVE",
+"50 488 CURVE",
+"50 341 OFFCURVE",
+"186 226 OFFCURVE",
+"358 226 CURVE",
+"530 226 OFFCURVE",
+"666 341 OFFCURVE",
+"666 488 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"482 426 OFFCURVE",
+"427 378 OFFCURVE",
+"358 378 CURVE",
+"289 378 OFFCURVE",
+"234 426 OFFCURVE",
+"234 488 CURVE",
+"234 550 OFFCURVE",
+"289 598 OFFCURVE",
+"358 598 CURVE",
+"427 598 OFFCURVE",
+"482 550 OFFCURVE",
+"482 488 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"478 461 LINE",
+"188 0 LINE",
+"409 0 LINE",
+"632 368 LINE"
+);
+}
+);
+width = 716;
+}
+);
+},
+{
+glyphname = zero.zero;
+layers = (
+{
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"473 -10 OFFCURVE",
+"556 167 OFFCURVE",
+"556 370 CURVE",
+"556 573 OFFCURVE",
+"473 750 OFFCURVE",
+"308 750 CURVE",
+"143 750 OFFCURVE",
+"60 573 OFFCURVE",
+"60 370 CURVE",
+"60 167 OFFCURVE",
+"143 -10 OFFCURVE",
+"308 -10 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"185 24 OFFCURVE",
+"96 147 OFFCURVE",
+"96 370 CURVE",
+"96 592 OFFCURVE",
+"185 715 OFFCURVE",
+"308 715 CURVE",
+"431 715 OFFCURVE",
+"520 592 OFFCURVE",
+"520 370 CURVE",
+"520 147 OFFCURVE",
+"431 24 OFFCURVE",
+"308 24 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"478 618 LINE",
+"452 634 LINE",
+"138 122 LINE",
+"164 106 LINE"
+);
+}
+);
+width = 616;
+},
+{
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"522 -9 OFFCURVE",
+"621 167 OFFCURVE",
+"621 371 CURVE",
+"621 576 OFFCURVE",
+"522 751 OFFCURVE",
+"338 751 CURVE",
+"154 751 OFFCURVE",
+"55 576 OFFCURVE",
+"55 371 CURVE",
+"55 167 OFFCURVE",
+"154 -9 OFFCURVE",
+"338 -9 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"232 81 OFFCURVE",
+"156 181 OFFCURVE",
+"156 371 CURVE",
+"156 561 OFFCURVE",
+"233 660 OFFCURVE",
+"338 660 CURVE",
+"443 660 OFFCURVE",
+"520 561 OFFCURVE",
+"520 371 CURVE",
+"520 180 OFFCURVE",
+"443 81 OFFCURVE",
+"338 81 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"501 567 LINE",
+"445 602 LINE",
+"175 173 LINE",
+"231 138 LINE"
+);
+}
+);
+width = 676;
+},
+{
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"565 -10 OFFCURVE",
+"686 160 OFFCURVE",
+"686 370 CURVE",
+"686 580 OFFCURVE",
+"565 750 OFFCURVE",
+"358 750 CURVE",
+"151 750 OFFCURVE",
+"30 580 OFFCURVE",
+"30 370 CURVE",
+"30 160 OFFCURVE",
+"151 -10 OFFCURVE",
+"358 -10 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"282 158 OFFCURVE",
+"228 228 OFFCURVE",
+"228 370 CURVE",
+"228 512 OFFCURVE",
+"282 581 OFFCURVE",
+"358 581 CURVE",
+"434 581 OFFCURVE",
+"488 512 OFFCURVE",
+"488 370 CURVE",
+"488 228 OFFCURVE",
+"434 158 OFFCURVE",
+"358 158 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"493 502 LINE",
+"415 551 LINE",
+"223 238 LINE",
+"301 189 LINE"
+);
+}
+);
+width = 716;
+}
+);
+leftKerningGroup = O;
+rightKerningGroup = O;
+},
+{
+glyphname = zero.tf.zero;
+layers = (
+{
+layerId = "B45F0BEB-E489-4392-AE53-309DD1ADE040";
+paths = (
+{
+closed = 1;
+nodes = (
+"475 -10 OFFCURVE",
+"558 167 OFFCURVE",
+"558 370 CURVE",
+"558 573 OFFCURVE",
+"475 750 OFFCURVE",
+"310 750 CURVE",
+"145 750 OFFCURVE",
+"62 573 OFFCURVE",
+"62 370 CURVE",
+"62 167 OFFCURVE",
+"145 -10 OFFCURVE",
+"310 -10 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"187 24 OFFCURVE",
+"98 147 OFFCURVE",
+"98 370 CURVE",
+"98 592 OFFCURVE",
+"187 715 OFFCURVE",
+"310 715 CURVE",
+"433 715 OFFCURVE",
+"522 592 OFFCURVE",
+"522 370 CURVE",
+"522 147 OFFCURVE",
+"433 24 OFFCURVE",
+"310 24 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"480 618 LINE",
+"454 634 LINE",
+"140 122 LINE",
+"166 106 LINE"
+);
+}
+);
+width = 620;
+},
+{
+layerId = "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934";
+paths = (
+{
+closed = 1;
+nodes = (
+"514 -9 OFFCURVE",
+"613 167 OFFCURVE",
+"613 371 CURVE",
+"613 576 OFFCURVE",
+"514 751 OFFCURVE",
+"330 751 CURVE",
+"146 751 OFFCURVE",
+"47 576 OFFCURVE",
+"47 371 CURVE",
+"47 167 OFFCURVE",
+"146 -9 OFFCURVE",
+"330 -9 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"224 81 OFFCURVE",
+"148 181 OFFCURVE",
+"148 371 CURVE",
+"148 561 OFFCURVE",
+"225 660 OFFCURVE",
+"330 660 CURVE",
+"435 660 OFFCURVE",
+"512 561 OFFCURVE",
+"512 371 CURVE",
+"512 180 OFFCURVE",
+"435 81 OFFCURVE",
+"330 81 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"493 567 LINE",
+"437 602 LINE",
+"167 173 LINE",
+"223 138 LINE"
+);
+}
+);
+width = 660;
+},
+{
+layerId = "D085834A-C5B8-45AD-B7CB-7C394966C9BB";
+paths = (
+{
+closed = 1;
+nodes = (
+"565 -10 OFFCURVE",
+"686 160 OFFCURVE",
+"686 370 CURVE",
+"686 580 OFFCURVE",
+"565 750 OFFCURVE",
+"358 750 CURVE",
+"151 750 OFFCURVE",
+"30 580 OFFCURVE",
+"30 370 CURVE",
+"30 160 OFFCURVE",
+"151 -10 OFFCURVE",
+"358 -10 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"282 158 OFFCURVE",
+"228 228 OFFCURVE",
+"228 370 CURVE",
+"228 512 OFFCURVE",
+"282 581 OFFCURVE",
+"358 581 CURVE",
+"434 581 OFFCURVE",
+"488 512 OFFCURVE",
+"488 370 CURVE",
+"488 228 OFFCURVE",
+"434 158 OFFCURVE",
+"358 158 CURVE"
+);
+},
+{
+closed = 1;
+nodes = (
+"493 502 LINE",
+"415 551 LINE",
+"223 238 LINE",
+"301 189 LINE"
+);
+}
+);
+width = 716;
+}
+);
 }
 );
 instances = (
@@ -113997,6 +118226,7 @@ Uhorn = {
 quotedblright = 0;
 quoteright = 0;
 Itilde = 42;
+Itilde.ss02 = 0;
 };
 uhorn = {
 guillemetright = 0;
@@ -114609,6 +118839,7 @@ Uhorn = {
 quotedblright = 0;
 quoteright = 0;
 Itilde = 70;
+Itilde.ss02 = 0;
 };
 uhorn = {
 guillemetright = 8;
@@ -115191,6 +119422,7 @@ Uhorn = {
 quotedblright = 34;
 quoteright = 34;
 Itilde = 104;
+Itilde.ss02 = 42;
 };
 uhorn = {
 guillemetright = 56;

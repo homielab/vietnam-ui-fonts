@@ -32,6 +32,8 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 | `frac` | Fractions: `14/67` |
 | `case` | Brackets and colons aligned to capitals |
 | `ss01` | Double-storey `a` |
+| `ss02` | `I l 0 6 9` drawn to be told apart: codes, account numbers, plates |
+| `zero` | Slashed zero |
 | `liga` | On by default: `ff`, `fi`, `ffi`, and `:dd:` for `₫`, `:star:` for a star |
 
 ## Changes from Be Vietnam Pro

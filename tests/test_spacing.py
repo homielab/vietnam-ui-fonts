@@ -72,3 +72,5 @@ def test_accents_keep_clear_of_the_next_character(path, weight):
     assert tight_pairs(load(path), weight) == {}
     double_storey = [pair for pair in PAIRS if unicodedata.normalize("NFD", pair)[0] == "a"]
     assert tight_pairs(load(path), weight, double_storey, ss01=True) == {}
+    apart = [pair for pair in PAIRS if set(unicodedata.normalize("NFD", pair)) & set("Il")]
+    assert tight_pairs(load(path), weight, apart, ss02=True) == {}

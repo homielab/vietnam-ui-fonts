@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Added:** stylistic set `ss02`, where `I l 0 6 9` are easy to tell apart, and a slashed zero (`zero`).
+
 ## [1.0.1] - 2026-12-29
 
 - **Fixed:** `import '@homielab/vietnam-ui-sans'` passes the type check in TypeScript projects such as Next.js.
