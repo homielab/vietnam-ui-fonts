@@ -42,7 +42,7 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 - Fixed Vietnamese accents running into the next character, as in `thứ?`, `thể)` and `Tư”`, and a few tight italic pairs, as in `QA` and `XY`.
 - Removed the `:be:` ligature, a company logo.
 
-Everything else keeps its shape and spacing.
+Everything else keeps its shape and spacing. Changes in each version: [CHANGELOG](CHANGELOG.md).
 
 Known issue: Excel on Windows may shift cells that contain characters such as `ü` or `€` ([original report](https://github.com/bettergui/BeVietnamPro/issues/13)).
 

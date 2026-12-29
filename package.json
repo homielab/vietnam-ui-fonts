@@ -20,7 +20,7 @@
     "./package.json": "./package.json"
   },
   "sideEffects": ["*.css"],
-  "files": ["fonts/web", "OFL.txt", "AUTHORS.txt", "CONTRIBUTORS.txt"],
+  "files": ["fonts/web", "CHANGELOG.md", "OFL.txt", "AUTHORS.txt", "CONTRIBUTORS.txt"],
   "publishConfig": {
     "access": "public"
   }
