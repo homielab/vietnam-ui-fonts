@@ -33022,25 +33022,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"280 -263 LINE",
-"287 -255 LINE",
-"348 -188 OFFCURVE",
-"378 -153 OFFCURVE",
-"385 -118 CURVE",
-"394 -79 OFFCURVE",
-"370 -52 OFFCURVE",
-"332 -52 CURVE",
-"293 -52 OFFCURVE",
-"261 -80 OFFCURVE",
-"254 -116 CURVE",
-"246 -152 OFFCURVE",
-"268 -180 OFFCURVE",
-"304 -180 CURVE",
-"310 -180 OFFCURVE",
-"310 -179 OFFCURVE",
-"314 -179 CURVE",
-"323 -153 LINE",
-"234 -263 LINE"
+"265 -263 LINE",
+"273 -257 LINE",
+"358 -191 OFFCURVE",
+"394 -151 OFFCURVE",
+"402 -114 CURVE",
+"412 -66 OFFCURVE",
+"382 -36 OFFCURVE",
+"335 -36 CURVE",
+"287 -36 OFFCURVE",
+"247 -69 OFFCURVE",
+"239 -109 CURVE",
+"230 -150 OFFCURVE",
+"257 -183 OFFCURVE",
+"304 -183 CURVE",
+"307 -183 OFFCURVE",
+"311 -182 OFFCURVE",
+"314 -182 CURVE",
+"325 -151 LINE",
+"209 -263 LINE"
 );
 }
 );
@@ -33238,25 +33238,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"310 -263 LINE",
-"317 -255 LINE",
-"378 -188 OFFCURVE",
-"408 -153 OFFCURVE",
-"415 -118 CURVE",
-"424 -79 OFFCURVE",
-"400 -52 OFFCURVE",
-"362 -52 CURVE",
-"323 -52 OFFCURVE",
-"291 -80 OFFCURVE",
-"284 -116 CURVE",
-"276 -152 OFFCURVE",
-"298 -180 OFFCURVE",
-"334 -180 CURVE",
-"340 -180 OFFCURVE",
-"340 -179 OFFCURVE",
-"344 -179 CURVE",
-"353 -153 LINE",
-"264 -263 LINE"
+"295 -263 LINE",
+"303 -257 LINE",
+"388 -191 OFFCURVE",
+"424 -151 OFFCURVE",
+"432 -114 CURVE",
+"442 -66 OFFCURVE",
+"412 -36 OFFCURVE",
+"365 -36 CURVE",
+"317 -36 OFFCURVE",
+"277 -69 OFFCURVE",
+"269 -109 CURVE",
+"260 -150 OFFCURVE",
+"287 -183 OFFCURVE",
+"334 -183 CURVE",
+"337 -183 OFFCURVE",
+"341 -182 OFFCURVE",
+"344 -182 CURVE",
+"355 -151 LINE",
+"239 -263 LINE"
 );
 }
 );
@@ -33469,25 +33469,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"226 -263 LINE",
-"233 -255 LINE",
-"294 -188 OFFCURVE",
-"324 -153 OFFCURVE",
-"331 -118 CURVE",
-"340 -79 OFFCURVE",
-"316 -52 OFFCURVE",
-"278 -52 CURVE",
-"239 -52 OFFCURVE",
-"207 -80 OFFCURVE",
-"200 -116 CURVE",
-"192 -152 OFFCURVE",
-"214 -180 OFFCURVE",
-"250 -180 CURVE",
-"256 -180 OFFCURVE",
-"256 -179 OFFCURVE",
-"260 -179 CURVE",
-"269 -153 LINE",
-"180 -263 LINE"
+"211 -263 LINE",
+"219 -257 LINE",
+"304 -191 OFFCURVE",
+"340 -151 OFFCURVE",
+"348 -114 CURVE",
+"358 -66 OFFCURVE",
+"328 -36 OFFCURVE",
+"281 -36 CURVE",
+"233 -36 OFFCURVE",
+"193 -69 OFFCURVE",
+"185 -109 CURVE",
+"176 -150 OFFCURVE",
+"203 -183 OFFCURVE",
+"250 -183 CURVE",
+"253 -183 OFFCURVE",
+"257 -182 OFFCURVE",
+"260 -182 CURVE",
+"271 -151 LINE",
+"155 -263 LINE"
 );
 }
 );
@@ -33649,25 +33649,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"258 -263 LINE",
-"265 -255 LINE",
-"326 -188 OFFCURVE",
-"356 -153 OFFCURVE",
-"363 -118 CURVE",
-"372 -79 OFFCURVE",
-"348 -52 OFFCURVE",
-"310 -52 CURVE",
-"271 -52 OFFCURVE",
-"239 -80 OFFCURVE",
-"232 -116 CURVE",
-"224 -152 OFFCURVE",
-"246 -180 OFFCURVE",
-"282 -180 CURVE",
-"288 -180 OFFCURVE",
-"288 -179 OFFCURVE",
-"292 -179 CURVE",
-"301 -153 LINE",
-"212 -263 LINE"
+"243 -263 LINE",
+"251 -257 LINE",
+"336 -191 OFFCURVE",
+"372 -151 OFFCURVE",
+"380 -114 CURVE",
+"390 -66 OFFCURVE",
+"360 -36 OFFCURVE",
+"313 -36 CURVE",
+"265 -36 OFFCURVE",
+"225 -69 OFFCURVE",
+"217 -109 CURVE",
+"208 -150 OFFCURVE",
+"235 -183 OFFCURVE",
+"282 -183 CURVE",
+"285 -183 OFFCURVE",
+"289 -182 OFFCURVE",
+"292 -182 CURVE",
+"303 -151 LINE",
+"187 -263 LINE"
 );
 }
 );
@@ -33925,25 +33925,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"248 -263 LINE",
-"255 -255 LINE",
-"316 -188 OFFCURVE",
-"346 -153 OFFCURVE",
-"353 -118 CURVE",
-"362 -79 OFFCURVE",
-"338 -52 OFFCURVE",
-"300 -52 CURVE",
-"261 -52 OFFCURVE",
-"229 -80 OFFCURVE",
-"222 -116 CURVE",
-"214 -152 OFFCURVE",
-"236 -180 OFFCURVE",
-"272 -180 CURVE",
-"278 -180 OFFCURVE",
-"278 -179 OFFCURVE",
-"282 -179 CURVE",
-"291 -153 LINE",
-"202 -263 LINE"
+"233 -263 LINE",
+"241 -257 LINE",
+"326 -191 OFFCURVE",
+"362 -151 OFFCURVE",
+"370 -114 CURVE",
+"380 -66 OFFCURVE",
+"350 -36 OFFCURVE",
+"303 -36 CURVE",
+"255 -36 OFFCURVE",
+"215 -69 OFFCURVE",
+"207 -109 CURVE",
+"198 -150 OFFCURVE",
+"225 -183 OFFCURVE",
+"272 -183 CURVE",
+"275 -183 OFFCURVE",
+"279 -182 OFFCURVE",
+"282 -182 CURVE",
+"293 -151 LINE",
+"177 -263 LINE"
 );
 }
 );
@@ -34189,25 +34189,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"277 -263 LINE",
-"284 -255 LINE",
-"345 -188 OFFCURVE",
-"375 -153 OFFCURVE",
-"382 -118 CURVE",
-"391 -79 OFFCURVE",
-"367 -52 OFFCURVE",
-"329 -52 CURVE",
-"290 -52 OFFCURVE",
-"258 -80 OFFCURVE",
-"251 -116 CURVE",
-"243 -152 OFFCURVE",
-"265 -180 OFFCURVE",
-"301 -180 CURVE",
-"307 -180 OFFCURVE",
-"307 -179 OFFCURVE",
-"311 -179 CURVE",
-"320 -153 LINE",
-"231 -263 LINE"
+"262 -263 LINE",
+"270 -257 LINE",
+"355 -191 OFFCURVE",
+"391 -151 OFFCURVE",
+"399 -114 CURVE",
+"409 -66 OFFCURVE",
+"379 -36 OFFCURVE",
+"332 -36 CURVE",
+"284 -36 OFFCURVE",
+"244 -69 OFFCURVE",
+"236 -109 CURVE",
+"227 -150 OFFCURVE",
+"254 -183 OFFCURVE",
+"301 -183 CURVE",
+"304 -183 OFFCURVE",
+"308 -182 OFFCURVE",
+"311 -182 CURVE",
+"322 -151 LINE",
+"206 -263 LINE"
 );
 }
 );
@@ -34408,25 +34408,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"216 -263 LINE",
-"223 -255 LINE",
-"284 -188 OFFCURVE",
-"314 -153 OFFCURVE",
-"321 -118 CURVE",
-"330 -79 OFFCURVE",
-"306 -52 OFFCURVE",
-"268 -52 CURVE",
-"229 -52 OFFCURVE",
-"197 -80 OFFCURVE",
-"190 -116 CURVE",
-"182 -152 OFFCURVE",
-"204 -180 OFFCURVE",
-"240 -180 CURVE",
-"246 -180 OFFCURVE",
-"246 -179 OFFCURVE",
-"250 -179 CURVE",
-"259 -153 LINE",
-"170 -263 LINE"
+"201 -263 LINE",
+"209 -257 LINE",
+"294 -191 OFFCURVE",
+"330 -151 OFFCURVE",
+"338 -114 CURVE",
+"348 -66 OFFCURVE",
+"318 -36 OFFCURVE",
+"271 -36 CURVE",
+"223 -36 OFFCURVE",
+"183 -69 OFFCURVE",
+"175 -109 CURVE",
+"166 -150 OFFCURVE",
+"193 -183 OFFCURVE",
+"240 -183 CURVE",
+"243 -183 OFFCURVE",
+"247 -182 OFFCURVE",
+"250 -182 CURVE",
+"261 -151 LINE",
+"145 -263 LINE"
 );
 }
 );
@@ -75268,25 +75268,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"193 -263 LINE",
-"200 -255 LINE",
-"261 -188 OFFCURVE",
-"291 -153 OFFCURVE",
-"298 -118 CURVE",
-"307 -79 OFFCURVE",
-"283 -52 OFFCURVE",
-"245 -52 CURVE",
-"206 -52 OFFCURVE",
-"174 -80 OFFCURVE",
-"167 -116 CURVE",
-"159 -152 OFFCURVE",
-"181 -180 OFFCURVE",
-"217 -180 CURVE",
-"223 -180 OFFCURVE",
-"223 -179 OFFCURVE",
-"227 -179 CURVE",
-"236 -153 LINE",
-"147 -263 LINE"
+"178 -263 LINE",
+"186 -257 LINE",
+"271 -191 OFFCURVE",
+"307 -151 OFFCURVE",
+"315 -114 CURVE",
+"325 -66 OFFCURVE",
+"295 -36 OFFCURVE",
+"248 -36 CURVE",
+"200 -36 OFFCURVE",
+"160 -69 OFFCURVE",
+"152 -109 CURVE",
+"143 -150 OFFCURVE",
+"170 -183 OFFCURVE",
+"217 -183 CURVE",
+"220 -183 OFFCURVE",
+"224 -182 OFFCURVE",
+"227 -182 CURVE",
+"238 -151 LINE",
+"122 -263 LINE"
 );
 }
 );
@@ -75448,25 +75448,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"37 -263 LINE",
-"44 -255 LINE",
-"105 -188 OFFCURVE",
-"135 -153 OFFCURVE",
-"142 -118 CURVE",
-"151 -79 OFFCURVE",
-"127 -52 OFFCURVE",
-"89 -52 CURVE",
-"50 -52 OFFCURVE",
-"18 -80 OFFCURVE",
-"11 -116 CURVE",
-"3 -152 OFFCURVE",
-"25 -180 OFFCURVE",
-"61 -180 CURVE",
-"67 -180 OFFCURVE",
-"67 -179 OFFCURVE",
-"71 -179 CURVE",
-"80 -153 LINE",
-"-9 -263 LINE"
+"22 -263 LINE",
+"30 -257 LINE",
+"115 -191 OFFCURVE",
+"151 -151 OFFCURVE",
+"159 -114 CURVE",
+"169 -66 OFFCURVE",
+"139 -36 OFFCURVE",
+"92 -36 CURVE",
+"44 -36 OFFCURVE",
+"4 -69 OFFCURVE",
+"-4 -109 CURVE",
+"-13 -150 OFFCURVE",
+"14 -183 OFFCURVE",
+"61 -183 CURVE",
+"64 -183 OFFCURVE",
+"68 -182 OFFCURVE",
+"71 -182 CURVE",
+"82 -151 LINE",
+"-34 -263 LINE"
 );
 }
 );
@@ -75655,25 +75655,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"194 -263 LINE",
-"201 -255 LINE",
-"262 -188 OFFCURVE",
-"292 -153 OFFCURVE",
-"299 -118 CURVE",
-"308 -79 OFFCURVE",
-"284 -52 OFFCURVE",
-"246 -52 CURVE",
-"207 -52 OFFCURVE",
-"175 -80 OFFCURVE",
-"168 -116 CURVE",
-"160 -152 OFFCURVE",
-"182 -180 OFFCURVE",
-"218 -180 CURVE",
-"224 -180 OFFCURVE",
-"224 -179 OFFCURVE",
-"228 -179 CURVE",
-"237 -153 LINE",
-"148 -263 LINE"
+"179 -263 LINE",
+"187 -257 LINE",
+"272 -191 OFFCURVE",
+"308 -151 OFFCURVE",
+"316 -114 CURVE",
+"326 -66 OFFCURVE",
+"296 -36 OFFCURVE",
+"249 -36 CURVE",
+"201 -36 OFFCURVE",
+"161 -69 OFFCURVE",
+"153 -109 CURVE",
+"144 -150 OFFCURVE",
+"171 -183 OFFCURVE",
+"218 -183 CURVE",
+"221 -183 OFFCURVE",
+"225 -182 OFFCURVE",
+"228 -182 CURVE",
+"239 -151 LINE",
+"123 -263 LINE"
 );
 }
 );
@@ -75856,25 +75856,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"37 -263 LINE",
-"44 -255 LINE",
-"105 -188 OFFCURVE",
-"135 -153 OFFCURVE",
-"142 -118 CURVE",
-"151 -79 OFFCURVE",
-"127 -52 OFFCURVE",
-"89 -52 CURVE",
-"50 -52 OFFCURVE",
-"18 -80 OFFCURVE",
-"11 -116 CURVE",
-"3 -152 OFFCURVE",
-"25 -180 OFFCURVE",
-"61 -180 CURVE",
-"67 -180 OFFCURVE",
-"67 -179 OFFCURVE",
-"71 -179 CURVE",
-"80 -153 LINE",
-"-9 -263 LINE"
+"22 -263 LINE",
+"30 -257 LINE",
+"115 -191 OFFCURVE",
+"151 -151 OFFCURVE",
+"159 -114 CURVE",
+"169 -66 OFFCURVE",
+"139 -36 OFFCURVE",
+"92 -36 CURVE",
+"44 -36 OFFCURVE",
+"4 -69 OFFCURVE",
+"-4 -109 CURVE",
+"-13 -150 OFFCURVE",
+"14 -183 OFFCURVE",
+"61 -183 CURVE",
+"64 -183 OFFCURVE",
+"68 -182 OFFCURVE",
+"71 -182 CURVE",
+"82 -151 LINE",
+"-34 -263 LINE"
 );
 }
 );
@@ -76120,25 +76120,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"167 -263 LINE",
-"174 -255 LINE",
-"235 -188 OFFCURVE",
-"265 -153 OFFCURVE",
-"272 -118 CURVE",
-"281 -79 OFFCURVE",
-"257 -52 OFFCURVE",
-"219 -52 CURVE",
-"180 -52 OFFCURVE",
-"148 -80 OFFCURVE",
-"141 -116 CURVE",
-"133 -152 OFFCURVE",
-"155 -180 OFFCURVE",
-"191 -180 CURVE",
-"197 -180 OFFCURVE",
-"197 -179 OFFCURVE",
-"201 -179 CURVE",
-"210 -153 LINE",
-"121 -263 LINE"
+"152 -263 LINE",
+"160 -257 LINE",
+"245 -191 OFFCURVE",
+"281 -151 OFFCURVE",
+"289 -114 CURVE",
+"299 -66 OFFCURVE",
+"269 -36 OFFCURVE",
+"222 -36 CURVE",
+"174 -36 OFFCURVE",
+"134 -69 OFFCURVE",
+"126 -109 CURVE",
+"117 -150 OFFCURVE",
+"144 -183 OFFCURVE",
+"191 -183 CURVE",
+"194 -183 OFFCURVE",
+"198 -182 OFFCURVE",
+"201 -182 CURVE",
+"212 -151 LINE",
+"96 -263 LINE"
 );
 }
 );
@@ -76363,25 +76363,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"149 -263 LINE",
-"156 -255 LINE",
-"217 -188 OFFCURVE",
-"247 -153 OFFCURVE",
-"254 -118 CURVE",
-"263 -79 OFFCURVE",
-"239 -52 OFFCURVE",
-"201 -52 CURVE",
-"162 -52 OFFCURVE",
-"130 -80 OFFCURVE",
-"123 -116 CURVE",
-"115 -152 OFFCURVE",
-"137 -180 OFFCURVE",
-"173 -180 CURVE",
-"179 -180 OFFCURVE",
-"179 -179 OFFCURVE",
-"183 -179 CURVE",
-"192 -153 LINE",
-"103 -263 LINE"
+"134 -263 LINE",
+"142 -257 LINE",
+"227 -191 OFFCURVE",
+"263 -151 OFFCURVE",
+"271 -114 CURVE",
+"281 -66 OFFCURVE",
+"251 -36 OFFCURVE",
+"204 -36 CURVE",
+"156 -36 OFFCURVE",
+"116 -69 OFFCURVE",
+"108 -109 CURVE",
+"99 -150 OFFCURVE",
+"126 -183 OFFCURVE",
+"173 -183 CURVE",
+"176 -183 OFFCURVE",
+"180 -182 OFFCURVE",
+"183 -182 CURVE",
+"194 -151 LINE",
+"78 -263 LINE"
 );
 }
 );
@@ -102079,25 +102079,25 @@ paths = (
 {
 closed = 1;
 nodes = (
-"68 -263 LINE",
-"75 -255 LINE",
-"136 -188 OFFCURVE",
-"166 -153 OFFCURVE",
-"173 -118 CURVE",
-"182 -79 OFFCURVE",
-"158 -52 OFFCURVE",
-"120 -52 CURVE",
-"81 -52 OFFCURVE",
-"49 -80 OFFCURVE",
-"42 -116 CURVE",
-"34 -152 OFFCURVE",
-"56 -180 OFFCURVE",
-"92 -180 CURVE",
-"98 -180 OFFCURVE",
-"98 -179 OFFCURVE",
-"102 -179 CURVE",
-"111 -153 LINE",
-"22 -263 LINE"
+"53 -263 LINE",
+"61 -257 LINE",
+"146 -191 OFFCURVE",
+"182 -151 OFFCURVE",
+"190 -114 CURVE",
+"200 -66 OFFCURVE",
+"170 -36 OFFCURVE",
+"123 -36 CURVE",
+"75 -36 OFFCURVE",
+"35 -69 OFFCURVE",
+"27 -109 CURVE",
+"18 -150 OFFCURVE",
+"45 -183 OFFCURVE",
+"92 -183 CURVE",
+"95 -183 OFFCURVE",
+"99 -182 OFFCURVE",
+"102 -182 CURVE",
+"113 -151 LINE",
+"-3 -263 LINE"
 );
 }
 );
@@ -116999,25 +116999,25 @@ nodes = (
 {
 closed = 1;
 nodes = (
-"34 -263 LINE",
-"41 -255 LINE",
-"102 -188 OFFCURVE",
-"132 -153 OFFCURVE",
-"139 -118 CURVE",
-"148 -79 OFFCURVE",
-"124 -52 OFFCURVE",
-"86 -52 CURVE",
-"47 -52 OFFCURVE",
-"15 -80 OFFCURVE",
-"8 -116 CURVE",
-"0 -152 OFFCURVE",
-"22 -180 OFFCURVE",
-"58 -180 CURVE",
-"64 -180 OFFCURVE",
-"64 -179 OFFCURVE",
-"68 -179 CURVE",
-"77 -153 LINE",
-"-12 -263 LINE"
+"19 -263 LINE",
+"27 -257 LINE",
+"112 -191 OFFCURVE",
+"148 -151 OFFCURVE",
+"156 -114 CURVE",
+"166 -66 OFFCURVE",
+"136 -36 OFFCURVE",
+"89 -36 CURVE",
+"41 -36 OFFCURVE",
+"1 -69 OFFCURVE",
+"-7 -109 CURVE",
+"-16 -150 OFFCURVE",
+"11 -183 OFFCURVE",
+"58 -183 CURVE",
+"61 -183 OFFCURVE",
+"65 -182 OFFCURVE",
+"68 -182 CURVE",
+"79 -151 LINE",
+"-37 -263 LINE"
 );
 }
 );
@@ -121175,6 +121175,7 @@ greater = {
 };
 j = {
 "@MMK_R_Y" = -30;
+idieresis = 0;
 };
 numbersign = {
 "@MMK_R_A" = -30;
@@ -121199,6 +121200,12 @@ slash = {
 slash = -130;
 igrave = 0;
 Itilde = 0;
+Icircumflex = 0;
+Idieresis = 0;
+idieresis = 0;
+Imacron = 0;
+imacron = 0;
+icaron = 0;
 };
 t = {
 "@MMK_R_h" = 10;
@@ -121211,14 +121218,25 @@ x = {
 K = {
 igrave = 0;
 itilde = 0;
+idieresis = 0;
+imacron = 0;
+icaron = 0;
 };
 T = {
 igrave = 0;
 itilde = 30;
+icircumflex = 0;
+idieresis = 0;
+imacron = 0;
+icaron = 21;
 };
 V = {
 igrave = 50;
 itilde = 0;
+icircumflex = 0;
+idieresis = 0;
+imacron = 0;
+icaron = 0;
 };
 X = {
 igrave = 0;
@@ -121229,19 +121247,45 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+idieresis = 0;
+imacron = 0;
+Ydieresis = 0;
+icaron = 0;
 };
 Y = {
 parenright = 0;
+Yacute = 0;
+adieresis = -100;
+adieresis.ss01 = -90;
+egrave = -100;
+edieresis = -100;
+igrave = 0;
+idieresis = 0;
+ograve = -100;
+odieresis = -100;
+ecaron = -100;
+imacron = 0;
+Ydieresis = 0;
+icaron = 0;
 };
 d = {
 igrave = 0;
+icircumflex = 0;
+idieresis = 0;
 };
 l = {
 igrave = 0;
+icircumflex = 0;
+idieresis = 0;
 };
 Yacute = {
 braceright = 0;
 parenright = 0;
+Y = 0;
+Yacute = 0;
+adieresis = -100;
+adieresis.ss01 = -90;
+ecaron = -100;
 };
 dcroat = {
 itilde = 40;
@@ -121409,15 +121453,31 @@ parenright = 0;
 quotedbl = {
 igrave = 0;
 itilde = 0;
+icircumflex = 0;
+idieresis = 0;
+imacron = 0;
+icaron = 0;
 };
 quotesingle = {
 igrave = 0;
 itilde = 0;
+icircumflex = 0;
+idieresis = 0;
+imacron = 0;
+icaron = 0;
 };
 parenleft = {
 Itilde = 0;
 igrave = 0;
 itilde = 0;
+j = 11;
+Icircumflex = 0;
+Idieresis = 0;
+icircumflex = 0;
+idieresis = 0;
+Imacron = 0;
+imacron = 0;
+icaron = 0;
 };
 Q = {
 A = 0;
@@ -121438,10 +121498,22 @@ Adotbelow = 0;
 Agrave = 0;
 Ahookabove = 0;
 Atilde = 0;
+Adieresis = 0;
+AE = 0;
+Amacron = 0;
+Aogonek = 0;
+Acaron = 0;
 };
 braceleft = {
 Itilde = 2;
 igrave = 0;
+j = 24;
+Icircumflex = 7;
+Idieresis = 0;
+idieresis = 0;
+Imacron = 0;
+imacron = 0;
+icaron = 0;
 };
 Ohorn = {
 T = -110;
@@ -121505,9 +121577,360 @@ Dcroat = 0;
 };
 quoteleft = {
 Dcroat = 0;
+idieresis = 0;
 };
 quotedblleft = {
 Dcroat = 0;
+idieresis = 0;
+};
+E = {
+icircumflex = 0;
+idieresis = 0;
+igrave = 0;
+};
+F = {
+icircumflex = 0;
+idieresis = 0;
+igrave = 0;
+};
+H = {
+icircumflex = 0;
+idieresis = 0;
+};
+I.ss02 = {
+icaron = 0;
+icircumflex = 0;
+idieresis = 0;
+igrave = 0;
+};
+I = {
+icircumflex = 0;
+idieresis = 0;
+};
+J = {
+icircumflex = 0;
+idieresis = 0;
+};
+M = {
+icircumflex = 0;
+idieresis = 0;
+};
+N = {
+icircumflex = 0;
+idieresis = 0;
+};
+U = {
+icircumflex = 0;
+idieresis = 0;
+};
+W = {
+icaron = 0;
+icircumflex = 0;
+idieresis = 0;
+imacron = 0;
+};
+Z = {
+icircumflex = 0;
+idieresis = 0;
+};
+bracketleft = {
+Idieresis = 0;
+idieresis = 0;
+};
+f = {
+icaron = 27;
+icircumflex = 0;
+idieresis = 0;
+igrave = 0;
+imacron = 0;
+};
+i = {
+idieresis = 0;
+};
+AE = {
+icircumflex = 0;
+idieresis = 0;
+};
+Egrave = {
+icircumflex = 0;
+idieresis = 0;
+};
+Eacute = {
+icircumflex = 0;
+idieresis = 0;
+};
+Ecircumflex = {
+icircumflex = 0;
+idieresis = 0;
+};
+Edieresis = {
+icircumflex = 0;
+idieresis = 0;
+};
+Igrave.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+Iacute = {
+Icaron = 0;
+Igrave = 0;
+Imacron = 0;
+};
+Iacute.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+Icircumflex = {
+Icircumflex = 63;
+Idieresis = 5;
+braceright = 0;
+icircumflex = 0;
+idieresis = 0;
+parenright = 0;
+};
+Icircumflex.ss02 = {
+icircumflex = 0;
+idieresis = 0;
+};
+Idieresis = {
+Icircumflex = 16;
+Idieresis = 14;
+braceright = 0;
+icircumflex = 0;
+idieresis = 0;
+parenright = 0;
+};
+Idieresis.ss02 = {
+icircumflex = 0;
+idieresis = 0;
+};
+Ugrave = {
+icircumflex = 0;
+idieresis = 0;
+};
+Ucircumflex = {
+icircumflex = 0;
+idieresis = 0;
+};
+Udieresis = {
+icircumflex = 0;
+idieresis = 0;
+};
+iacute = {
+icaron = 0;
+igrave = 0;
+imacron = 0;
+};
+icircumflex = {
+asterisk = 0;
+b = 0;
+h = 0;
+icircumflex = 61;
+idieresis = 0;
+k = 0;
+l = 0;
+l.ss02 = 0;
+parenright = 0;
+question = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+idieresis = {
+asterisk = 0;
+b = 0;
+braceright = 0;
+edieresis = 0;
+exclam = 0;
+h = 0;
+i = 0;
+icircumflex = 14;
+idieresis = 12;
+j = 0;
+k = 0;
+l = 0;
+l.ss02 = 0;
+parenright = 0;
+question = 0;
+quotedbl = 0;
+quotedblright = 0;
+quoteright = 0;
+quotesingle = 0;
+ydieresis = 0;
+};
+udieresis = {
+idieresis = 0;
+};
+Aogonek = {
+braceright = 0;
+j = 0;
+parenright = 0;
+slash = 0;
+y = 12;
+};
+aogonek = {
+j = 0;
+};
+aogonek.ss01 = {
+j = 0;
+};
+dcaron = {
+b = 0;
+braceright = 0;
+bracketright = 0;
+exclam = 0;
+f = 0;
+h = 0;
+i = 0;
+j = 0;
+k = 0;
+l = 0;
+l.ss02 = 0;
+lacute = 0;
+lacute.ss02 = 0;
+lcaron = 0;
+lcaron.ss02 = 0;
+parenright = 0;
+quotedbl = 0;
+quotedblright = 27;
+quoteright = 27;
+quotesingle = 0;
+rcaron = 0;
+scaron = 0;
+};
+Eogonek = {
+j = 0;
+};
+Imacron = {
+Icaron = 11;
+Igrave = 0;
+Imacron = 85;
+braceright = 0;
+parenright = 0;
+};
+Imacron.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+imacron = {
+icaron = 9;
+igrave = 0;
+imacron = 83;
+parenright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Iogonek = {
+j = 0;
+};
+iogonek = {
+j = 0;
+};
+Kcommaaccent = {
+V = 0;
+imacron = 0;
+parenright = 0;
+};
+lcommaaccent = {
+j = 0;
+};
+Lcaron = {
+T = -180;
+Tcaron = -180;
+};
+lcaron = {
+b = 0;
+braceright = 0;
+bracketright = 0;
+exclam = 0;
+f = 0;
+h = 0;
+i = 0;
+j = 0;
+k = 0;
+l = 0;
+lacute = 0;
+lcaron = 0;
+parenright = 0;
+quotedbl = 0;
+quotedblright = 27;
+quoteright = 27;
+quotesingle = 0;
+scaron = 0;
+};
+lcaron.ss02 = {
+asterisk = 0;
+b = 0;
+braceright = 0;
+exclam = 0;
+f = 0;
+h = 0;
+i = 0;
+j = 0;
+k = 0;
+l.ss02 = 0;
+lacute.ss02 = 0;
+lcaron.ss02 = 0;
+parenright = 0;
+quotedbl = 0;
+quotedblright = 0;
+quoteright = 0;
+quotesingle = 0;
+scaron = 0;
+v = 0;
+w = 0;
+y = 0;
+yacute = 0;
+};
+OE = {
+icircumflex = 0;
+idieresis = 0;
+};
+Tcaron = {
+V = 0;
+adieresis.ss01 = -100;
+zcaron = -70;
+};
+tcaron = {
+braceright = 0;
+parenright = 0;
+rcaron = 0;
+y = -30;
+yacute = -30;
+};
+uogonek = {
+j = 0;
+};
+Ydieresis = {
+Y = 0;
+Ydieresis = 0;
+braceright = 0;
+edieresis = -100;
+egrave = -100;
+idieresis = 0;
+parenright = 0;
+};
+Icaron = {
+Icaron = 63;
+Igrave = 35;
+Imacron = 4;
+};
+Icaron.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+icaron = {
+braceright = 0;
+icaron = 61;
+igrave = 33;
+imacron = 0;
+l.ss02 = 0;
+parenright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Tcommaaccent = {
+V = 0;
+icircumflex = 0;
 };
 };
 "DFC78E06-237F-4D33-BFB3-2388B696AEC9" = {
@@ -121944,6 +122367,7 @@ greater = {
 };
 j = {
 "@MMK_R_Y" = -30;
+idieresis = 0;
 };
 numbersign = {
 "@MMK_R_A" = -40;
@@ -121969,6 +122393,12 @@ slash = {
 slash = -130;
 igrave = 58;
 Itilde = 32;
+Icircumflex = 21;
+Idieresis = 26;
+idieresis = 7;
+Imacron = 26;
+imacron = 5;
+icaron = 42;
 };
 t = {
 "@MMK_R_h" = 10;
@@ -121982,14 +122412,25 @@ x = {
 K = {
 igrave = 18;
 itilde = 12;
+idieresis = 14;
+imacron = 12;
+icaron = 19;
 };
 T = {
 igrave = 0;
 itilde = 30;
+icircumflex = 0;
+idieresis = 0;
+imacron = 30;
+icaron = 0;
 };
 V = {
 igrave = 50;
 itilde = 16;
+icircumflex = 0;
+idieresis = 22;
+imacron = 21;
+icaron = 22;
 };
 X = {
 igrave = 36;
@@ -122000,19 +122441,45 @@ Ygrave = 24;
 Ydotbelow = 24;
 Yhookabove = 24;
 Ytilde = 24;
+idieresis = 31;
+imacron = 31;
+Ydieresis = 17;
+icaron = 37;
 };
 Y = {
 parenright = 0;
+Yacute = 8;
+adieresis = -80;
+adieresis.ss01 = -90;
+egrave = -80;
+edieresis = -80;
+igrave = 18;
+idieresis = 24;
+ograve = -80;
+odieresis = -80;
+ecaron = -80;
+imacron = 23;
+Ydieresis = 8;
+icaron = 27;
 };
 d = {
 igrave = 0;
+icircumflex = 0;
+idieresis = 0;
 };
 l = {
 igrave = 0;
+icircumflex = 0;
+idieresis = 0;
 };
 Yacute = {
 braceright = 14;
 parenright = 0;
+Y = 28;
+Yacute = 28;
+adieresis = -80;
+adieresis.ss01 = -90;
+ecaron = -80;
 };
 dcroat = {
 itilde = 56;
@@ -122180,15 +122647,31 @@ parenright = 0;
 quotedbl = {
 igrave = 12;
 itilde = 14;
+icircumflex = 6;
+idieresis = 19;
+imacron = 16;
+icaron = 14;
 };
 quotesingle = {
 igrave = 12;
 itilde = 14;
+icircumflex = 6;
+idieresis = 19;
+imacron = 16;
+icaron = 13;
 };
 parenleft = {
 Itilde = 0;
 igrave = 26;
 itilde = 0;
+j = 0;
+Icircumflex = 0;
+Idieresis = 0;
+icircumflex = 0;
+idieresis = 6;
+Imacron = 0;
+imacron = 1;
+icaron = 18;
 };
 Q = {
 A = 0;
@@ -122209,10 +122692,22 @@ Adotbelow = 0;
 Agrave = 0;
 Ahookabove = 0;
 Atilde = 0;
+Adieresis = 0;
+AE = 0;
+Amacron = 0;
+Aogonek = 0;
+Acaron = 0;
 };
 braceleft = {
 Itilde = 16;
 igrave = 50;
+j = 10;
+Icircumflex = 18;
+Idieresis = 13;
+idieresis = 12;
+Imacron = 26;
+imacron = 0;
+icaron = 54;
 };
 Ohorn = {
 T = -70;
@@ -122276,9 +122771,360 @@ Dcroat = 0;
 };
 quoteleft = {
 Dcroat = 0;
+idieresis = 0;
 };
 quotedblleft = {
 Dcroat = 0;
+idieresis = 0;
+};
+E = {
+icircumflex = 0;
+idieresis = 0;
+igrave = 0;
+};
+F = {
+icircumflex = 0;
+idieresis = 0;
+igrave = 0;
+};
+H = {
+icircumflex = 0;
+idieresis = 0;
+};
+I.ss02 = {
+icaron = 0;
+icircumflex = 0;
+idieresis = 7;
+igrave = 0;
+};
+I = {
+icircumflex = 0;
+idieresis = 0;
+};
+J = {
+icircumflex = 0;
+idieresis = 0;
+};
+M = {
+icircumflex = 0;
+idieresis = 0;
+};
+N = {
+icircumflex = 0;
+idieresis = 0;
+};
+U = {
+icircumflex = 0;
+idieresis = 0;
+};
+W = {
+icaron = 12;
+icircumflex = 0;
+idieresis = 16;
+imacron = 14;
+};
+Z = {
+icircumflex = 0;
+idieresis = 0;
+};
+bracketleft = {
+Idieresis = 0;
+idieresis = 0;
+};
+f = {
+icaron = 21;
+icircumflex = 0;
+idieresis = 16;
+igrave = 12;
+imacron = 9;
+};
+i = {
+idieresis = 0;
+};
+AE = {
+icircumflex = 0;
+idieresis = 0;
+};
+Egrave = {
+icircumflex = 0;
+idieresis = 0;
+};
+Eacute = {
+icircumflex = 0;
+idieresis = 0;
+};
+Ecircumflex = {
+icircumflex = 0;
+idieresis = 0;
+};
+Edieresis = {
+icircumflex = 0;
+idieresis = 0;
+};
+Igrave.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+Iacute = {
+Icaron = 34;
+Igrave = 41;
+Imacron = 0;
+};
+Iacute.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+Icircumflex = {
+Icircumflex = 77;
+Idieresis = 35;
+braceright = 45;
+icircumflex = 0;
+idieresis = 0;
+parenright = 17;
+};
+Icircumflex.ss02 = {
+icircumflex = 0;
+idieresis = 7;
+};
+Idieresis = {
+Icircumflex = 53;
+Idieresis = 67;
+braceright = 42;
+icircumflex = 0;
+idieresis = 0;
+parenright = 14;
+};
+Idieresis.ss02 = {
+icircumflex = 0;
+idieresis = 7;
+};
+Ugrave = {
+icircumflex = 0;
+idieresis = 0;
+};
+Ucircumflex = {
+icircumflex = 0;
+idieresis = 0;
+};
+Udieresis = {
+icircumflex = 0;
+idieresis = 0;
+};
+iacute = {
+icaron = 45;
+igrave = 51;
+imacron = 4;
+};
+icircumflex = {
+asterisk = 0;
+b = 0;
+h = 0;
+icircumflex = 88;
+idieresis = 46;
+k = 0;
+l = 0;
+l.ss02 = 0;
+parenright = 0;
+question = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+idieresis = {
+asterisk = 0;
+b = 0;
+braceright = 0;
+edieresis = 0;
+exclam = 0;
+h = 0;
+i = 0;
+icircumflex = 64;
+idieresis = 77;
+j = 0;
+k = 0;
+l = 0;
+l.ss02 = 0;
+parenright = 0;
+question = 0;
+quotedbl = 0;
+quotedblright = 13;
+quoteright = 13;
+quotesingle = 0;
+ydieresis = 0;
+};
+udieresis = {
+idieresis = 0;
+};
+Aogonek = {
+braceright = 0;
+j = 64;
+parenright = 0;
+slash = 0;
+y = -65;
+};
+aogonek = {
+j = 48;
+};
+aogonek.ss01 = {
+j = 16;
+};
+dcaron = {
+b = 0;
+braceright = 52;
+bracketright = 3;
+exclam = 0;
+f = 0;
+h = 0;
+i = 0;
+j = 0;
+k = 0;
+l = 0;
+l.ss02 = 0;
+lacute = 0;
+lacute.ss02 = 0;
+lcaron = 0;
+lcaron.ss02 = 0;
+parenright = 24;
+quotedbl = 0;
+quotedblright = 29;
+quoteright = 29;
+quotesingle = 0;
+rcaron = 2;
+scaron = 0;
+};
+Eogonek = {
+j = 62;
+};
+Imacron = {
+Icaron = 32;
+Igrave = 25;
+Imacron = 58;
+braceright = 35;
+parenright = 7;
+};
+Imacron.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+imacron = {
+icaron = 42;
+igrave = 35;
+imacron = 69;
+parenright = 1;
+quotedblright = 32;
+quoteright = 32;
+};
+Iogonek = {
+j = 6;
+};
+iogonek = {
+j = 0;
+};
+Kcommaaccent = {
+V = 0;
+imacron = 12;
+parenright = 0;
+};
+lcommaaccent = {
+j = -16;
+};
+Lcaron = {
+T = -160;
+Tcaron = -160;
+};
+lcaron = {
+b = 0;
+braceright = 52;
+bracketright = 3;
+exclam = 0;
+f = 0;
+h = 0;
+i = 0;
+j = 0;
+k = 0;
+l = 0;
+lacute = 0;
+lcaron = 0;
+parenright = 25;
+quotedbl = 0;
+quotedblright = 29;
+quoteright = 29;
+quotesingle = 0;
+scaron = 0;
+};
+lcaron.ss02 = {
+asterisk = 0;
+b = 0;
+braceright = 24;
+exclam = 0;
+f = 0;
+h = 0;
+i = 0;
+j = 0;
+k = 0;
+l.ss02 = 0;
+lacute.ss02 = 0;
+lcaron.ss02 = 0;
+parenright = 0;
+quotedbl = 0;
+quotedblright = 1;
+quoteright = 1;
+quotesingle = 0;
+scaron = 0;
+v = 0;
+w = 0;
+y = 0;
+yacute = 0;
+};
+OE = {
+icircumflex = 0;
+idieresis = 0;
+};
+Tcaron = {
+V = 0;
+adieresis.ss01 = -90;
+zcaron = -90;
+};
+tcaron = {
+braceright = 34;
+parenright = 5;
+rcaron = 0;
+y = -17;
+yacute = -17;
+};
+uogonek = {
+j = 34;
+};
+Ydieresis = {
+Y = 28;
+Ydieresis = 28;
+braceright = 8;
+edieresis = -80;
+egrave = -80;
+idieresis = 44;
+parenright = 0;
+};
+Icaron = {
+Icaron = 77;
+Igrave = 70;
+Imacron = 27;
+};
+Icaron.ss02 = {
+icaron = 0;
+igrave = 0;
+};
+icaron = {
+braceright = 33;
+icaron = 88;
+igrave = 80;
+imacron = 38;
+l.ss02 = 0;
+parenright = 5;
+quotedblright = 0;
+quoteright = 0;
+};
+Tcommaaccent = {
+V = 0;
+icircumflex = 10;
 };
 };
 "1F0C3569-068D-41D8-99BF-71FC09839D59" = {
@@ -122691,6 +123537,8 @@ backslash = -150;
 };
 bracketleft = {
 "@MMK_R_s" = -30;
+Idieresis = 5;
+idieresis = 10;
 };
 c = {
 "@MMK_R_y" = -20;
@@ -122703,6 +123551,7 @@ greater = {
 };
 j = {
 "@MMK_R_Y" = -40;
+idieresis = 46;
 };
 numbersign = {
 "@MMK_R_A" = -40;
@@ -122723,6 +123572,12 @@ slash = {
 slash = -150;
 igrave = 52;
 Itilde = 34;
+Icircumflex = 47;
+Idieresis = 55;
+idieresis = 36;
+Imacron = 21;
+imacron = 0;
+icaron = 35;
 };
 x = {
 "@MMK_R_Y" = -50;
@@ -122731,14 +123586,25 @@ x = {
 K = {
 igrave = 52;
 itilde = 26;
+idieresis = 80;
+imacron = 18;
+icaron = 37;
 };
 T = {
 igrave = 18;
 itilde = 8;
+icircumflex = 32;
+idieresis = 52;
+imacron = 0;
+icaron = 0;
 };
 V = {
 igrave = 44;
 itilde = 18;
+icircumflex = 9;
+idieresis = 71;
+imacron = 15;
+icaron = 28;
 };
 X = {
 igrave = 28;
@@ -122749,19 +123615,45 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+idieresis = 54;
+imacron = 0;
+Ydieresis = 0;
+icaron = 11;
 };
 Y = {
 parenright = 20;
+Yacute = 10;
+adieresis = -77;
+adieresis.ss01 = -54;
+egrave = -92;
+edieresis = -59;
+igrave = 56;
+idieresis = 90;
+ograve = -100;
+odieresis = -67;
+ecaron = -101;
+imacron = 31;
+Ydieresis = 10;
+icaron = 47;
 };
 d = {
 igrave = 8;
+icircumflex = 7;
+idieresis = 27;
 };
 l = {
 igrave = 12;
+icircumflex = 9;
+idieresis = 30;
 };
 Yacute = {
 braceright = 0;
 parenright = 20;
+Y = 10;
+Yacute = 10;
+adieresis = -77;
+adieresis.ss01 = -54;
+ecaron = -101;
 };
 dcroat = {
 itilde = 41;
@@ -122929,15 +123821,31 @@ parenright = 54;
 quotedbl = {
 igrave = 38;
 itilde = 14;
+icircumflex = 15;
+idieresis = 66;
+imacron = 10;
+icaron = 23;
 };
 quotesingle = {
 igrave = 38;
 itilde = 14;
+icircumflex = 15;
+idieresis = 66;
+imacron = 10;
+icaron = 23;
 };
 parenleft = {
 Itilde = 26;
 igrave = 62;
 itilde = 24;
+j = 20;
+Icircumflex = 50;
+Idieresis = 43;
+icircumflex = 6;
+idieresis = 72;
+Imacron = 13;
+imacron = 11;
+icaron = 44;
 };
 Q = {
 A = 10;
@@ -122958,10 +123866,22 @@ Adotbelow = 12;
 Agrave = 12;
 Ahookabove = 12;
 Atilde = 12;
+Adieresis = 5;
+AE = 3;
+Amacron = 5;
+Aogonek = 5;
+Acaron = 3;
 };
 braceleft = {
 Itilde = 12;
 igrave = 46;
+j = 4;
+Icircumflex = 35;
+Idieresis = 47;
+idieresis = 61;
+Imacron = 0;
+imacron = 12;
+icaron = 28;
 };
 Ohorn = {
 T = -59;
@@ -123025,9 +123945,356 @@ Dcroat = 10;
 };
 quoteleft = {
 Dcroat = 20;
+idieresis = 4;
 };
 quotedblleft = {
 Dcroat = 20;
+idieresis = 4;
+};
+E = {
+icircumflex = 26;
+idieresis = 46;
+igrave = 5;
+};
+F = {
+icircumflex = 31;
+idieresis = 51;
+igrave = 10;
+};
+H = {
+icircumflex = 10;
+idieresis = 30;
+};
+I.ss02 = {
+icaron = 5;
+icircumflex = 35;
+idieresis = 56;
+igrave = 14;
+};
+I = {
+icircumflex = 10;
+idieresis = 30;
+};
+J = {
+icircumflex = 9;
+idieresis = 29;
+};
+M = {
+icircumflex = 10;
+idieresis = 30;
+};
+N = {
+icircumflex = 10;
+idieresis = 30;
+};
+U = {
+icircumflex = 9;
+idieresis = 29;
+};
+W = {
+icaron = 18;
+icircumflex = 12;
+idieresis = 61;
+imacron = 5;
+};
+Z = {
+icircumflex = 12;
+idieresis = 40;
+};
+f = {
+icaron = 16;
+icircumflex = 10;
+idieresis = 54;
+igrave = 26;
+imacron = 0;
+};
+i = {
+idieresis = 46;
+};
+AE = {
+icircumflex = 26;
+idieresis = 46;
+};
+Egrave = {
+icircumflex = 17;
+idieresis = 37;
+};
+Eacute = {
+icircumflex = 17;
+idieresis = 37;
+};
+Ecircumflex = {
+icircumflex = 17;
+idieresis = 37;
+};
+Edieresis = {
+icircumflex = 17;
+idieresis = 37;
+};
+Igrave.ss02 = {
+icaron = 5;
+igrave = 14;
+};
+Iacute = {
+Icaron = 66;
+Igrave = 75;
+Imacron = 7;
+};
+Iacute.ss02 = {
+icaron = 5;
+igrave = 14;
+};
+Icircumflex = {
+Icircumflex = 125;
+Idieresis = 95;
+braceright = 29;
+icircumflex = 10;
+idieresis = 30;
+parenright = 59;
+};
+Icircumflex.ss02 = {
+icircumflex = 35;
+idieresis = 56;
+};
+Idieresis = {
+Icircumflex = 123;
+Idieresis = 161;
+braceright = 51;
+icircumflex = 10;
+idieresis = 39;
+parenright = 76;
+};
+Idieresis.ss02 = {
+icircumflex = 35;
+idieresis = 56;
+};
+Ugrave = {
+icircumflex = 9;
+idieresis = 29;
+};
+Ucircumflex = {
+icircumflex = 9;
+idieresis = 29;
+};
+Udieresis = {
+icircumflex = 9;
+idieresis = 29;
+};
+iacute = {
+icaron = 58;
+igrave = 66;
+imacron = 5;
+};
+icircumflex = {
+asterisk = 19;
+b = 5;
+h = 5;
+icircumflex = 116;
+idieresis = 86;
+k = 5;
+l = 5;
+l.ss02 = 8;
+parenright = 7;
+question = 21;
+quotedblright = 22;
+quoteright = 22;
+};
+idieresis = {
+asterisk = 33;
+b = 27;
+braceright = 32;
+edieresis = 4;
+exclam = 20;
+h = 26;
+i = 31;
+icircumflex = 115;
+idieresis = 152;
+j = 11;
+k = 26;
+l = 26;
+l.ss02 = 29;
+parenright = 74;
+question = 26;
+quotedbl = 19;
+quotedblright = 75;
+quoteright = 75;
+quotesingle = 19;
+ydieresis = 6;
+};
+udieresis = {
+idieresis = 13;
+};
+Aogonek = {
+braceright = 6;
+j = 71;
+parenright = 36;
+slash = 39;
+y = -7;
+};
+aogonek = {
+j = 32;
+};
+aogonek.ss01 = {
+j = 34;
+};
+dcaron = {
+b = 20;
+braceright = 38;
+bracketright = 0;
+exclam = 14;
+f = 13;
+h = 19;
+i = 23;
+j = 3;
+k = 19;
+l = 19;
+l.ss02 = 22;
+lacute = 19;
+lacute.ss02 = 22;
+lcaron = 19;
+lcaron.ss02 = 22;
+parenright = 67;
+quotedbl = 4;
+quotedblright = 51;
+quoteright = 51;
+quotesingle = 4;
+rcaron = 42;
+scaron = 19;
+};
+Eogonek = {
+j = 29;
+};
+Imacron = {
+Icaron = 38;
+Igrave = 44;
+Imacron = 48;
+braceright = 0;
+parenright = 19;
+};
+Imacron.ss02 = {
+icaron = 5;
+igrave = 14;
+};
+imacron = {
+icaron = 29;
+igrave = 36;
+imacron = 40;
+parenright = 14;
+quotedblright = 14;
+quoteright = 14;
+};
+Iogonek = {
+j = 17;
+};
+iogonek = {
+j = 9;
+};
+Kcommaaccent = {
+V = 7;
+imacron = 18;
+parenright = 3;
+};
+lcommaaccent = {
+j = 0;
+};
+Lcaron = {
+T = -153;
+Tcaron = -153;
+};
+lcaron = {
+b = 20;
+braceright = 38;
+bracketright = 0;
+exclam = 14;
+f = 13;
+h = 19;
+i = 23;
+j = 3;
+k = 19;
+l = 19;
+lacute = 19;
+lcaron = 19;
+parenright = 67;
+quotedbl = 4;
+quotedblright = 51;
+quoteright = 51;
+quotesingle = 4;
+scaron = 19;
+};
+lcaron.ss02 = {
+asterisk = 4;
+b = 25;
+braceright = 42;
+exclam = 19;
+f = 18;
+h = 24;
+i = 28;
+j = 8;
+k = 24;
+l.ss02 = 27;
+lacute.ss02 = 27;
+lcaron.ss02 = 27;
+parenright = 72;
+quotedbl = 9;
+quotedblright = 57;
+quoteright = 57;
+quotesingle = 9;
+scaron = 24;
+v = 5;
+w = 5;
+y = 5;
+yacute = 5;
+};
+OE = {
+icircumflex = 26;
+idieresis = 46;
+};
+Tcaron = {
+V = 3;
+adieresis.ss01 = -61;
+zcaron = -97;
+};
+tcaron = {
+braceright = 0;
+parenright = 27;
+rcaron = 5;
+y = 0;
+yacute = 0;
+};
+uogonek = {
+j = 28;
+};
+Ydieresis = {
+Y = 10;
+Ydieresis = 10;
+braceright = 0;
+edieresis = -59;
+egrave = -92;
+idieresis = 90;
+parenright = 14;
+};
+Icaron = {
+Icaron = 125;
+Igrave = 137;
+Imacron = 52;
+};
+Icaron.ss02 = {
+icaron = 5;
+igrave = 14;
+};
+icaron = {
+braceright = 27;
+icaron = 116;
+igrave = 128;
+imacron = 43;
+l.ss02 = 4;
+parenright = 57;
+quotedblright = 7;
+quoteright = 7;
+};
+Tcommaaccent = {
+V = 3;
+icircumflex = 74;
 };
 };
 };

@@ -44,6 +44,7 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 - Added `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `ș ț ģ ķ ļ ņ ŗ`, `Ω Δ μ π τ φ ω ∑ √ ∞`, `← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ✓ ✕ ★ ☆`, `⌘ ⇧ ⌥ ⌃ ⌫ ↵`, `′ ″ ₿ №`.
 - Fixed `Ľ`, italic `ĺ` and `¤`, italic dashes and comma accents.
 - Fixed Vietnamese accents running into the next character, as in `thứ?`, `thể)` and `Tư”`, and a few tight italic pairs, as in `QA` and `XY`.
+- Fixed accents of 12 more languages running into the next character, as in `ąj`, `ľk` and `ï)`, and `(j`.
 - Removed the `:be:` ligature, a company logo.
 
 Everything else keeps its shape and spacing. Changes in each version: [CHANGELOG](CHANGELOG.md).

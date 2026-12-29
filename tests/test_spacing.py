@@ -1,6 +1,7 @@
-"""Vietnamese accents must not run into the next character."""
+"""Accents must not run into the next character."""
 
 import unicodedata
+from string import ascii_lowercase
 
 import pytest
 from conftest import VARIABLE, load
@@ -8,6 +9,7 @@ from fontTools.pens.basePen import BasePen
 from shapely.affinity import translate
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
+from test_languages import ALPHABETS
 
 TONES = ["", "\u0300", "\u0301", "\u0303", "\u0309", "\u0323"]
 LETTERS = [unicodedata.normalize("NFC", v + t) for v in "aăâeêioôơuưy" for t in TONES]
@@ -74,3 +76,44 @@ def test_accents_keep_clear_of_the_next_character(path, weight):
     assert tight_pairs(load(path), weight, double_storey, ss01=True) == {}
     apart = [pair for pair in PAIRS if set(unicodedata.normalize("NFD", pair)) & set("Il")]
     assert tight_pairs(load(path), weight, apart, ss02=True) == {}
+
+
+def language_pairs(alphabet: str) -> list[str]:
+    """The accented letters of a language next to its other letters, quotes and brackets."""
+    lower = [letter for letter in alphabet if letter.isalpha()]
+    upper = [letter.upper() for letter in lower if letter not in "ßı"]
+    all_lower, all_upper = [*lower, *ascii_lowercase], [*upper, *ascii_lowercase.upper()]
+    pairs = {
+        *(a + b for a in lower + upper for b in all_lower + list(CLOSING)),
+        *(a + b for a in all_lower + all_upper + list(OPENING) for b in lower),
+        *(a + b for a in upper for b in all_upper),
+        *(a + b for a in all_upper + list(OPENING) for b in upper),
+    }
+    return sorted(pairs)
+
+
+@pytest.mark.parametrize("weight", [100, 400, 700, 900])
+@pytest.mark.parametrize("path", VARIABLE, ids=lambda path: path.stem)
+@pytest.mark.parametrize("language", ALPHABETS)
+def test_other_languages_keep_clear_too(language, path, weight):
+    pairs = language_pairs(ALPHABETS[language])
+    assert tight_pairs(load(path), weight, pairs) == {}
+
+
+@pytest.mark.parametrize("weight", [100, 400, 700, 900])
+@pytest.mark.parametrize("path", VARIABLE, ids=lambda path: path.stem)
+def test_brackets_keep_clear_of_j(path, weight):
+    assert tight_pairs(load(path), weight, ["(j", "{j"]) == {}
+
+
+@pytest.mark.parametrize("path", VARIABLE, ids=lambda path: path.stem)
+def test_comma_below_grows_with_the_weight(path):
+    font = load(path)
+    name = font.cmap[0x326]
+    outlines = [
+        outline(font.tt.getGlyphSet(location={"wght": weight}), name)
+        for weight in (100, 400, 700, 900)
+    ]
+    areas = [shape.area for shape in outlines]
+    assert areas == sorted(areas) and areas[-1] > 1.2 * areas[1]
+    assert min(shape.bounds[1] for shape in outlines) >= font.tt["hhea"].descent

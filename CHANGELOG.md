@@ -4,6 +4,10 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Fixed:** accented letters of 12 more languages no longer touch the character beside them: `ąj`, `ľk`, `ď”`, `ï)`, `Yï`.
+- **Fixed:** `(j` and `{j` no longer touch.
+- **Fixed:** the comma below `ș ț ģ ķ ļ ņ ŗ` gets heavier in the bold weights.
+
 ## [1.1.0] - 2026-12-29
 
 - **Added:** stylistic set `ss02`, where `I l 0 6 9` are easy to tell apart, and a slashed zero (`zero`).
