@@ -2,7 +2,7 @@ name: Publish npm package
 
 # Every release tag (v*) builds and tests the fonts, then publishes
 # @homielab/vietnam-ui-sans at the version in package.json. Trusted publishing
-# (OIDC, no token): npm trusts this file name in homielab/vietnam-ui-sans and
+# (OIDC, no token): npm trusts this file name in homielab/vietnam-ui-fonts and
 # the `npm` environment. A version already on npm is skipped.
 on:
   push:

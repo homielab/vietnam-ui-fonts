@@ -22,7 +22,7 @@ body {
 }
 ```
 
-For Figma, Office and apps, install the TTF files from the [releases](https://github.com/homielab/vietnam-ui-sans/releases).
+For Figma, Office and apps, install the TTF files from the [releases](https://github.com/homielab/vietnam-ui-fonts/releases).
 
 | Feature | What it does |
 | --- | --- |
@@ -54,7 +54,7 @@ uv run pytest
 
 ## Credits
 
-Be Vietnam Pro is by Lâm Bảo, Tony Le and ViệtAnh Nguyễn of [Yellow Type Foundry](https://yellowtype.com/), with Rosalie Wagner. They are not involved in this font; report problems [here](https://github.com/homielab/vietnam-ui-sans/issues).
+Be Vietnam Pro is by Lâm Bảo, Tony Le and ViệtAnh Nguyễn of [Yellow Type Foundry](https://yellowtype.com/), with Rosalie Wagner. They are not involved in this font; report problems [here](https://github.com/homielab/vietnam-ui-fonts/issues).
 
 ## License
 

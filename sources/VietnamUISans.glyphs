@@ -16,7 +16,7 @@ code = "a aacute abreve abreveacute abrevedotbelow abrevegrave abrevehookabove a
 name = Lowercase;
 }
 );
-copyright = "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro). Copyright 2026 The Vietnam UI Sans Project Authors (https://github.com/homielab/vietnam-ui-sans)";
+copyright = "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro). Copyright 2026 The Vietnam UI Sans Project Authors (https://github.com/homielab/vietnam-ui-fonts)";
 customParameters = (
 {
 name = "Enforce Compatibility Check";
