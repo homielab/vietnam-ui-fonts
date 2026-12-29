@@ -41,6 +41,32 @@ FACE = """@font-face {{
 }}
 """
 
+# Arial sized like the font, so text does not move when the font arrives. Each weight has the
+# width of Vietnamese and English text in the font over its width in Arial, halfway between the two.
+ARIAL = ("Arial", "ArialMT", "Liberation Sans")
+ARIAL_BOLD = ("Arial Bold", "Arial-BoldMT", "Liberation Sans Bold")
+FALLBACKS = [
+    (100, ARIAL, 1.041),
+    (200, ARIAL, 1.055),
+    (300, ARIAL, 1.070),
+    (400, ARIAL, 1.085),
+    (500, ARIAL, 1.097),
+    (600, ARIAL_BOLD, 1.031),
+    (700, ARIAL_BOLD, 1.042),
+    (800, ARIAL_BOLD, 1.054),
+    (900, ARIAL_BOLD, 1.065),
+]
+FALLBACK_FACE = """@font-face {{
+  font-family: 'Vietnam UI Sans Fallback';
+  font-weight: {weight};
+  src: {local};
+  size-adjust: {scale:.1%};
+  ascent-override: {ascent:.2%};
+  descent-override: {descent:.2%};
+  line-gap-override: 0%;
+}}
+"""
+
 
 def fontmake(source: str, *args: str) -> None:
     with tempfile.TemporaryDirectory() as tmp:
@@ -129,6 +155,21 @@ def build_web(italic: bool) -> str:
     return FACE.format(style="italic" if italic else "normal", file=file)
 
 
+def fallback_css() -> str:
+    font = TTFont(FONTS / "variable" / f"{STYLES[False]}[wght].ttf")
+    em, hhea = font["head"].unitsPerEm, font["hhea"]
+    return "\n".join(
+        FALLBACK_FACE.format(
+            weight=weight,
+            local=", ".join(f"local('{name}')" for name in names),
+            scale=scale,
+            ascent=hhea.ascent / em / scale,
+            descent=-hhea.descent / em / scale,
+        )
+        for weight, names, scale in FALLBACKS
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variable", action="store_true", help="skip the static fonts")
@@ -146,7 +187,7 @@ def main() -> None:
             jobs += [pool.submit(finish_static, path) for job in static for path in job.result()]
         for job in jobs:
             job.result()
-        css = "\n".join(build_web(italic) for italic in STYLES)
+        css = "\n".join([*(build_web(italic) for italic in STYLES), fallback_css()])
     (FONTS / "web" / "index.css").write_text(css)
     for folder in ("roman", "italic"):
         if (FONTS / "ttf" / folder).exists():

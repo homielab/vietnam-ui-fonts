@@ -18,9 +18,11 @@ bun add @homielab/vietnam-ui-sans
 @import '@homielab/vietnam-ui-sans';
 
 body {
-  font-family: 'Vietnam UI Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  font-family: 'Vietnam UI Sans', 'Vietnam UI Sans Fallback', system-ui, sans-serif;
 }
 ```
+
+The fallback is Arial scaled to the same size, so text does not jump while the font loads.
 
 Give Vietnamese text a line height of 1.5 or more: at less, `ệ` can touch an `Ẳ` on the line below.
 
