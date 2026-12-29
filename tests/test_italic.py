@@ -27,7 +27,8 @@ def test_no_glyph_is_left_upright(pair, weight):
     same = {
         chr(code)
         for code, glyph in italic.cmap.items()
-        if outline(italic, glyph, weight) and outline(italic, glyph, weight) == outline(roman, glyph, weight)
+        if outline(italic, glyph, weight)
+        and outline(italic, glyph, weight) == outline(roman, glyph, weight)
     }
     assert same <= UPRIGHT
 

@@ -23,6 +23,11 @@ def test_describes_where_it_comes_from(font):
     assert "https://github.com/bettergui/BeVietnamPro" in description
 
 
+def test_variable_instances_have_their_own_postscript_prefix(variable):
+    prefix = variable.tt["name"].getDebugName(25)
+    assert prefix == ("VietnamUISansItalic" if variable.italic else "VietnamUISansRoman")
+
+
 def test_italic_is_marked_italic(font):
     assert bool(font.tt["head"].macStyle & 2) == font.italic
     assert bool(font.tt["OS/2"].fsSelection & 1) == font.italic
@@ -30,7 +35,12 @@ def test_italic_is_marked_italic(font):
 
 def test_every_weight_is_built(variable):
     axis = variable.tt["fvar"].axes[0]
-    assert (axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) == ("wght", 100, 400, 900)
+    assert (axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) == (
+        "wght",
+        100,
+        400,
+        900,
+    )
     assert len(variable.tt["fvar"].instances) == 9
     assert len(VARIABLE) == 2 and len(STATIC) == 18
 
