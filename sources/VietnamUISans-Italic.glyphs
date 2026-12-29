@@ -12,7 +12,7 @@ code = "a aacute abreve abreveacute abrevedotbelow abrevegrave abrevehookabove a
 name = Lowercase;
 }
 );
-copyright = "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)";
+copyright = "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro). Copyright 2026 The Vietnam UI Sans Project Authors (https://github.com/homielab/vietnam-ui-sans)";
 customParameters = (
 {
 name = "Enforce Compatibility Check";
@@ -40,6 +40,10 @@ name = licenseURL;
 value = "https://scripts.sil.org/OFL";
 },
 {
+name = description;
+value = "Vietnam UI Sans is part of the Vietnam UI project (https://github.com/homielab/vui). It is based on Be Vietnam Pro (https://github.com/bettergui/BeVietnamPro) by Lam Bao, Tony Le and Vietanh Nguyen of Yellow Type Foundry.";
+},
+{
 name = Axes;
 value = (
 {
@@ -52,7 +56,7 @@ Tag = wght;
 date = "2021-06-13 08:13:04 +0000";
 designer = "Lam Bao, Tony Le, Vietanh Nguyen";
 designerURL = "https://yellowtype.com/";
-familyName = "Be Vietnam Pro";
+familyName = "Vietnam UI Sans";
 featurePrefixes = (
 {
 automatic = 1;
@@ -118,7 +122,7 @@ name = case;
 },
 {
 automatic = 1;
-code = "lookupflag IgnoreMarks;\012sub colon s t a r colon by colon_s_t_a_r_colon.liga;\012sub colon b e colon by colon_b_e_colon.liga;\012sub colon d d colon by colon_d_d_colon.liga;\012sub f f i by f_f_i.liga;\012sub f f by f_f.liga;\012sub f i by f_i.liga;\012";
+code = "lookupflag IgnoreMarks;\012sub colon s t a r colon by colon_s_t_a_r_colon.liga;\012sub colon d d colon by colon_d_d_colon.liga;\012sub f f i by f_f_i.liga;\012sub f f by f_f.liga;\012sub f i by f_i.liga;\012";
 name = liga;
 },
 {
@@ -88779,132 +88783,6 @@ widthMetricsKey = space;
 unicode = 00A0;
 },
 {
-glyphname = colon_b_e_colon.liga;
-lastChange = "2021-03-06 06:50:59 +0000";
-layers = (
-{
-layerId = "3EF6EAEC-888F-4BA2-8550-D36A3DFF40E2";
-paths = (
-{
-closed = 1;
-nodes = (
-"384 0 LINE SMOOTH",
-"554 0 OFFCURVE",
-"690 121 OFFCURVE",
-"690 266 CURVE SMOOTH",
-"690 355 OFFCURVE",
-"638 422 OFFCURVE",
-"557 440 CURVE",
-"562 353 OFFCURVE",
-"521 267 OFFCURVE",
-"366 267 CURVE SMOOTH",
-"137 267 LINE",
-"44 0 LINE"
-);
-},
-{
-closed = 1;
-nodes = (
-"417 458 LINE SMOOTH",
-"546 458 OFFCURVE",
-"629 529 OFFCURVE",
-"629 633 CURVE SMOOTH",
-"629 691 OFFCURVE",
-"603 733 OFFCURVE",
-"546 750 CURVE",
-"542 692 OFFCURVE",
-"516 635 OFFCURVE",
-"407 635 CURVE SMOOTH",
-"261 635 LINE",
-"200 458 LINE"
-);
-}
-);
-width = 795;
-},
-{
-layerId = "DFC78E06-237F-4D33-BFB3-2388B696AEC9";
-paths = (
-{
-closed = 1;
-nodes = (
-"384 0 LINE SMOOTH",
-"554 0 OFFCURVE",
-"690 121 OFFCURVE",
-"690 266 CURVE SMOOTH",
-"690 355 OFFCURVE",
-"638 422 OFFCURVE",
-"557 440 CURVE",
-"562 353 OFFCURVE",
-"521 267 OFFCURVE",
-"366 267 CURVE SMOOTH",
-"137 267 LINE",
-"44 0 LINE"
-);
-},
-{
-closed = 1;
-nodes = (
-"417 458 LINE SMOOTH",
-"546 458 OFFCURVE",
-"629 529 OFFCURVE",
-"629 633 CURVE SMOOTH",
-"629 691 OFFCURVE",
-"603 733 OFFCURVE",
-"546 750 CURVE",
-"542 692 OFFCURVE",
-"516 635 OFFCURVE",
-"407 635 CURVE SMOOTH",
-"261 635 LINE",
-"200 458 LINE"
-);
-}
-);
-width = 795;
-},
-{
-layerId = "1F0C3569-068D-41D8-99BF-71FC09839D59";
-paths = (
-{
-closed = 1;
-nodes = (
-"384 0 LINE SMOOTH",
-"554 0 OFFCURVE",
-"690 121 OFFCURVE",
-"690 266 CURVE SMOOTH",
-"690 355 OFFCURVE",
-"638 422 OFFCURVE",
-"557 440 CURVE",
-"562 353 OFFCURVE",
-"521 267 OFFCURVE",
-"366 267 CURVE SMOOTH",
-"137 267 LINE",
-"44 0 LINE"
-);
-},
-{
-closed = 1;
-nodes = (
-"417 458 LINE SMOOTH",
-"546 458 OFFCURVE",
-"629 529 OFFCURVE",
-"629 633 CURVE SMOOTH",
-"629 691 OFFCURVE",
-"603 733 OFFCURVE",
-"546 750 CURVE",
-"542 692 OFFCURVE",
-"516 635 OFFCURVE",
-"407 635 CURVE SMOOTH",
-"261 635 LINE",
-"200 458 LINE"
-);
-}
-);
-width = 798;
-}
-);
-},
-{
 glyphname = colon_d_d_colon.liga;
 lastChange = "2021-03-14 09:41:58 +0000";
 layers = (
@@ -109043,8 +108921,8 @@ x = {
 };
 };
 };
-manufacturer = "Yellow Type Foundry";
-manufacturerURL = "https://yellowtype.com/";
+manufacturer = HomieLab;
+manufacturerURL = "https://homielab.com";
 unitsPerEm = 1000;
 userData = {
 GSDimensionPlugin.Dimensions = {
@@ -109057,5 +108935,5 @@ GSDimensionPlugin.Dimensions = {
 };
 };
 versionMajor = 1;
-versionMinor = 2;
+versionMinor = 0;
 }
