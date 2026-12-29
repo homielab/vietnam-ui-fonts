@@ -5,6 +5,7 @@ What changed in each version, newest first.
 ## [Unreleased]
 
 - **Added:** stylistic set `ss02`, where `I l 0 6 9` are easy to tell apart, and a slashed zero (`zero`).
+- **Changed:** with `tabular-nums`, `+ − × ÷ =` and the other math signs are as wide as digits, so columns with signs line up.
 
 ## [1.0.1] - 2026-12-29
 

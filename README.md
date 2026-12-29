@@ -28,7 +28,7 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 
 | Feature | What it does |
 | --- | --- |
-| `tnum` | Digits of equal width (`font-variant-numeric: tabular-nums`) |
+| `tnum` | Digits and math signs of equal width (`font-variant-numeric: tabular-nums`) |
 | `frac` | Fractions: `14/67` |
 | `case` | Brackets and colons aligned to capitals |
 | `ss01` | Double-storey `a` |
