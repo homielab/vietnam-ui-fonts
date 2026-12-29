@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
 First version, based on Be Vietnam Pro 1.002.
 
 - **Added:** tabular figures; `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `ș ț ģ ķ ļ ņ ŗ`, `Ω Δ μ π τ φ ω ∑ √ ∞`, `← ↑ → ↓ ↔ ✓ ′ ″ ₿ №`; a web package, `@homielab/vietnam-ui-sans`.
