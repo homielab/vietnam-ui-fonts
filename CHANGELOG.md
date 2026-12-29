@@ -7,3 +7,4 @@
 - Numbers line up in tables and stop jumping when they change, with `font-variant-numeric: tabular-nums`.
 - The accent of italic `ĺ` no longer floats far above the letter.
 - Italic `¤`, dashes and comma accents now lean like the letters.
+- New characters: `ǎ ǐ ǒ ǔ` and the other pinyin vowels, `Ω Δ π ∑ √ ∞`, arrows, `✓`, `′ ″`, `₿` and `№`.

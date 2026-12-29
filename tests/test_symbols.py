@@ -1,0 +1,28 @@
+import pytest
+from fontTools.pens.areaPen import AreaPen
+
+
+@pytest.mark.parametrize(
+    "characters",
+    ["ǎǐǒǔǍǏǑǓ", "ǖǘǚǜǕǗǙǛ", "ΩΔπ\u2126\u2206∑√∞", "←↑→↓↔✓", "′″₿№\u2011"],
+    ids=["caron", "pinyin-u", "math", "arrows", "marks"],
+)
+def test_has_symbols(font, characters):
+    assert [c for c in characters if ord(c) not in font.cmap] == []
+
+
+def test_decomposed_carons_compose(font):
+    for composed, decomposed in (("ǎ", "a\u030c"), ("ǐ", "i\u030c"), ("ǚ", "u\u0308\u030c")):
+        assert font.shape(decomposed) == font.shape(composed)
+
+
+def test_symbols_get_heavier_with_the_weight(variable):
+    """Masters that don't match would fold the outline between them."""
+    for character in "ΩΔπ∑√∞←↑→↓↔✓′″₿№":
+        areas = []
+        for weight in range(100, 901, 100):
+            glyphs = variable.tt.getGlyphSet(location={"wght": weight})
+            pen = AreaPen(glyphs)
+            glyphs[variable.cmap[ord(character)]].draw(pen)
+            areas.append(abs(pen.value))
+        assert areas == sorted(areas), character
