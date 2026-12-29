@@ -1,0 +1,57 @@
+name: Publish npm package
+
+# Every release tag (v*) builds and tests the fonts, then publishes
+# @homielab/vietnam-ui-sans at the version in package.json. Trusted publishing
+# (OIDC, no token): npm trusts this file name in homielab/vietnam-ui-sans and
+# the `npm` environment. A version already on npm is skipped.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@homielab/vietnam-ui-sans
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag and whether npm has this version
+        id: check
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match package.json ${version}"
+            exit 1
+          fi
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://registry.npmjs.org/@homielab/vietnam-ui-sans/${version}")" = 200 ]; then
+            echo "::notice::npm already has ${version}"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.publish == 'true'
+        name: Build and test
+        run: |
+          pipx install uv
+          uv run --locked scripts/build.py
+          uv run --locked pytest -q
+      - if: steps.check.outputs.publish == 'true'
+        name: Publish
+        run: npm publish --access public

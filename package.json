@@ -1,0 +1,27 @@
+{
+  "name": "@homielab/vietnam-ui-sans",
+  "version": "1.0.0",
+  "description": "Vietnam UI Sans, the typeface of the Vietnam UI project (github.com/homielab/vui), based on Be Vietnam Pro (github.com/bettergui/BeVietnamPro)",
+  "keywords": ["font", "typeface", "sans-serif", "variable-font", "vietnamese", "vietnam-ui", "be-vietnam-pro", "tabular-figures"],
+  "homepage": "https://github.com/homielab/vietnam-ui-sans",
+  "bugs": "https://github.com/homielab/vietnam-ui-sans/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homielab/vietnam-ui-sans.git"
+  },
+  "license": "OFL-1.1",
+  "author": "HomieLab (https://homielab.com)",
+  "contributors": ["Lam Bao", "Tony Le", "Vietanh Nguyen"],
+  "style": "./fonts/web/index.css",
+  "exports": {
+    ".": "./fonts/web/index.css",
+    "./index.css": "./fonts/web/index.css",
+    "./files/*": "./fonts/web/files/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "files": ["fonts/web", "OFL.txt", "AUTHORS.txt", "CONTRIBUTORS.txt"],
+  "publishConfig": {
+    "access": "public"
+  }
+}

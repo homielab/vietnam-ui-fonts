@@ -4,7 +4,31 @@ An open source sans serif for interfaces, with first-class Vietnamese. It is **p
 
 *Vietnam UI Sans là font chữ của dự án [Vietnam UI](https://vui.homielab.com), phát triển tiếp từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro).*
 
+![Specimen: weights, Vietnamese accents, tabular figures and symbols](docs/specimen.png)
+
 Nine weights from Thin to Black, upright and italic, as variable and static fonts.
+
+## Use
+
+On the web, one variable font per slope. Pages in Vietnamese or English download about 50 KB; the rest (Central European letters, `Ω`, `№`…) loads only when a page needs it.
+
+```sh
+bun add @homielab/vietnam-ui-sans
+```
+
+```css
+@import '@homielab/vietnam-ui-sans';
+
+body {
+  font-family: 'Vietnam UI Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+```
+
+For Figma, Office and apps, install the TTF files from the [releases](https://github.com/homielab/vietnam-ui-sans/releases).
 
 ## Changes from Be Vietnam Pro
 
@@ -16,12 +40,16 @@ Nine weights from Thin to Black, upright and italic, as variable and static font
 
 Everything else, letter shapes and spacing included, stays as it was drawn.
 
+## Known issue
+
+Excel on Windows may draw a cell higher when it contains a character outside ASCII, such as `ü` or `€` ([reported for Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro/issues/13)). The line metrics are unchanged: raising them would push text off centre in buttons and change the line height of every page.
+
 ## Build
 
 With [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv run scripts/build.py    # fonts/variable, fonts/ttf, fonts/webfonts
+uv run scripts/build.py    # fonts/variable, fonts/ttf, fonts/webfonts, fonts/web
 uv run pytest              # checks the built fonts
 ```
 
