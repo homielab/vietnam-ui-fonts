@@ -14,7 +14,7 @@ foreach ($size in 9, 10, 11, 12, 14, 18) {
   foreach ($style in 'Regular', 'Bold', 'Italic') {
     $font = [System.Drawing.Font]::new('Vietnam UI Sans', [single]$size, [System.Drawing.FontStyle]$style)
     [System.Windows.Forms.TextRenderer]::DrawText($graphics, "$size $text", $font, (New-Object System.Drawing.Point 8, $y), [System.Drawing.Color]::Black, [System.Drawing.Color]::White, $flags)
-    $y += $font.Height + 2
+    $y += [System.Windows.Forms.TextRenderer]::MeasureText($graphics, $text, $font, (New-Object System.Drawing.Size 9999, 999), $flags).Height
   }
 }
 $font = [System.Drawing.Font]::new('Vietnam UI Sans', [single]24)
