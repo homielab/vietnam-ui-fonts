@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Fixed:** `import '@homielab/vietnam-ui-sans'` passes the type check in TypeScript projects such as Next.js.
+
 ## [1.0.0] - 2026-12-29
 
 First version, based on Be Vietnam Pro 1.002.
