@@ -9,6 +9,7 @@ Nine weights from Thin to Black, upright and italic, as variable and static font
 ## Changes from Be Vietnam Pro
 
 - The `:be:` ligature, which drew a company logo, is gone.
+- Tabular figures (`font-variant-numeric: tabular-nums`), so numbers line up in tables and don't jump when they change.
 
 Everything else, letter shapes and spacing included, stays as it was drawn.
 
