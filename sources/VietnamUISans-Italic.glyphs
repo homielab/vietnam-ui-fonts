@@ -124312,5 +124312,5 @@ GSDimensionPlugin.Dimensions = {
 };
 };
 versionMajor = 1;
-versionMinor = 10;
+versionMinor = 11;
 }

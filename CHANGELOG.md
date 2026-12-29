@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-29
+
 - **Fixed:** accented letters of 12 more languages no longer touch the character beside them: `ąj`, `ľk`, `ď”`, `ï)`, `Yï`.
 - **Fixed:** `(j` and `{j` no longer touch.
 - **Fixed:** the comma below `ș ț ģ ķ ļ ņ ŗ` gets heavier in the bold weights.
