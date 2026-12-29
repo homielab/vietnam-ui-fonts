@@ -12,12 +12,12 @@ $text = [regex]::Unescape('Nh\u1EEFng ng\u01B0\u1EDDi th\u1EE3 g\u1ED1m v\u1EABn
 $y = 8
 foreach ($size in 9, 10, 11, 12, 14, 18) {
   foreach ($style in 'Regular', 'Bold', 'Italic') {
-    $font = New-Object System.Drawing.Font 'Vietnam UI Sans', $size, $style
+    $font = [System.Drawing.Font]::new('Vietnam UI Sans', [single]$size, [System.Drawing.FontStyle]$style)
     [System.Windows.Forms.TextRenderer]::DrawText($graphics, "$size $text", $font, (New-Object System.Drawing.Point 8, $y), [System.Drawing.Color]::Black, [System.Drawing.Color]::White, $flags)
     $y += $font.Height + 2
   }
 }
-$font = New-Object System.Drawing.Font 'Vietnam UI Sans', 24
+$font = [System.Drawing.Font]::new('Vietnam UI Sans', [single]24)
 "family found: $($font.Name)"
 foreach ($word in 'Mueller', ([regex]::Unescape('M\u00FCller')), ([regex]::Unescape('50 \u20AC')), ([regex]::Unescape('\u1EB2n'))) {
   $cell = New-Object System.Drawing.Bitmap 300, 90
