@@ -39,7 +39,7 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 ## Changes from Be Vietnam Pro
 
 - Added tabular figures.
-- Added `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `ș ț ģ ķ ļ ņ ŗ`, `Ω Δ μ π τ φ ω ∑ √ ∞`, `← ↑ → ↓ ↔ ✓ ′ ″ ₿ №`.
+- Added `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `ș ț ģ ķ ļ ņ ŗ`, `Ω Δ μ π τ φ ω ∑ √ ∞`, `← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ✓ ✕ ★ ☆`, `⌘ ⇧ ⌥ ⌃ ⌫ ↵`, `′ ″ ₿ №`.
 - Fixed `Ľ`, italic `ĺ` and `¤`, italic dashes and comma accents.
 - Fixed Vietnamese accents running into the next character, as in `thứ?`, `thể)` and `Tư”`, and a few tight italic pairs, as in `QA` and `XY`.
 - Removed the `:be:` ligature, a company logo.

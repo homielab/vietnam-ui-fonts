@@ -4,7 +4,7 @@ import pytest
 from fontTools.pens.recordingPen import RecordingPen
 
 # Round, or pointing somewhere: the same in both slopes.
-UPRIGHT = set("←↑→↓↔✓")
+UPRIGHT = set("←↑→↓↔↕↖↗↘↙↵⏎⌃⌘⌥⌫⇧✓✕★☆")
 
 
 def outline(font, glyph, weight):
