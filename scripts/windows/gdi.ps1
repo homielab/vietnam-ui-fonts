@@ -1,0 +1,30 @@
+# Draws the static fonts with GDI, which Office and older apps use, and prints what GDI
+# reads from them. Accented and plain words must sit on the same baseline.
+Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+Add-Type -Namespace Win -Name Gdi -MemberDefinition '[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResourceEx(string path, uint flags, IntPtr reserved);'
+Get-ChildItem fonts/ttf/*.ttf | ForEach-Object { [void][Win.Gdi]::AddFontResourceEx($_.FullName, 0, [IntPtr]::Zero) }
+
+$bitmap = New-Object System.Drawing.Bitmap 1150, 900
+$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+$graphics.Clear([System.Drawing.Color]::White)
+$flags = [System.Windows.Forms.TextFormatFlags]'NoPadding, NoPrefix'
+$text = [regex]::Unescape('Nh\u1EEFng ng\u01B0\u1EDDi th\u1EE3 g\u1ED1m v\u1EABn gi\u1EEF l\u1EEDa l\u00F2. \u1EA8m \u01B0\u1EDBt, nghi\u1EC5m nhi\u00EAn, khu\u1EF7u tay, \u1EB2 \u1EB4 1.250.000 \u20AB')
+$y = 8
+foreach ($size in 9, 10, 11, 12, 14, 18) {
+  foreach ($style in 'Regular', 'Bold', 'Italic') {
+    $font = New-Object System.Drawing.Font 'Vietnam UI Sans', $size, $style
+    [System.Windows.Forms.TextRenderer]::DrawText($graphics, "$size $text", $font, (New-Object System.Drawing.Point 8, $y), [System.Drawing.Color]::Black, [System.Drawing.Color]::White, $flags)
+    $y += $font.Height + 2
+  }
+}
+$font = New-Object System.Drawing.Font 'Vietnam UI Sans', 24
+"family found: $($font.Name)"
+foreach ($word in 'Mueller', ([regex]::Unescape('M\u00FCller')), ([regex]::Unescape('50 \u20AC')), ([regex]::Unescape('\u1EB2n'))) {
+  $cell = New-Object System.Drawing.Bitmap 300, 90
+  $g = [System.Drawing.Graphics]::FromImage($cell); $g.Clear([System.Drawing.Color]::White)
+  [System.Windows.Forms.TextRenderer]::DrawText($g, $word, $font, (New-Object System.Drawing.Point 4, 10), [System.Drawing.Color]::Black, [System.Drawing.Color]::White, $flags)
+  $rows = 0..89 | Where-Object { $r = $_; (0..299 | Where-Object { $cell.GetPixel($_, $r).GetBrightness() -lt 0.4 } | Select-Object -First 1) -ne $null }
+  $box = [System.Windows.Forms.TextRenderer]::MeasureText($g, $word, $font, (New-Object System.Drawing.Size 999, 999), $flags)
+  "{0,-8} ink rows {1}-{2}, box height {3}" -f $word, $rows[0], $rows[-1], $box.Height
+}
+$bitmap.Save("$PWD/windows/gdi.png")
