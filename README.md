@@ -22,6 +22,8 @@ body {
 }
 ```
 
+Give Vietnamese text a line height of 1.5 or more: at less, `ệ` can touch an `Ẳ` on the line below.
+
 For Figma, Office and apps, install the TTF files from the [releases](https://github.com/homielab/vietnam-ui-fonts/releases).
 
 | Feature | What it does |
@@ -37,9 +39,10 @@ For Figma, Office and apps, install the TTF files from the [releases](https://gi
 - Added tabular figures.
 - Added `ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ`, `ș ț ģ ķ ļ ņ ŗ`, `Ω Δ μ π τ φ ω ∑ √ ∞`, `← ↑ → ↓ ↔ ✓ ′ ″ ₿ №`.
 - Fixed `Ľ`, italic `ĺ` and `¤`, italic dashes and comma accents.
+- Fixed Vietnamese accents running into the next character, as in `thứ?`, `thể)` and `Tư”`, and a few tight italic pairs, as in `QA` and `XY`.
 - Removed the `:be:` ligature, a company logo.
 
-Other letters keep their shape and spacing.
+Everything else keeps its shape and spacing.
 
 Known issue: Excel on Windows may shift cells that contain characters such as `ü` or `€` ([original report](https://github.com/bettergui/BeVietnamPro/issues/13)).
 

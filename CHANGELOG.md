@@ -10,4 +10,5 @@
 - New characters: `ǎ ǐ ǒ ǔ` and the other pinyin vowels, `Ω Δ μ π τ φ ω ∑ √ ∞`, arrows, `✓`, `′ ″`, `₿` and `№`.
 - Romanian and Latvian letters: `ș ț ģ ķ ļ ņ ŗ`.
 - The accent of `Ľ` is drawn the way Slovak writes it.
+- Vietnamese accents no longer run into the next character, as in `thứ?`, `thể)` and `Tư”`.
 - A web package, `@homielab/vietnam-ui-sans`: one import, all nine weights in about 65 KB.

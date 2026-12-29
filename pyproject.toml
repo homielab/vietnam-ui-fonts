@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["glyphslib", "pytest", "uharfbuzz"]
+dev = ["glyphslib", "pytest", "shapely", "uharfbuzz"]
 
 [tool.uv]
 package = false

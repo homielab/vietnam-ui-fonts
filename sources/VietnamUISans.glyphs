@@ -113962,6 +113962,7 @@ slash = {
 "@MMK_R_three" = -50;
 "@MMK_R_two" = -50;
 slash = -130;
+Itilde = 0;
 };
 t = {
 "@MMK_R_h" = 10;
@@ -113973,6 +113974,124 @@ x = {
 };
 zero = {
 "@MMK_R_T" = -50;
+};
+T = {
+itilde = 30;
+};
+V = {
+itilde = 0;
+};
+iacute = {
+parenright = 0;
+};
+dcroat = {
+itilde = 40;
+};
+itilde = {
+braceright = 0;
+parenright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorn = {
+quotedblright = 0;
+quoteright = 0;
+Itilde = 42;
+};
+uhorn = {
+guillemetright = 0;
+quotedblright = 0;
+quoteright = 0;
+itilde = 65;
+};
+acircumflexacute = {
+braceright = 0;
+};
+acircumflexhookabove = {
+braceright = 0;
+parenright = 0;
+};
+ecircumflexacute = {
+braceright = 0;
+parenright = 0;
+};
+ecircumflexhookabove = {
+braceright = 0;
+parenright = 0;
+};
+ocircumflexacute = {
+braceright = 0;
+};
+ocircumflexhookabove = {
+braceright = 0;
+parenright = 0;
+};
+Uhornacute = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhornacute = {
+guillemetright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorngrave = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhorngrave = {
+guillemetright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhornhookabove = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhornhookabove = {
+guillemetright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorntilde = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhorntilde = {
+guillemetright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorndotbelow = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhorndotbelow = {
+guillemetright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+acircumflexacute.ss01 = {
+braceright = 0;
+parenright = 0;
+};
+acircumflexhookabove.ss01 = {
+braceright = 0;
+parenright = 0;
+};
+quotedbl = {
+itilde = 0;
+};
+quotesingle = {
+itilde = 0;
+};
+parenleft = {
+Itilde = 0;
+igrave = 0;
+itilde = 0;
+};
+braceleft = {
+Itilde = 0;
 };
 };
 "9D6BE6F2-0D0F-4D93-9FAF-A0B52FAE1934" = {
@@ -114457,6 +114576,7 @@ slash = {
 "@MMK_R_three" = -50;
 "@MMK_R_two" = -50;
 slash = -130;
+Itilde = 16;
 };
 t = {
 "@MMK_R_h" = 10;
@@ -114466,6 +114586,124 @@ x = {
 "@MMK_R_Y" = -40;
 "@MMK_R_a" = -20;
 "@MMK_R_y" = 0;
+};
+T = {
+itilde = 30;
+};
+V = {
+itilde = 0;
+};
+iacute = {
+parenright = 0;
+};
+dcroat = {
+itilde = 44;
+};
+itilde = {
+braceright = 4;
+parenright = 0;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorn = {
+quotedblright = 0;
+quoteright = 0;
+Itilde = 70;
+};
+uhorn = {
+guillemetright = 8;
+quotedblright = 0;
+quoteright = 0;
+itilde = 73;
+};
+acircumflexacute = {
+braceright = 0;
+};
+acircumflexhookabove = {
+braceright = 0;
+parenright = 0;
+};
+ecircumflexacute = {
+braceright = 0;
+parenright = 0;
+};
+ecircumflexhookabove = {
+braceright = 0;
+parenright = 0;
+};
+ocircumflexacute = {
+braceright = 0;
+};
+ocircumflexhookabove = {
+braceright = 0;
+parenright = 0;
+};
+Uhornacute = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhornacute = {
+guillemetright = 8;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorngrave = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhorngrave = {
+guillemetright = 8;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhornhookabove = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhornhookabove = {
+guillemetright = 8;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorntilde = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhorntilde = {
+guillemetright = 8;
+quotedblright = 0;
+quoteright = 0;
+};
+Uhorndotbelow = {
+quotedblright = 0;
+quoteright = 0;
+};
+uhorndotbelow = {
+guillemetright = 8;
+quotedblright = 0;
+quoteright = 0;
+};
+acircumflexacute.ss01 = {
+braceright = 0;
+parenright = 0;
+};
+acircumflexhookabove.ss01 = {
+braceright = 0;
+parenright = 0;
+};
+quotedbl = {
+itilde = 8;
+};
+quotesingle = {
+itilde = 8;
+};
+parenleft = {
+Itilde = 0;
+igrave = 0;
+itilde = 0;
+};
+braceleft = {
+Itilde = 2;
 };
 };
 "D085834A-C5B8-45AD-B7CB-7C394966C9BB" = {
@@ -114922,6 +115160,7 @@ slash = {
 "@MMK_R_Y" = 40;
 "@MMK_R_seven" = 50;
 slash = -150;
+Itilde = 28;
 };
 x = {
 "@MMK_R_Y" = -50;
@@ -114929,6 +115168,124 @@ x = {
 };
 zero = {
 "@MMK_R_T" = -20;
+};
+T = {
+itilde = 8;
+};
+V = {
+itilde = 12;
+};
+iacute = {
+parenright = 16;
+};
+dcroat = {
+itilde = 39;
+};
+itilde = {
+braceright = 10;
+parenright = 20;
+quotedblright = 14;
+quoteright = 14;
+};
+Uhorn = {
+quotedblright = 34;
+quoteright = 34;
+Itilde = 104;
+};
+uhorn = {
+guillemetright = 56;
+quotedblright = 72;
+quoteright = 72;
+itilde = 112;
+};
+acircumflexacute = {
+braceright = 16;
+};
+acircumflexhookabove = {
+braceright = 10;
+parenright = 20;
+};
+ecircumflexacute = {
+braceright = 46;
+parenright = 34;
+};
+ecircumflexhookabove = {
+braceright = 42;
+parenright = 50;
+};
+ocircumflexacute = {
+braceright = 20;
+};
+ocircumflexhookabove = {
+braceright = 14;
+parenright = 24;
+};
+Uhornacute = {
+quotedblright = 34;
+quoteright = 34;
+};
+uhornacute = {
+guillemetright = 56;
+quotedblright = 72;
+quoteright = 72;
+};
+Uhorngrave = {
+quotedblright = 34;
+quoteright = 34;
+};
+uhorngrave = {
+guillemetright = 56;
+quotedblright = 72;
+quoteright = 72;
+};
+Uhornhookabove = {
+quotedblright = 34;
+quoteright = 34;
+};
+uhornhookabove = {
+guillemetright = 56;
+quotedblright = 72;
+quoteright = 72;
+};
+Uhorntilde = {
+quotedblright = 34;
+quoteright = 34;
+};
+uhorntilde = {
+guillemetright = 56;
+quotedblright = 72;
+quoteright = 72;
+};
+Uhorndotbelow = {
+quotedblright = 34;
+quoteright = 34;
+};
+uhorndotbelow = {
+guillemetright = 56;
+quotedblright = 72;
+quoteright = 72;
+};
+acircumflexacute.ss01 = {
+braceright = 66;
+parenright = 52;
+};
+acircumflexhookabove.ss01 = {
+braceright = 60;
+parenright = 68;
+};
+quotedbl = {
+itilde = 0;
+};
+quotesingle = {
+itilde = 0;
+};
+parenleft = {
+Itilde = 16;
+igrave = 12;
+itilde = 10;
+};
+braceleft = {
+Itilde = 8;
 };
 };
 };
