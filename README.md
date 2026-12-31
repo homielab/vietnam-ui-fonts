@@ -22,6 +22,12 @@ body {
 }
 ```
 
+Without a build step, load it from jsDelivr in the `<head>`, then set `font-family` as above:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homielab/vietnam-ui-sans@1/fonts/web/index.css">
+```
+
 The fallback is Arial scaled to the same size, so text does not jump while the font loads.
 
 Give Vietnamese text a line height of 1.5 or more: at less, `ệ` can touch an `Ẳ` on the line below.
