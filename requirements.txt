@@ -1,0 +1,5 @@
+# The locked versions are in uv.lock.
+brotli
+fontmake
+fonttools
+ttfautohint-py
