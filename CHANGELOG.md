@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-31
+
 - **Added:** Vietnam UI Serif, a reading and title serif based on Literata, in eight weights with a true italic: no Vietnamese accents that touch, letters as tall as in the Sans, light web files; web package `@homielab/vietnam-ui-serif`.
 - **Added:** Vietnam UI Mono, a coding font in eight weights, upright and italic: Vietnamese that stays readable at 12 px, Latin, Greek and Cyrillic, 143 ligatures, box drawing for terminals; web package `@homielab/vietnam-ui-mono`.
 - **Added:** `scripts/benchmark.py` measures the Mono against six other coding fonts, `scripts/benchmark_text.py` the Sans and the Serif against fonts of their kind.

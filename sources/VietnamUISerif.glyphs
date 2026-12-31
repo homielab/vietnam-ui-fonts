@@ -864238,5 +864238,5 @@ name = hStem0;
 );
 unitsPerEm = 1000;
 versionMajor = 1;
-versionMinor = 20;
+versionMinor = 30;
 }
