@@ -114,7 +114,16 @@ def build_variable(italic: bool) -> None:
     add_stat(font, italic)
     # The prefix macOS and PDF tools use to name each instance.
     prefix = "VietnamUISans" + ("Italic" if italic else "Roman")
-    font["name"].setName(prefix, 25, 3, 1, 0x409)
+    names = font["name"]
+    names.setName(prefix, 25, 3, 1, 0x409)
+    for instance in font["fvar"].instances:
+        if instance.coordinates["wght"] == 400:  # the default must have the name of the font
+            instance.postscriptNameID = 6
+            continue
+        style = names.getDebugName(instance.subfamilyNameID).replace(" ", "")
+        instance.postscriptNameID = names.addMultilingualName(
+            {"en": f"{prefix}-{style}"}, ttFont=font, mac=False
+        )
     font.save(path)
     to_woff2(path)
 
