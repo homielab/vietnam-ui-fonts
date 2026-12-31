@@ -1,0 +1,35 @@
+{
+  "name": "@homielab/vietnam-ui-mono",
+  "version": "1.2.0",
+  "description": "Vietnam UI Mono, the monospaced typeface of the Vietnam UI project (github.com/homielab/vui), drawn from Vietnam UI Sans and Be Vietnam Pro",
+  "keywords": ["font", "typeface", "monospace", "programming-font", "variable-font", "vietnamese", "vietnam-ui", "terminal", "coding"],
+  "homepage": "https://github.com/homielab/vietnam-ui-fonts",
+  "bugs": "https://github.com/homielab/vietnam-ui-fonts/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homielab/vietnam-ui-fonts.git",
+    "directory": "packages/mono"
+  },
+  "license": "OFL-1.1",
+  "author": "HomieLab (https://homielab.com)",
+  "contributors": ["Lam Bao", "Tony Le", "Vietanh Nguyen"],
+  "style": "./index.css",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.css"
+    },
+    "./index.css": {
+      "types": "./index.d.ts",
+      "default": "./index.css"
+    },
+    "./files/*": "./files/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "files": ["files", "index.css", "index.d.ts", "OFL.txt"],
+  "publishConfig": {
+    "access": "public"
+  }
+}

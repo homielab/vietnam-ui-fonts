@@ -1,9 +1,10 @@
 name: Publish npm package
 
 # Every release tag (v*) builds and tests the fonts, then publishes
-# @homielab/vietnam-ui-sans at the version in package.json. Trusted publishing
-# (OIDC, no token): npm trusts this file name in homielab/vietnam-ui-fonts and
-# the `npm` environment. A version already on npm is skipped.
+# @homielab/vietnam-ui-sans, -mono and -serif at the version in package.json.
+# Trusted publishing (OIDC, no token): npm trusts this file name in
+# homielab/vietnam-ui-fonts and the `npm` environment, for each package. A
+# version already on npm is skipped.
 on:
   push:
     tags: ['v*']
@@ -40,18 +41,28 @@ jobs:
             echo "::error::tag ${GITHUB_REF_NAME} does not match package.json ${version}"
             exit 1
           fi
-          if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://registry.npmjs.org/@homielab/vietnam-ui-sans/${version}")" = 200 ]; then
-            echo "::notice::npm already has ${version}"
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.check.outputs.publish == 'true'
+          for name in sans mono serif; do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://registry.npmjs.org/@homielab/vietnam-ui-${name}/${version}")" = 200 ]; then
+              echo "::notice::npm already has ${name} ${version}"
+              echo "${name}=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "${name}=true" >> "$GITHUB_OUTPUT"
+            fi
+          done
+      - if: steps.check.outputs.sans == 'true' || steps.check.outputs.mono == 'true' || steps.check.outputs.serif == 'true'
         name: Build and test
         run: |
           pipx install uv
           uv run --locked scripts/build.py
           uv run --locked pytest -q
-      - if: steps.check.outputs.publish == 'true'
-        name: Publish
+      - if: steps.check.outputs.sans == 'true'
+        name: Publish the Sans
         run: npm publish --access public
+      - if: steps.check.outputs.mono == 'true'
+        name: Publish the Mono
+        run: npm publish --access public
+        working-directory: packages/mono
+      - if: steps.check.outputs.serif == 'true'
+        name: Publish the Serif
+        run: npm publish --access public
+        working-directory: packages/serif

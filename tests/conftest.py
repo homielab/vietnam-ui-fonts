@@ -5,12 +5,16 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 FONTS = Path(__file__).resolve().parent.parent / "fonts"
-VARIABLE = sorted((FONTS / "variable").glob("*.ttf"))
-STATIC = sorted((FONTS / "ttf").glob("*.ttf"))
+VARIABLE = sorted((FONTS / "variable").glob("VietnamUISans*.ttf"))
+STATIC = sorted((FONTS / "ttf").glob("VietnamUISans-*.ttf"))
+MONO_VARIABLE = sorted((FONTS / "variable").glob("VietnamUIMono*.ttf"))
+MONO_STATIC = sorted((FONTS / "ttf").glob("VietnamUIMono-*.ttf"))
+SERIF_VARIABLE = sorted((FONTS / "variable").glob("VietnamUISerif*.ttf"))
+SERIF_STATIC = sorted((FONTS / "ttf").glob("VietnamUISerif-*.ttf"))
 
 
 def pytest_configure():
-    if not VARIABLE or not STATIC:
+    if not all((VARIABLE, STATIC, MONO_VARIABLE, MONO_STATIC, SERIF_VARIABLE, SERIF_STATIC)):
         pytest.exit("No fonts to test: run `uv run scripts/build.py` first", returncode=2)
 
 
@@ -57,4 +61,24 @@ def font(request) -> Font:
 
 @pytest.fixture(params=VARIABLE, ids=lambda path: path.stem)
 def variable(request) -> Font:
+    return load(request.param)
+
+
+@pytest.fixture(params=MONO_VARIABLE + MONO_STATIC, ids=lambda path: path.stem)
+def mono(request) -> Font:
+    return load(request.param)
+
+
+@pytest.fixture(params=MONO_VARIABLE, ids=lambda path: path.stem)
+def mono_variable(request) -> Font:
+    return load(request.param)
+
+
+@pytest.fixture(params=SERIF_VARIABLE + SERIF_STATIC, ids=lambda path: path.stem)
+def serif(request) -> Font:
+    return load(request.param)
+
+
+@pytest.fixture(params=SERIF_VARIABLE, ids=lambda path: path.stem)
+def serif_variable(request) -> Font:
     return load(request.param)

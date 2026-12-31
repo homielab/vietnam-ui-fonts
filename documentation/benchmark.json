@@ -1,0 +1,979 @@
+{
+  "Vietnam UI Mono": {
+    "vietnamese": 147,
+    "characters": 1034,
+    "ligatures": 139,
+    "x_height": 550,
+    "cap_height": 730,
+    "box": 16,
+    "worst": {
+      "tones_400_lower_11": [
+        1.46,
+        "iì"
+      ],
+      "tones_400_lower_12": [
+        1.61,
+        "iì"
+      ],
+      "tones_400_lower_13": [
+        2.04,
+        "ií"
+      ],
+      "tones_400_lower_14": [
+        2.39,
+        "iì"
+      ],
+      "tones_400_upper_11": [
+        1.29,
+        "ẮẰ"
+      ],
+      "tones_400_upper_12": [
+        1.55,
+        "ẮẰ"
+      ],
+      "tones_400_upper_13": [
+        1.97,
+        "ẮẰ"
+      ],
+      "tones_400_upper_14": [
+        2.4,
+        "ẮẰ"
+      ],
+      "code_400_11": [
+        2.28,
+        "hn"
+      ],
+      "code_400_12": [
+        2.69,
+        "hn"
+      ],
+      "code_400_13": [
+        3.14,
+        "hn"
+      ],
+      "code_400_14": [
+        3.62,
+        "hn"
+      ],
+      "tones_700_lower_11": [
+        2.17,
+        "ií"
+      ],
+      "tones_700_lower_12": [
+        1.82,
+        "iì"
+      ],
+      "tones_700_lower_13": [
+        2.23,
+        "iì"
+      ],
+      "tones_700_lower_14": [
+        2.67,
+        "iì"
+      ],
+      "tones_700_upper_11": [
+        1.33,
+        "ẮẰ"
+      ],
+      "tones_700_upper_12": [
+        1.57,
+        "ẮẰ"
+      ],
+      "tones_700_upper_13": [
+        1.87,
+        "ẮẰ"
+      ],
+      "tones_700_upper_14": [
+        2.23,
+        "ẮẰ"
+      ],
+      "code_700_11": [
+        3.47,
+        "hn"
+      ],
+      "code_700_12": [
+        4.1,
+        "hn"
+      ],
+      "code_700_13": [
+        4.78,
+        "hn"
+      ],
+      "code_700_14": [
+        5.51,
+        "hn"
+      ]
+    },
+    "weights": 8,
+    "size": 69.2,
+    "tones_400_lower_11": 2.33,
+    "tones_400_lower_12": 2.79,
+    "tones_400_lower_13": 3.63,
+    "tones_400_lower_14": 3.9,
+    "tones_400_upper_11": 2.22,
+    "tones_400_upper_12": 2.75,
+    "tones_400_upper_13": 3.37,
+    "tones_400_upper_14": 3.78,
+    "code_400_11": 7.01,
+    "pairs_400_11": 7.89,
+    "code_400_12": 8.52,
+    "pairs_400_12": 9.58,
+    "code_400_13": 10.15,
+    "pairs_400_13": 11.38,
+    "code_400_14": 11.95,
+    "pairs_400_14": 13.47,
+    "tones_700_lower_11": 3.14,
+    "tones_700_lower_12": 3.66,
+    "tones_700_lower_13": 4.55,
+    "tones_700_lower_14": 5.13,
+    "tones_700_upper_11": 2.82,
+    "tones_700_upper_12": 3.33,
+    "tones_700_upper_13": 4.23,
+    "tones_700_upper_14": 4.71,
+    "code_700_11": 8.05,
+    "pairs_700_11": 9.21,
+    "code_700_12": 9.66,
+    "pairs_700_12": 10.98,
+    "code_700_13": 11.41,
+    "pairs_700_13": 13.0,
+    "code_700_14": 13.39,
+    "pairs_700_14": 15.09,
+    "even_300_lower": 0.151,
+    "even_300_upper": 0.177,
+    "even_300_digits": 0.124,
+    "even_400_lower": 0.144,
+    "even_400_upper": 0.172,
+    "even_400_digits": 0.116,
+    "even_500_lower": 0.142,
+    "even_500_upper": 0.168,
+    "even_500_digits": 0.11,
+    "even_700_lower": 0.139,
+    "even_700_upper": 0.16,
+    "even_700_digits": 0.096
+  },
+  "JetBrains Mono": {
+    "vietnamese": 147,
+    "characters": 976,
+    "ligatures": 138,
+    "x_height": 550,
+    "cap_height": 730,
+    "box": 8,
+    "worst": {
+      "tones_400_lower_11": [
+        1.25,
+        "ií"
+      ],
+      "tones_400_lower_12": [
+        1.43,
+        "ií"
+      ],
+      "tones_400_lower_13": [
+        1.67,
+        "ií"
+      ],
+      "tones_400_lower_14": [
+        2.01,
+        "ií"
+      ],
+      "tones_400_upper_11": [
+        1.02,
+        "ỐỔ"
+      ],
+      "tones_400_upper_12": [
+        1.25,
+        "ỐỔ"
+      ],
+      "tones_400_upper_13": [
+        1.55,
+        "ỐỔ"
+      ],
+      "tones_400_upper_14": [
+        1.8,
+        "ỐỔ"
+      ],
+      "code_400_11": [
+        2.14,
+        "hn"
+      ],
+      "code_400_12": [
+        2.42,
+        "hn"
+      ],
+      "code_400_13": [
+        2.89,
+        "hn"
+      ],
+      "code_400_14": [
+        3.33,
+        "hn"
+      ],
+      "tones_700_lower_11": [
+        1.38,
+        "iì"
+      ],
+      "tones_700_lower_12": [
+        1.74,
+        "iì"
+      ],
+      "tones_700_lower_13": [
+        1.91,
+        "iì"
+      ],
+      "tones_700_lower_14": [
+        2.29,
+        "ií"
+      ],
+      "tones_700_upper_11": [
+        1.22,
+        "ẰẲ"
+      ],
+      "tones_700_upper_12": [
+        1.43,
+        "ỒỔ"
+      ],
+      "tones_700_upper_13": [
+        1.7,
+        "ẰẲ"
+      ],
+      "tones_700_upper_14": [
+        2.24,
+        "ẰẲ"
+      ],
+      "code_700_11": [
+        2.73,
+        "hn"
+      ],
+      "code_700_12": [
+        3.26,
+        "hn"
+      ],
+      "code_700_13": [
+        3.77,
+        "hn"
+      ],
+      "code_700_14": [
+        4.39,
+        "hn"
+      ]
+    },
+    "weights": 8,
+    "size": 69.9,
+    "tones_400_lower_11": 1.67,
+    "tones_400_lower_12": 2.0,
+    "tones_400_lower_13": 2.46,
+    "tones_400_lower_14": 2.8,
+    "tones_400_upper_11": 1.64,
+    "tones_400_upper_12": 1.99,
+    "tones_400_upper_13": 2.46,
+    "tones_400_upper_14": 2.85,
+    "code_400_11": 6.72,
+    "pairs_400_11": 7.49,
+    "code_400_12": 8.16,
+    "pairs_400_12": 9.05,
+    "code_400_13": 9.78,
+    "pairs_400_13": 10.88,
+    "code_400_14": 11.44,
+    "pairs_400_14": 12.71,
+    "tones_700_lower_11": 2.18,
+    "tones_700_lower_12": 2.66,
+    "tones_700_lower_13": 3.08,
+    "tones_700_lower_14": 3.69,
+    "tones_700_upper_11": 2.07,
+    "tones_700_upper_12": 2.56,
+    "tones_700_upper_13": 2.96,
+    "tones_700_upper_14": 3.55,
+    "code_700_11": 7.88,
+    "pairs_700_11": 8.71,
+    "code_700_12": 9.43,
+    "pairs_700_12": 10.42,
+    "code_700_13": 11.21,
+    "pairs_700_13": 12.49,
+    "code_700_14": 13.07,
+    "pairs_700_14": 14.59,
+    "even_300_lower": 0.155,
+    "even_300_upper": 0.186,
+    "even_300_digits": 0.139,
+    "even_400_lower": 0.15,
+    "even_400_upper": 0.182,
+    "even_400_digits": 0.132,
+    "even_500_lower": 0.145,
+    "even_500_upper": 0.169,
+    "even_500_digits": 0.127,
+    "even_700_lower": 0.141,
+    "even_700_upper": 0.161,
+    "even_700_digits": 0.121
+  },
+  "Fira Code": {
+    "vietnamese": 54,
+    "characters": 1551,
+    "ligatures": 131,
+    "x_height": 525,
+    "cap_height": 687,
+    "box": 16,
+    "worst": {
+      "code_400_11": [
+        2.14,
+        ",."
+      ],
+      "code_400_12": [
+        2.52,
+        ",."
+      ],
+      "code_400_13": [
+        3.0,
+        ",."
+      ],
+      "code_400_14": [
+        3.38,
+        ",."
+      ],
+      "code_700_11": [
+        2.97,
+        ":;"
+      ],
+      "code_700_12": [
+        3.51,
+        ":;"
+      ],
+      "code_700_13": [
+        4.22,
+        ":;"
+      ],
+      "code_700_14": [
+        4.7,
+        ":;"
+      ]
+    },
+    "weights": 5,
+    "size": 103.6,
+    "code_400_11": 6.54,
+    "pairs_400_11": 7.45,
+    "code_400_12": 7.96,
+    "pairs_400_12": 9.03,
+    "code_400_13": 9.6,
+    "pairs_400_13": 10.96,
+    "code_400_14": 11.23,
+    "pairs_400_14": 12.96,
+    "code_700_11": 8.43,
+    "pairs_700_11": 10.07,
+    "code_700_12": 10.03,
+    "pairs_700_12": 12.01,
+    "code_700_13": 11.89,
+    "pairs_700_13": 14.14,
+    "code_700_14": 13.88,
+    "pairs_700_14": 16.65,
+    "even_300_lower": 0.211,
+    "even_300_upper": 0.243,
+    "even_300_digits": 0.227,
+    "even_400_lower": 0.194,
+    "even_400_upper": 0.21,
+    "even_400_digits": 0.203,
+    "even_500_lower": 0.184,
+    "even_500_upper": 0.186,
+    "even_500_digits": 0.18,
+    "even_700_lower": 0.171,
+    "even_700_upper": 0.166,
+    "even_700_digits": 0.15
+  },
+  "Roboto Mono": {
+    "vietnamese": 147,
+    "characters": 876,
+    "ligatures": 0,
+    "x_height": 528,
+    "cap_height": 711,
+    "box": 0,
+    "worst": {
+      "tones_400_lower_11": [
+        1.09,
+        "ắẳ"
+      ],
+      "tones_400_lower_12": [
+        1.35,
+        "ắẳ"
+      ],
+      "tones_400_lower_13": [
+        1.58,
+        "ắẳ"
+      ],
+      "tones_400_lower_14": [
+        1.88,
+        "ắẳ"
+      ],
+      "tones_400_upper_11": [
+        1.17,
+        "ÍỈ"
+      ],
+      "tones_400_upper_12": [
+        1.47,
+        "IỊ"
+      ],
+      "tones_400_upper_13": [
+        1.61,
+        "EẸ"
+      ],
+      "tones_400_upper_14": [
+        1.9,
+        "ƠỢ"
+      ],
+      "code_400_11": [
+        1.55,
+        "'`"
+      ],
+      "code_400_12": [
+        1.91,
+        "'`"
+      ],
+      "code_400_13": [
+        2.34,
+        "'`"
+      ],
+      "code_400_14": [
+        2.76,
+        "'`"
+      ],
+      "tones_700_lower_11": [
+        1.1,
+        "ắẳ"
+      ],
+      "tones_700_lower_12": [
+        1.37,
+        "ắẳ"
+      ],
+      "tones_700_lower_13": [
+        2.12,
+        "oơ"
+      ],
+      "tones_700_lower_14": [
+        2.04,
+        "ắẳ"
+      ],
+      "tones_700_upper_11": [
+        1.5,
+        "ẤẨ"
+      ],
+      "tones_700_upper_12": [
+        1.75,
+        "ỐỔ"
+      ],
+      "tones_700_upper_13": [
+        2.37,
+        "ỐỔ"
+      ],
+      "tones_700_upper_14": [
+        2.53,
+        "ỐỔ"
+      ],
+      "code_700_11": [
+        2.98,
+        "'`"
+      ],
+      "code_700_12": [
+        3.52,
+        "'`"
+      ],
+      "code_700_13": [
+        4.21,
+        "'`"
+      ],
+      "code_700_14": [
+        4.11,
+        "OQ"
+      ]
+    },
+    "weights": 7,
+    "size": 102.9,
+    "tones_400_lower_11": 1.59,
+    "tones_400_lower_12": 1.91,
+    "tones_400_lower_13": 2.16,
+    "tones_400_lower_14": 2.67,
+    "tones_400_upper_11": 1.62,
+    "tones_400_upper_12": 1.91,
+    "tones_400_upper_13": 2.17,
+    "tones_400_upper_14": 2.66,
+    "code_400_11": 6.42,
+    "pairs_400_11": 7.48,
+    "code_400_12": 7.82,
+    "pairs_400_12": 9.17,
+    "code_400_13": 9.33,
+    "pairs_400_13": 10.84,
+    "code_400_14": 11.08,
+    "pairs_400_14": 12.92,
+    "tones_700_lower_11": 2.19,
+    "tones_700_lower_12": 2.55,
+    "tones_700_lower_13": 2.99,
+    "tones_700_lower_14": 3.74,
+    "tones_700_upper_11": 2.22,
+    "tones_700_upper_12": 2.62,
+    "tones_700_upper_13": 3.17,
+    "tones_700_upper_14": 3.72,
+    "code_700_11": 7.4,
+    "pairs_700_11": 9.15,
+    "code_700_12": 8.95,
+    "pairs_700_12": 11.07,
+    "code_700_13": 10.62,
+    "pairs_700_13": 13.05,
+    "code_700_14": 12.36,
+    "pairs_700_14": 15.25,
+    "even_300_lower": 0.185,
+    "even_300_upper": 0.205,
+    "even_300_digits": 0.213,
+    "even_400_lower": 0.185,
+    "even_400_upper": 0.198,
+    "even_400_digits": 0.196,
+    "even_500_lower": 0.176,
+    "even_500_upper": 0.182,
+    "even_500_digits": 0.183,
+    "even_700_lower": 0.171,
+    "even_700_upper": 0.174,
+    "even_700_digits": 0.174
+  },
+  "Source Code Pro": {
+    "vietnamese": 147,
+    "characters": 1334,
+    "ligatures": 0,
+    "x_height": 478,
+    "cap_height": 660,
+    "box": 16,
+    "worst": {
+      "tones_400_lower_11": [
+        0.63,
+        "ếể"
+      ],
+      "tones_400_lower_12": [
+        0.77,
+        "ốổ"
+      ],
+      "tones_400_lower_13": [
+        0.94,
+        "ốổ"
+      ],
+      "tones_400_lower_14": [
+        1.05,
+        "ấẩ"
+      ],
+      "tones_400_upper_11": [
+        0.64,
+        "ỐỔ"
+      ],
+      "tones_400_upper_12": [
+        0.79,
+        "ỐỔ"
+      ],
+      "tones_400_upper_13": [
+        0.97,
+        "ẾỂ"
+      ],
+      "tones_400_upper_14": [
+        1.13,
+        "ỐỔ"
+      ],
+      "code_400_11": [
+        1.79,
+        "-~"
+      ],
+      "code_400_12": [
+        2.2,
+        "-~"
+      ],
+      "code_400_13": [
+        3.04,
+        "-~"
+      ],
+      "code_400_14": [
+        3.49,
+        "-~"
+      ],
+      "tones_700_lower_11": [
+        0.73,
+        "ốổ"
+      ],
+      "tones_700_lower_12": [
+        0.9,
+        "ốổ"
+      ],
+      "tones_700_lower_13": [
+        1.15,
+        "ốổ"
+      ],
+      "tones_700_lower_14": [
+        1.34,
+        "ốổ"
+      ],
+      "tones_700_upper_11": [
+        1.03,
+        "ẾỂ"
+      ],
+      "tones_700_upper_12": [
+        1.17,
+        "ỐỔ"
+      ],
+      "tones_700_upper_13": [
+        1.42,
+        "ỐỔ"
+      ],
+      "tones_700_upper_14": [
+        1.72,
+        "ỐỔ"
+      ],
+      "code_700_11": [
+        2.66,
+        "-~"
+      ],
+      "code_700_12": [
+        3.04,
+        "-~"
+      ],
+      "code_700_13": [
+        3.72,
+        "-~"
+      ],
+      "code_700_14": [
+        4.37,
+        "-~"
+      ]
+    },
+    "weights": 8,
+    "size": 87.6,
+    "tones_400_lower_11": 1.55,
+    "tones_400_lower_12": 1.9,
+    "tones_400_lower_13": 2.36,
+    "tones_400_lower_14": 2.8,
+    "tones_400_upper_11": 1.38,
+    "tones_400_upper_12": 1.74,
+    "tones_400_upper_13": 2.04,
+    "tones_400_upper_14": 2.45,
+    "code_400_11": 5.9,
+    "pairs_400_11": 6.59,
+    "code_400_12": 7.31,
+    "pairs_400_12": 8.06,
+    "code_400_13": 8.73,
+    "pairs_400_13": 9.73,
+    "code_400_14": 10.34,
+    "pairs_400_14": 11.48,
+    "tones_700_lower_11": 2.62,
+    "tones_700_lower_12": 3.11,
+    "tones_700_lower_13": 3.7,
+    "tones_700_lower_14": 4.3,
+    "tones_700_upper_11": 2.24,
+    "tones_700_upper_12": 2.7,
+    "tones_700_upper_13": 3.18,
+    "tones_700_upper_14": 3.77,
+    "code_700_11": 7.44,
+    "pairs_700_11": 8.8,
+    "code_700_12": 8.95,
+    "pairs_700_12": 10.61,
+    "code_700_13": 10.55,
+    "pairs_700_13": 12.5,
+    "code_700_14": 12.28,
+    "pairs_700_14": 14.57,
+    "even_300_lower": 0.236,
+    "even_300_upper": 0.211,
+    "even_300_digits": 0.18,
+    "even_400_lower": 0.213,
+    "even_400_upper": 0.195,
+    "even_400_digits": 0.153,
+    "even_500_lower": 0.203,
+    "even_500_upper": 0.182,
+    "even_500_digits": 0.143,
+    "even_700_lower": 0.183,
+    "even_700_upper": 0.156,
+    "even_700_digits": 0.124
+  },
+  "Geist Mono": {
+    "vietnamese": 146,
+    "characters": 889,
+    "ligatures": 0,
+    "x_height": 530,
+    "cap_height": 710,
+    "box": 11,
+    "worst": {
+      "tones_400_lower_11": [
+        0.55,
+        "ồổ"
+      ],
+      "tones_400_lower_12": [
+        0.7,
+        "ồổ"
+      ],
+      "tones_400_lower_13": [
+        0.86,
+        "ầẩ"
+      ],
+      "tones_400_lower_14": [
+        1.15,
+        "ồổ"
+      ],
+      "tones_400_upper_11": [
+        0.49,
+        "ỒỔ"
+      ],
+      "tones_400_upper_12": [
+        0.71,
+        "ỀỂ"
+      ],
+      "tones_400_upper_13": [
+        0.85,
+        "ỀỂ"
+      ],
+      "tones_400_upper_14": [
+        1.18,
+        "ỒỔ"
+      ],
+      "code_400_11": [
+        1.24,
+        ",."
+      ],
+      "code_400_12": [
+        1.48,
+        ",."
+      ],
+      "code_400_13": [
+        1.74,
+        ":;"
+      ],
+      "code_400_14": [
+        2.03,
+        ":;"
+      ],
+      "tones_700_lower_11": [
+        0.71,
+        "ầẩ"
+      ],
+      "tones_700_lower_12": [
+        0.94,
+        "ầẩ"
+      ],
+      "tones_700_lower_13": [
+        1.15,
+        "ầẩ"
+      ],
+      "tones_700_lower_14": [
+        1.29,
+        "ầẩ"
+      ],
+      "tones_700_upper_11": [
+        0.71,
+        "ỀỂ"
+      ],
+      "tones_700_upper_12": [
+        0.92,
+        "ỒỔ"
+      ],
+      "tones_700_upper_13": [
+        1.08,
+        "ỒỔ"
+      ],
+      "tones_700_upper_14": [
+        1.31,
+        "ỒỔ"
+      ],
+      "code_700_11": [
+        1.68,
+        ",."
+      ],
+      "code_700_12": [
+        1.96,
+        ":;"
+      ],
+      "code_700_13": [
+        2.34,
+        ",."
+      ],
+      "code_700_14": [
+        2.7,
+        ":;"
+      ]
+    },
+    "weights": 9,
+    "size": 69.4,
+    "tones_400_lower_11": 1.29,
+    "tones_400_lower_12": 1.53,
+    "tones_400_lower_13": 1.84,
+    "tones_400_lower_14": 1.97,
+    "tones_400_upper_11": 1.28,
+    "tones_400_upper_12": 1.47,
+    "tones_400_upper_13": 1.89,
+    "tones_400_upper_14": 2.15,
+    "code_400_11": 6.64,
+    "pairs_400_11": 7.27,
+    "code_400_12": 8.02,
+    "pairs_400_12": 8.87,
+    "code_400_13": 9.73,
+    "pairs_400_13": 10.67,
+    "code_400_14": 11.31,
+    "pairs_400_14": 12.53,
+    "tones_700_lower_11": 1.82,
+    "tones_700_lower_12": 2.15,
+    "tones_700_lower_13": 2.6,
+    "tones_700_lower_14": 3.02,
+    "tones_700_upper_11": 1.84,
+    "tones_700_upper_12": 2.14,
+    "tones_700_upper_13": 2.64,
+    "tones_700_upper_14": 3.13,
+    "code_700_11": 7.56,
+    "pairs_700_11": 8.58,
+    "code_700_12": 9.05,
+    "pairs_700_12": 10.34,
+    "code_700_13": 10.71,
+    "pairs_700_13": 12.23,
+    "code_700_14": 12.54,
+    "pairs_700_14": 14.25,
+    "even_300_lower": 0.184,
+    "even_300_upper": 0.213,
+    "even_300_digits": 0.199,
+    "even_400_lower": 0.177,
+    "even_400_upper": 0.209,
+    "even_400_digits": 0.189,
+    "even_500_lower": 0.169,
+    "even_500_upper": 0.19,
+    "even_500_digits": 0.175,
+    "even_700_lower": 0.157,
+    "even_700_upper": 0.169,
+    "even_700_digits": 0.155
+  },
+  "IBM Plex Mono": {
+    "vietnamese": 147,
+    "characters": 930,
+    "ligatures": 0,
+    "x_height": 516,
+    "cap_height": 698,
+    "box": 8,
+    "worst": {
+      "tones_400_lower_11": [
+        0.99,
+        "ắẳ"
+      ],
+      "tones_400_lower_12": [
+        1.23,
+        "ắẳ"
+      ],
+      "tones_400_lower_13": [
+        1.45,
+        "ắẳ"
+      ],
+      "tones_400_lower_14": [
+        1.71,
+        "ắẳ"
+      ],
+      "tones_400_upper_11": [
+        0.95,
+        "ẮẲ"
+      ],
+      "tones_400_upper_12": [
+        1.22,
+        "ẮẲ"
+      ],
+      "tones_400_upper_13": [
+        1.43,
+        "ẮẲ"
+      ],
+      "tones_400_upper_14": [
+        1.74,
+        "ẮẲ"
+      ],
+      "code_400_11": [
+        1.72,
+        ",."
+      ],
+      "code_400_12": [
+        2.1,
+        ",."
+      ],
+      "code_400_13": [
+        2.43,
+        ",."
+      ],
+      "code_400_14": [
+        2.8,
+        "0O"
+      ],
+      "tones_700_lower_11": [
+        1.67,
+        "ií"
+      ],
+      "tones_700_lower_12": [
+        2.09,
+        "iì"
+      ],
+      "tones_700_lower_13": [
+        2.57,
+        "ií"
+      ],
+      "tones_700_lower_14": [
+        2.9,
+        "iì"
+      ],
+      "tones_700_upper_11": [
+        2.02,
+        "ẾỂ"
+      ],
+      "tones_700_upper_12": [
+        2.33,
+        "ẾỂ"
+      ],
+      "tones_700_upper_13": [
+        2.94,
+        "ÉẺ"
+      ],
+      "tones_700_upper_14": [
+        3.49,
+        "ẤẨ"
+      ],
+      "code_700_11": [
+        2.13,
+        "0O"
+      ],
+      "code_700_12": [
+        2.57,
+        "0O"
+      ],
+      "code_700_13": [
+        3.11,
+        "0O"
+      ],
+      "code_700_14": [
+        3.49,
+        "0O"
+      ]
+    },
+    "weights": 7,
+    "tones_400_lower_11": 1.4,
+    "tones_400_lower_12": 1.66,
+    "tones_400_lower_13": 2.02,
+    "tones_400_lower_14": 2.4,
+    "tones_400_upper_11": 1.41,
+    "tones_400_upper_12": 1.7,
+    "tones_400_upper_13": 2.03,
+    "tones_400_upper_14": 2.4,
+    "code_400_11": 6.09,
+    "pairs_400_11": 6.48,
+    "code_400_12": 7.44,
+    "pairs_400_12": 7.95,
+    "code_400_13": 8.93,
+    "pairs_400_13": 9.58,
+    "code_400_14": 10.52,
+    "pairs_400_14": 11.31,
+    "tones_700_lower_11": 2.49,
+    "tones_700_lower_12": 2.99,
+    "tones_700_lower_13": 3.54,
+    "tones_700_lower_14": 4.19,
+    "tones_700_upper_11": 2.52,
+    "tones_700_upper_12": 3.04,
+    "tones_700_upper_13": 3.58,
+    "tones_700_upper_14": 4.27,
+    "code_700_11": 7.9,
+    "pairs_700_11": 8.91,
+    "code_700_12": 9.54,
+    "pairs_700_12": 10.74,
+    "code_700_13": 11.33,
+    "pairs_700_13": 12.8,
+    "code_700_14": 13.22,
+    "pairs_700_14": 14.9,
+    "even_400_lower": 0.174,
+    "even_400_upper": 0.178,
+    "even_400_digits": 0.132,
+    "even_700_lower": 0.158,
+    "even_700_upper": 0.157,
+    "even_700_digits": 0.104
+  }
+}

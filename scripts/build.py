@@ -5,6 +5,7 @@ uv run scripts/build.py --variable   only the variable fonts (seconds)
 """
 
 import argparse
+import io
 import shutil
 import subprocess
 import sys
@@ -13,13 +14,24 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from fontTools.otlLib.builder import buildStatTable
+from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.ttProgram import Program
+from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
 FONTS = ROOT / "fonts"
-STYLES = {False: "VietnamUISans", True: "VietnamUISans-Italic"}
+FAMILIES = {
+    "VietnamUISans": "Vietnam UI Sans",
+    "VietnamUIMono": "Vietnam UI Mono",
+    "VietnamUISerif": "Vietnam UI Serif",
+}
+STYLES = [(family, italic) for family in FAMILIES for italic in (False, True)]
+PACKAGES = {
+    "VietnamUIMono": ROOT / "packages" / "mono",
+    "VietnamUISerif": ROOT / "packages" / "serif",
+}
 WEIGHTS = [
     (100, "Thin"),
     (200, "ExtraLight"),
@@ -33,13 +45,14 @@ WEIGHTS = [
 ]
 
 FACE = """@font-face {{
-  font-family: 'Vietnam UI Sans';
+  font-family: '{family}';
   font-style: {style};
-  font-weight: 100 900;
+  font-weight: {weights};
   font-display: swap;
-  src: url('./files/{file}') format('woff2');
+  src: url('./files/{file}') format('woff2');{unicodes}
 }}
 """
+GREEK_CYRILLIC = [(0x0370, 0x03FF), (0x0400, 0x052F), (0x1C80, 0x1C8F), (0x1F00, 0x1FFF)]
 
 # Arial sized like the font, so text does not move when the font arrives. Each weight has the
 # width of Vietnamese and English text in the font over its width in Arial, halfway between the two.
@@ -56,8 +69,20 @@ FALLBACKS = [
     (800, ARIAL_BOLD, 1.054),
     (900, ARIAL_BOLD, 1.065),
 ]
+# The same for the serif, over Georgia.
+GEORGIA, GEORGIA_BOLD = ("Georgia",), ("Georgia Bold", "Georgia-Bold")
+SERIF_FALLBACKS = [
+    (200, GEORGIA, 1.043),
+    (300, GEORGIA, 1.078),
+    (400, GEORGIA, 1.111),
+    (500, GEORGIA, 1.135),
+    (600, GEORGIA_BOLD, 0.994),
+    (700, GEORGIA_BOLD, 1.021),
+    (800, GEORGIA_BOLD, 1.060),
+    (900, GEORGIA_BOLD, 1.086),
+]
 FALLBACK_FACE = """@font-face {{
-  font-family: 'Vietnam UI Sans Fallback';
+  font-family: '{family} Fallback';
   font-weight: {weight};
   src: {local};
   size-adjust: {scale:.1%};
@@ -68,11 +93,24 @@ FALLBACK_FACE = """@font-face {{
 """
 
 
+def source_of(family: str, italic: bool) -> str:
+    return f"{family}-Italic" if italic else family
+
+
+def axes_of(family: str) -> str:
+    return "opsz,wght" if family == "VietnamUISerif" else "wght"
+
+
+def weight_axis(font: TTFont):
+    return next(axis for axis in font["fvar"].axes if axis.axisTag == "wght")
+
+
 def fontmake(source: str, *args: str) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         command = [
             sys.executable, "-m", "fontmake", "-g", str(SOURCES / f"{source}.glyphs"),
-            "--master-dir", tmp, "--verbose", "ERROR", *args,
+            "--master-dir", tmp, "--verbose", "ERROR", "--flatten-components",
+            "--filter", "DecomposeTransformedComponentsFilter", "--filter", "...", *args,
         ]  # fmt: skip
         subprocess.run(command, check=True, cwd=tmp)
 
@@ -88,7 +126,10 @@ def smooth_unhinted(font: TTFont) -> None:
 
 def add_stat(font: TTFont, italic: bool) -> None:
     weights = []
+    axis = weight_axis(font)
     for value, name in WEIGHTS:
+        if not axis.minValue <= value <= axis.maxValue:
+            continue
         weight = {"value": value, "name": name}
         if value == 400:
             weight |= {"flags": 0x2, "linkedValue": 700}
@@ -102,18 +143,24 @@ def add_stat(font: TTFont, italic: bool) -> None:
         {"tag": "wght", "name": "Weight", "ordering": 0, "values": weights},
         {"tag": "ital", "name": "Italic", "ordering": 1, "values": [slope]},
     ]
+    if len(font["fvar"].axes) == 2:
+        sizes = [{"value": size, "name": f"{size}pt"} for size in (7, 12, 36, 72)]
+        sizes[1]["flags"] = 0x2
+        axes.insert(0, {"tag": "opsz", "name": "Optical Size", "ordering": 0, "values": sizes})
+        for order, axis in enumerate(axes):
+            axis["ordering"] = order
     buildStatTable(font, axes, elidedFallbackName=2, macNames=False)
 
 
-def build_variable(italic: bool) -> None:
-    source = STYLES[italic]
-    path = FONTS / "variable" / f"{source}[wght].ttf"
+def build_variable(family: str, italic: bool) -> None:
+    source = source_of(family, italic)
+    path = FONTS / "variable" / f"{source}[{axes_of(family)}].ttf"
     fontmake(source, "-o", "variable", "--output-path", str(path))
     font = TTFont(path)
     smooth_unhinted(font)
     add_stat(font, italic)
     # The prefix macOS and PDF tools use to name each instance.
-    prefix = "VietnamUISans" + ("Italic" if italic else "Roman")
+    prefix = family + ("Italic" if italic else "Roman")
     names = font["name"]
     names.setName(prefix, 25, 3, 1, 0x409)
     for instance in font["fvar"].instances:
@@ -128,9 +175,9 @@ def build_variable(italic: bool) -> None:
     to_woff2(path)
 
 
-def build_static(italic: bool) -> list[Path]:
-    out = FONTS / "ttf" / ("italic" if italic else "roman")
-    fontmake(STYLES[italic], "-o", "ttf", "-i", "--output-dir", str(out))
+def build_static(family: str, italic: bool) -> list[Path]:
+    out = FONTS / "ttf" / source_of(family, italic)
+    fontmake(source_of(family, italic), "-o", "ttf", "-i", "--output-dir", str(out))
     return sorted(out.glob("*.ttf"))
 
 
@@ -151,32 +198,105 @@ def to_woff2(path: Path) -> None:
     font.save(FONTS / "webfonts" / f"{path.stem}.woff2")
 
 
-def build_web(italic: bool) -> str:
+def build_web(family: str, italic: bool, folder: Path, suffix: str = "") -> str:
     """Copy the variable font of one slope for the web and return its CSS.
 
     One file, not a file per script: with the letters of a script in another file, browsers
     build them from a base letter and a combining mark, which draws the wrong ď, ť and ľ.
     """
-    file = f"vietnam-ui-sans{'-italic' if italic else ''}.woff2"
-    shutil.copy(
-        FONTS / "webfonts" / f"{STYLES[italic]}[wght].woff2", FONTS / "web" / "files" / file
+    name = FAMILIES[family]
+    stem = f"{name.lower().replace(' ', '-')}{suffix}{'-italic' if italic else ''}"
+    source = FONTS / "webfonts" / f"{source_of(family, italic)}[{axes_of(family)}].woff2"
+    axis = weight_axis(TTFont(source))
+
+    shutil.copy(source, folder / "files" / f"{stem}.woff2")
+    return FACE.format(
+        family=name,
+        style="italic" if italic else "normal",
+        weights=f"{int(axis.minValue)} {int(axis.maxValue)}",
+        file=f"{stem}.woff2",
+        unicodes="",
     )
-    return FACE.format(style="italic" if italic else "normal", file=file)
 
 
-def fallback_css() -> str:
-    font = TTFont(FONTS / "variable" / f"{STYLES[False]}[wght].ttf")
+# The serif has an axis of size, which doubles its file. Most pages set text at one size and
+# headings at another, so the web gets each on its own: {name in CSS: size in points}.
+SERIF_WEB = {"Vietnam UI Serif": 12, "Vietnam UI Serif Display": 36}
+
+
+def build_serif_web(name: str, italic: bool, folder: Path) -> str:
+    """The Latin part at one size, and Greek and Cyrillic in a file that loads when needed."""
+    font = instantiateVariableFont(
+        TTFont(FONTS / "variable" / f"{source_of('VietnamUISerif', italic)}[opsz,wght].ttf"),
+        {"opsz": SERIF_WEB[name]},
+    )
+    data = io.BytesIO()
+    font.save(data)
+    everything = set(font.getBestCmap())
+    apart = {c for c in everything if any(a <= c <= b for a, b in GREEK_CYRILLIC)}
+    apart -= {ord(c) for c in "ΔΩμπ"}  # Latin text uses these as signs
+    stem = f"{name.lower().replace(' ', '-')}{'-italic' if italic else ''}"
+    css = []
+    for suffix, characters in (("-greek-cyrillic", apart), ("", everything - apart)):
+        file = f"{stem}{suffix}.woff2"
+        subset_to(io.BytesIO(data.getvalue()), folder / "files" / file, characters)
+        span = ", ".join(f"U+{a:X}-{b:X}" for a, b in GREEK_CYRILLIC)
+        css.append(
+            FACE.format(
+                family=name,
+                style="italic" if italic else "normal",
+                weights="200 900",
+                file=file,
+                unicodes=f"\n  unicode-range: {span};" if suffix else "",
+            )
+        )
+    return "\n".join(css)
+
+
+def subset_to(source: io.BytesIO, target: Path, characters: set[int]) -> None:
+    """Without small capitals and vertical metrics: they are in the full file."""
+    font = TTFont(source)
+    tables = (font[tag].table.FeatureList for tag in ("GSUB", "GPOS"))
+    features = {record.FeatureTag for table in tables for record in table.FeatureRecord}
+    options = Options()
+    options.layout_features = sorted(features - {"aalt", "smcp", "c2sc"})
+    options.name_IDs = ["*"]
+    options.notdef_outline = True
+    options.glyph_names = False
+    options.drop_tables += ["vhea", "vmtx", "VVAR"]
+    subsetter = Subsetter(options)
+    subsetter.populate(unicodes=characters)
+    subsetter.subset(font)
+    font.flavor = "woff2"
+    font.save(target)
+
+
+def fallback_css(family: str, fallbacks: list) -> str:
+    font = TTFont(FONTS / "variable" / f"{family}[{axes_of(family)}].ttf")
     em, hhea = font["head"].unitsPerEm, font["hhea"]
     return "\n".join(
         FALLBACK_FACE.format(
+            family=FAMILIES[family],
             weight=weight,
             local=", ".join(f"local('{name}')" for name in names),
             scale=scale,
             ascent=hhea.ascent / em / scale,
             descent=-hhea.descent / em / scale,
         )
-        for weight, names, scale in FALLBACKS
+        for weight, names, scale in fallbacks
     )
+
+
+def build_serif_package(folder: Path) -> None:
+    text, display = (
+        [build_serif_web(name, italic, folder) for italic in (False, True)] for name in SERIF_WEB
+    )
+    text.append(fallback_css("VietnamUISerif", SERIF_FALLBACKS))
+    (folder / "index.css").write_text("\n".join(text))
+    (folder / "display.css").write_text("\n".join(display))
+    # Every size, script and small capital, for those who set books.
+    full = [build_web("VietnamUISerif", italic, folder, "-full") for italic in (False, True)]
+    (folder / "full.css").write_text("\n".join(full))
 
 
 def main() -> None:
@@ -189,18 +309,29 @@ def main() -> None:
     for folder in ("variable", "ttf", "webfonts", "web/files"):
         (FONTS / folder).mkdir(parents=True)
 
-    with ProcessPoolExecutor(4) as pool:
-        jobs = [pool.submit(build_variable, italic) for italic in STYLES]
+    for package in PACKAGES.values():
+        if (package / "files").exists():
+            shutil.rmtree(package / "files")
+        (package / "files").mkdir()
+
+    with ProcessPoolExecutor(6) as pool:
+        jobs = [pool.submit(build_variable, *style) for style in STYLES]
         if not options.variable:
-            static = [pool.submit(build_static, italic) for italic in STYLES]
+            static = [pool.submit(build_static, *style) for style in STYLES]
             jobs += [pool.submit(finish_static, path) for job in static for path in job.result()]
         for job in jobs:
             job.result()
-        css = "\n".join([*(build_web(italic) for italic in STYLES), fallback_css()])
-    (FONTS / "web" / "index.css").write_text(css)
-    for folder in ("roman", "italic"):
-        if (FONTS / "ttf" / folder).exists():
-            shutil.rmtree(FONTS / "ttf" / folder)
+    slopes = (False, True)
+    sans = [build_web("VietnamUISans", italic, FONTS / "web") for italic in slopes]
+    sans.append(fallback_css("VietnamUISans", FALLBACKS))
+    (FONTS / "web" / "index.css").write_text("\n".join(sans))
+    mono = PACKAGES["VietnamUIMono"]
+    css = [build_web("VietnamUIMono", italic, mono) for italic in slopes]
+    (mono / "index.css").write_text("\n".join(css))
+    build_serif_package(PACKAGES["VietnamUISerif"])
+    for style in STYLES:
+        if (FONTS / "ttf" / source_of(*style)).exists():
+            shutil.rmtree(FONTS / "ttf" / source_of(*style))
     print(f"{len(list(FONTS.rglob('*.[tw]*')))} fonts in {FONTS.relative_to(ROOT)}/")
 
 

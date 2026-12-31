@@ -5,3 +5,8 @@ __pycache__/
 .pytest_cache/
 fonts/
 node_modules/
+packages/mono/files/
+packages/mono/index.css
+.cache/
+packages/serif/files/
+packages/serif/*.css
