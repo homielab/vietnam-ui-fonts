@@ -18640,12 +18640,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (93.3,0);
+pos = (116.5,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (265.6,123.6);
+pos = (285.6,127.1);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18663,12 +18663,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (128.7,0);
+pos = (152.1,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (290.9,120);
+pos = (310.9,123.5);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18686,12 +18686,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (57.5,0);
+pos = (76.8,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (190.4,133.9);
+pos = (210.4,133.9);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18709,12 +18709,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (54.3,0);
+pos = (74.7,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (205.1,113.8);
+pos = (225.1,114.3);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18732,12 +18732,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (100.1,0);
+pos = (131.2,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (297.2,191.5);
+pos = (317.2,205);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18755,12 +18755,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (14.4,0);
+pos = (32.9,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (146.9,116.7);
+pos = (166.9,116.7);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18778,12 +18778,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (101.7,0);
+pos = (132.2,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (287.1,154.3);
+pos = (307.1,167.3);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -18801,12 +18801,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (141.3,0);
+pos = (175.1,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (352.9,174.7);
+pos = (372.9,190.7);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -19013,12 +19013,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (-29.5,124.7);
+pos = (-49.5,128.2);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (163.7,0);
+pos = (140.5,0);
 ref = circumflex.case;
 }
 );
@@ -19036,12 +19036,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (13.2,119.8);
+pos = (-6.8,123.3);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (199.5,0);
+pos = (176.1,0);
 ref = circumflex.case;
 }
 );
@@ -19059,12 +19059,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (-35.8,130.3);
+pos = (-55.8,130.3);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (120.1,0);
+pos = (100.8,0);
 ref = circumflex.case;
 }
 );
@@ -19082,12 +19082,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (-51.5,114.6);
+pos = (-71.5,115.1);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (119.1,0);
+pos = (98.7,0);
 ref = circumflex.case;
 }
 );
@@ -19105,12 +19105,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (-29.5,178.6);
+pos = (-49.5,191.6);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (186.3,0);
+pos = (155.2,0);
 ref = circumflex.case;
 }
 );
@@ -19128,12 +19128,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (-80.1,115.6);
+pos = (-100.1,115.6);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (75.4,0);
+pos = (56.9,0);
 ref = circumflex.case;
 }
 );
@@ -19151,12 +19151,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (-20.6,154.7);
+pos = (-40.6,168.2);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (186.7,0);
+pos = (156.2,0);
 ref = circumflex.case;
 }
 );
@@ -19179,12 +19179,12 @@ ref = A;
 },
 {
 alignment = -1;
-pos = (1.6,163.2);
+pos = (-18.4,177.7);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (232.9,0);
+pos = (199.1,0);
 ref = circumflex.case;
 }
 );
@@ -19211,12 +19211,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (266.6,89.9);
+pos = (274.6,101.9);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (97,0);
+pos = (116.5,0);
 ref = circumflex.case;
 }
 );
@@ -19233,12 +19233,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (300.8,85.8);
+pos = (308.8,97.8);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (132.4,0);
+pos = (152.1,0);
 ref = circumflex.case;
 }
 );
@@ -19255,12 +19255,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (200.8,80.5);
+pos = (208.8,90.5);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (60.8,0);
+pos = (76.8,0);
 ref = circumflex.case;
 }
 );
@@ -19277,12 +19277,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (211.7,74.3);
+pos = (219.7,83.8);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (57.7,0);
+pos = (74.7,0);
 ref = circumflex.case;
 }
 );
@@ -19299,12 +19299,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (338.8,136.4);
+pos = (346.8,145.9);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (104.7,0);
+pos = (131.2,0);
 ref = circumflex.case;
 }
 );
@@ -19321,12 +19321,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (153.3,60.2);
+pos = (161.3,68.7);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (17.7,0);
+pos = (32.9,0);
 ref = circumflex.case;
 }
 );
@@ -19343,12 +19343,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (337.8,100.6);
+pos = (345.8,108.6);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (106.3,0);
+pos = (132.2,0);
 ref = circumflex.case;
 }
 );
@@ -19365,12 +19365,12 @@ shapes = (
 ref = A;
 },
 {
-pos = (388.3,133);
+pos = (396.3,145);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (146.2,0);
+pos = (175.1,0);
 ref = circumflex.case;
 }
 );
@@ -37995,12 +37995,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (39,0);
+pos = (62.2,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (211.3,123.6);
+pos = (231.3,127.1);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38018,12 +38018,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (63.9,0);
+pos = (87.3,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (226.1,120);
+pos = (246.1,123.5);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38041,12 +38041,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (32.4,0);
+pos = (51.7,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (165.3,133.9);
+pos = (185.3,133.9);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38064,12 +38064,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (34.5,0);
+pos = (54.9,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (185.3,113.8);
+pos = (205.3,114.3);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38087,12 +38087,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (60.4,0);
+pos = (91.5,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (257.5,191.5);
+pos = (277.5,205);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38110,12 +38110,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (15.5,0);
+pos = (34,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (148,116.7);
+pos = (168,116.7);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38133,12 +38133,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (35.9,0);
+pos = (66.4,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (221.3,154.3);
+pos = (241.3,167.3);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38156,12 +38156,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (92.1,0);
+pos = (125.9,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (303.7,174.7);
+pos = (323.7,190.7);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -38368,12 +38368,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-83.8,124.7);
+pos = (-103.8,128.2);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (109.4,0);
+pos = (86.2,0);
 ref = circumflex.case;
 }
 );
@@ -38391,12 +38391,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-51.6,119.8);
+pos = (-71.6,123.3);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (134.7,0);
+pos = (111.3,0);
 ref = circumflex.case;
 }
 );
@@ -38414,12 +38414,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-60.9,130.3);
+pos = (-80.9,130.3);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (95,0);
+pos = (75.7,0);
 ref = circumflex.case;
 }
 );
@@ -38437,12 +38437,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-71.3,114.6);
+pos = (-91.3,115.1);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (99.3,0);
+pos = (78.9,0);
 ref = circumflex.case;
 }
 );
@@ -38460,12 +38460,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-69.2,178.6);
+pos = (-89.2,191.6);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (146.6,0);
+pos = (115.5,0);
 ref = circumflex.case;
 }
 );
@@ -38483,12 +38483,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-79,115.6);
+pos = (-99,115.6);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (76.5,0);
+pos = (58,0);
 ref = circumflex.case;
 }
 );
@@ -38506,12 +38506,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-86.4,154.7);
+pos = (-106.4,168.2);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (120.9,0);
+pos = (90.4,0);
 ref = circumflex.case;
 }
 );
@@ -38529,12 +38529,12 @@ ref = E;
 },
 {
 alignment = -1;
-pos = (-47.6,163.2);
+pos = (-67.6,177.7);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (183.7,0);
+pos = (149.9,0);
 ref = circumflex.case;
 }
 );
@@ -38561,12 +38561,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (212.3,89.9);
+pos = (220.3,101.9);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (42.7,0);
+pos = (62.2,0);
 ref = circumflex.case;
 }
 );
@@ -38583,12 +38583,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (236,85.8);
+pos = (244,97.8);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (67.6,0);
+pos = (87.3,0);
 ref = circumflex.case;
 }
 );
@@ -38605,12 +38605,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (175.7,80.5);
+pos = (183.7,90.5);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (35.7,0);
+pos = (51.7,0);
 ref = circumflex.case;
 }
 );
@@ -38627,12 +38627,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (191.9,74.3);
+pos = (199.9,83.8);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (37.9,0);
+pos = (54.9,0);
 ref = circumflex.case;
 }
 );
@@ -38649,12 +38649,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (299.1,136.4);
+pos = (307.1,145.9);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (65,0);
+pos = (91.5,0);
 ref = circumflex.case;
 }
 );
@@ -38671,12 +38671,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (154.4,60.2);
+pos = (162.4,68.7);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (18.8,0);
+pos = (34,0);
 ref = circumflex.case;
 }
 );
@@ -38693,12 +38693,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (272,100.6);
+pos = (280,108.6);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (40.5,0);
+pos = (66.4,0);
 ref = circumflex.case;
 }
 );
@@ -38715,12 +38715,12 @@ shapes = (
 ref = E;
 },
 {
-pos = (339.1,133);
+pos = (347.1,145);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (97,0);
+pos = (125.9,0);
 ref = circumflex.case;
 }
 );
@@ -63979,12 +63979,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (102.7,0);
+pos = (125.9,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (275,123.6);
+pos = (295,127.1);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -63998,12 +63998,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (139.1,0);
+pos = (162.5,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (301.3,120);
+pos = (321.3,123.5);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64017,12 +64017,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (102.5,0);
+pos = (121.8,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (235.4,133.9);
+pos = (255.4,133.9);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64036,12 +64036,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (87.8,0);
+pos = (108.2,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (238.6,113.8);
+pos = (258.6,114.3);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64055,12 +64055,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (111.6,0);
+pos = (142.7,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (308.7,191.5);
+pos = (328.7,205);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64074,12 +64074,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (69.8,0);
+pos = (88.3,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (202.3,116.7);
+pos = (222.3,116.7);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64093,12 +64093,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (112.2,0);
+pos = (142.7,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (297.6,154.3);
+pos = (317.6,167.3);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64112,12 +64112,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (152.7,0);
+pos = (186.5,0);
 ref = circumflex.case;
 },
 {
 alignment = -1;
-pos = (364.3,174.7);
+pos = (384.3,190.7);
 ref = acute.case;
 scale = (1.04,1.04);
 }
@@ -64292,12 +64292,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (-20.1,124.7);
+pos = (-40.1,128.2);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (173.1,0);
+pos = (149.9,0);
 ref = circumflex.case;
 }
 );
@@ -64311,12 +64311,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (23.6,119.8);
+pos = (3.6,123.3);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (209.9,0);
+pos = (186.5,0);
 ref = circumflex.case;
 }
 );
@@ -64330,12 +64330,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (9.2,130.3);
+pos = (-10.8,130.3);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (165.1,0);
+pos = (145.8,0);
 ref = circumflex.case;
 }
 );
@@ -64349,12 +64349,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (-18,114.6);
+pos = (-38,115.1);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (152.6,0);
+pos = (132.2,0);
 ref = circumflex.case;
 }
 );
@@ -64368,12 +64368,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (-18,178.6);
+pos = (-38,191.6);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (197.8,0);
+pos = (166.7,0);
 ref = circumflex.case;
 }
 );
@@ -64387,12 +64387,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (-24.7,115.6);
+pos = (-44.7,115.6);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (130.8,0);
+pos = (112.3,0);
 ref = circumflex.case;
 }
 );
@@ -64406,12 +64406,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (-10.1,154.7);
+pos = (-30.1,168.2);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (197.2,0);
+pos = (166.7,0);
 ref = circumflex.case;
 }
 );
@@ -64425,12 +64425,12 @@ ref = O;
 },
 {
 alignment = -1;
-pos = (13,163.2);
+pos = (-7,177.7);
 ref = grave.case;
 scale = (1.04,1.04);
 },
 {
-pos = (244.3,0);
+pos = (210.5,0);
 ref = circumflex.case;
 }
 );
@@ -64453,12 +64453,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (276,89.9);
+pos = (284,101.9);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (106.4,0);
+pos = (125.9,0);
 ref = circumflex.case;
 }
 );
@@ -64471,12 +64471,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (311.2,85.8);
+pos = (319.2,97.8);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (142.8,0);
+pos = (162.5,0);
 ref = circumflex.case;
 }
 );
@@ -64489,12 +64489,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (245.8,80.5);
+pos = (253.8,90.5);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (105.8,0);
+pos = (121.8,0);
 ref = circumflex.case;
 }
 );
@@ -64507,12 +64507,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (245.2,74.3);
+pos = (253.2,83.8);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (91.2,0);
+pos = (108.2,0);
 ref = circumflex.case;
 }
 );
@@ -64525,12 +64525,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (350.3,136.4);
+pos = (358.3,145.9);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (116.2,0);
+pos = (142.7,0);
 ref = circumflex.case;
 }
 );
@@ -64543,12 +64543,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (208.7,60.2);
+pos = (216.7,68.7);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (73.1,0);
+pos = (88.3,0);
 ref = circumflex.case;
 }
 );
@@ -64561,12 +64561,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (348.3,100.6);
+pos = (356.3,108.6);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (116.8,0);
+pos = (142.7,0);
 ref = circumflex.case;
 }
 );
@@ -64579,12 +64579,12 @@ shapes = (
 ref = O;
 },
 {
-pos = (399.7,133);
+pos = (407.7,145);
 ref = hook.case;
 scale = (1.04,1.04);
 },
 {
-pos = (157.6,0);
+pos = (186.5,0);
 ref = circumflex.case;
 }
 );
@@ -105424,12 +105424,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (-34.8,0);
+pos = (-14.1,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (107.9,-66.5);
+pos = (127.9,-65.5);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105443,12 +105443,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (-13.8,0);
+pos = (8.9,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (127.7,-64.7);
+pos = (147.7,-61.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105462,12 +105462,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (-38.6,0);
+pos = (-19.3,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (79.1,-75.3);
+pos = (99.1,-75.3);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105481,12 +105481,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (-38.4,0);
+pos = (-20.4,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (82.5,-79.6);
+pos = (102.5,-79.6);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105500,12 +105500,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (4,0);
+pos = (37.1,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (194.5,-12.6);
+pos = (214.5,4.4);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105519,12 +105519,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (-57.5,0);
+pos = (-41.3,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (46.8,-92.1);
+pos = (66.8,-92.1);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105538,12 +105538,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (-3.7,0);
+pos = (26.7,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (163.7,-73.4);
+pos = (183.7,-59.9);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105557,12 +105557,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (34.3,11.5);
+pos = (69.5,11.5);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (236.6,-13.3);
+pos = (256.6,5.7);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -105733,12 +105733,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-163.2,-67.2);
+pos = (-183.2,-66.2);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (30.6,0);
+pos = (9.9,0);
 ref = circumflex;
 }
 );
@@ -105752,12 +105752,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-140.6,-64.7);
+pos = (-160.6,-61.7);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (55.6,0);
+pos = (32.9,0);
 ref = circumflex;
 }
 );
@@ -105771,12 +105771,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-143.7,-77);
+pos = (-163.7,-77);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (24,0);
+pos = (4.7,0);
 ref = circumflex;
 }
 );
@@ -105790,12 +105790,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-150.3,-81.6);
+pos = (-170.3,-81.6);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (21.6,0);
+pos = (3.6,0);
 ref = circumflex;
 }
 );
@@ -105809,12 +105809,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-146.2,-14.4);
+pos = (-166.2,2.1);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (94.2,0);
+pos = (61.1,0);
 ref = circumflex;
 }
 );
@@ -105828,12 +105828,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-156.7,-90.6);
+pos = (-176.7,-90.6);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-1.1,0);
+pos = (-17.3,0);
 ref = circumflex;
 }
 );
@@ -105847,12 +105847,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-138.6,-67.3);
+pos = (-158.6,-55.3);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (81.1,0);
+pos = (50.7,0);
 ref = circumflex;
 }
 );
@@ -105871,12 +105871,12 @@ ref = a;
 },
 {
 alignment = -1;
-pos = (-123.7,-13.8);
+pos = (-143.7,5.2);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (128.7,11.5);
+pos = (93.5,11.5);
 ref = circumflex;
 }
 );
@@ -105899,12 +105899,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (111,-116.1);
+pos = (119,-103.6);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-31.4,0);
+pos = (-14.1,0);
 ref = circumflex;
 }
 );
@@ -105917,12 +105917,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (139.6,-110.4);
+pos = (147.6,-96.9);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-10.1,0);
+pos = (8.9,0);
 ref = circumflex;
 }
 );
@@ -105935,12 +105935,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (91,-140.9);
+pos = (99,-129.4);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-35.3,0);
+pos = (-19.3,0);
 ref = circumflex;
 }
 );
@@ -105953,12 +105953,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (91.5,-135.6);
+pos = (99.5,-127.1);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-35.2,0);
+pos = (-20.4,0);
 ref = circumflex;
 }
 );
@@ -105971,12 +105971,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (238.8,-71.3);
+pos = (246.8,-63.3);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (8.8,0);
+pos = (37.1,0);
 ref = circumflex;
 }
 );
@@ -105989,12 +105989,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (55.6,-166.9);
+pos = (63.6,-159.9);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-54.5,0);
+pos = (-41.3,0);
 ref = circumflex;
 }
 );
@@ -106007,12 +106007,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (218.6,-136.5);
+pos = (226.6,-129.5);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (0.8,0);
+pos = (26.7,0);
 ref = circumflex;
 }
 );
@@ -106025,12 +106025,12 @@ shapes = (
 ref = a;
 },
 {
-pos = (274.7,-57.6);
+pos = (282.7,-47.1);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (39.3,11.5);
+pos = (69.5,11.5);
 ref = circumflex;
 }
 );
@@ -125651,12 +125651,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (-3.4,0);
+pos = (17.3,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (139.3,-66.5);
+pos = (159.3,-65.5);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125670,12 +125670,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (23.8,0);
+pos = (46.5,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (165.3,-64.7);
+pos = (185.3,-61.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125689,12 +125689,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (-8.3,0);
+pos = (11,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (109.4,-75.3);
+pos = (129.4,-75.3);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125708,12 +125708,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (-22.7,0);
+pos = (-4.7,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (98.2,-79.6);
+pos = (118.2,-79.6);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125727,12 +125727,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (31.2,0);
+pos = (64.3,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (221.7,-12.6);
+pos = (241.7,4.4);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125746,12 +125746,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (-33.4,0);
+pos = (-17.2,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (70.9,-92.1);
+pos = (90.9,-92.1);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125765,12 +125765,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (30.7,0);
+pos = (61.1,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (198.1,-73.4);
+pos = (218.1,-59.9);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125784,12 +125784,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (60.4,11.5);
+pos = (95.6,11.5);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (262.7,-13.3);
+pos = (282.7,5.7);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -125960,12 +125960,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-131.8,-67.2);
+pos = (-151.8,-66.2);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (62,0);
+pos = (41.3,0);
 ref = circumflex;
 }
 );
@@ -125979,12 +125979,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-103,-64.7);
+pos = (-123,-61.7);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (93.2,0);
+pos = (70.5,0);
 ref = circumflex;
 }
 );
@@ -125998,12 +125998,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-113.4,-77);
+pos = (-133.4,-77);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (54.3,0);
+pos = (35,0);
 ref = circumflex;
 }
 );
@@ -126017,12 +126017,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-134.6,-81.6);
+pos = (-154.6,-81.6);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (37.3,0);
+pos = (19.3,0);
 ref = circumflex;
 }
 );
@@ -126036,12 +126036,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-119,-14.4);
+pos = (-139,2.1);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (121.4,0);
+pos = (88.3,0);
 ref = circumflex;
 }
 );
@@ -126055,12 +126055,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-132.6,-90.6);
+pos = (-152.6,-90.6);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (23,0);
+pos = (6.8,0);
 ref = circumflex;
 }
 );
@@ -126074,12 +126074,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-104.2,-67.3);
+pos = (-124.2,-55.3);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (115.5,0);
+pos = (85.1,0);
 ref = circumflex;
 }
 );
@@ -126093,12 +126093,12 @@ ref = e;
 },
 {
 alignment = -1;
-pos = (-97.6,-13.8);
+pos = (-117.6,5.2);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (154.8,11.5);
+pos = (119.6,11.5);
 ref = circumflex;
 }
 );
@@ -126121,11 +126121,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (142.4,-116.1);
+pos = (150.4,-103.6);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
+pos = (17.3,0);
 ref = circumflex;
 }
 );
@@ -126138,12 +126139,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (177.2,-110.4);
+pos = (185.2,-96.9);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (27.5,0);
+pos = (46.5,0);
 ref = circumflex;
 }
 );
@@ -126156,12 +126157,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (121.3,-140.9);
+pos = (129.3,-129.4);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-5,0);
+pos = (11,0);
 ref = circumflex;
 }
 );
@@ -126174,12 +126175,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (107.2,-135.6);
+pos = (115.2,-127.1);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-19.5,0);
+pos = (-4.7,0);
 ref = circumflex;
 }
 );
@@ -126192,12 +126193,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (266,-71.3);
+pos = (274,-63.3);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (36,0);
+pos = (64.3,0);
 ref = circumflex;
 }
 );
@@ -126210,12 +126211,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (79.7,-166.9);
+pos = (87.7,-159.9);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-30.4,0);
+pos = (-17.2,0);
 ref = circumflex;
 }
 );
@@ -126228,12 +126229,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (253,-136.5);
+pos = (261,-129.5);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (35.2,0);
+pos = (61.1,0);
 ref = circumflex;
 }
 );
@@ -126246,12 +126247,12 @@ shapes = (
 ref = e;
 },
 {
-pos = (300.8,-57.6);
+pos = (308.8,-47.1);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (65.4,11.5);
+pos = (95.6,11.5);
 ref = circumflex;
 }
 );
@@ -158562,12 +158563,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (13.3,0);
+pos = (34,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (156,-66.5);
+pos = (176,-65.5);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158581,12 +158582,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (38.4,0);
+pos = (61.1,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (179.9,-64.7);
+pos = (199.9,-61.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158600,12 +158601,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (3.2,0);
+pos = (22.5,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (120.9,-75.3);
+pos = (140.9,-75.3);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158619,12 +158620,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (-6,0);
+pos = (12,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (114.9,-79.6);
+pos = (134.9,-79.6);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158638,12 +158639,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (40.6,0);
+pos = (73.7,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (231.1,-12.6);
+pos = (251.1,4.4);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158657,12 +158658,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (-19.8,0);
+pos = (-3.6,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (84.5,-92.1);
+pos = (104.5,-92.1);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158676,12 +158677,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (43.3,0);
+pos = (73.7,0);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (210.7,-73.4);
+pos = (230.7,-59.9);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158695,12 +158696,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (71.9,11.5);
+pos = (107.1,11.5);
 ref = circumflex;
 },
 {
 alignment = -1;
-pos = (274.2,-13.3);
+pos = (294.2,5.7);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -158871,12 +158872,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-115.1,-67.2);
+pos = (-135.1,-66.2);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (78.7,0);
+pos = (58,0);
 ref = circumflex;
 }
 );
@@ -158890,12 +158891,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-88.4,-64.7);
+pos = (-108.4,-61.7);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (107.8,0);
+pos = (85.1,0);
 ref = circumflex;
 }
 );
@@ -158909,12 +158910,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-101.9,-77);
+pos = (-121.9,-77);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (65.8,0);
+pos = (46.5,0);
 ref = circumflex;
 }
 );
@@ -158928,12 +158929,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-117.9,-81.6);
+pos = (-137.9,-81.6);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (54,0);
+pos = (36,0);
 ref = circumflex;
 }
 );
@@ -158947,12 +158948,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-109.6,-14.4);
+pos = (-129.6,2.1);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (130.8,0);
+pos = (97.7,0);
 ref = circumflex;
 }
 );
@@ -158966,12 +158967,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-119,-90.6);
+pos = (-139,-90.6);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (36.6,0);
+pos = (20.4,0);
 ref = circumflex;
 }
 );
@@ -158985,12 +158986,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-91.6,-67.3);
+pos = (-111.6,-55.3);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (128.1,0);
+pos = (97.7,0);
 ref = circumflex;
 }
 );
@@ -159004,12 +159005,12 @@ ref = o;
 },
 {
 alignment = -1;
-pos = (-86.1,-13.8);
+pos = (-106.1,5.2);
 ref = grave.case;
 scale = (1.1,1.1);
 },
 {
-pos = (166.3,11.5);
+pos = (131.1,11.5);
 ref = circumflex;
 }
 );
@@ -159032,12 +159033,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (159.1,-116.1);
+pos = (167.1,-103.6);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (16.7,0);
+pos = (34,0);
 ref = circumflex;
 }
 );
@@ -159050,12 +159051,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (191.8,-110.4);
+pos = (199.8,-96.9);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (42.1,0);
+pos = (61.1,0);
 ref = circumflex;
 }
 );
@@ -159068,12 +159069,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (132.8,-140.9);
+pos = (140.8,-129.4);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (6.5,0);
+pos = (22.5,0);
 ref = circumflex;
 }
 );
@@ -159086,12 +159087,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (123.9,-135.6);
+pos = (131.9,-127.1);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-2.8,0);
+pos = (12,0);
 ref = circumflex;
 }
 );
@@ -159104,12 +159105,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (275.4,-71.3);
+pos = (283.4,-63.3);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (45.4,0);
+pos = (73.7,0);
 ref = circumflex;
 }
 );
@@ -159122,12 +159123,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (93.3,-166.9);
+pos = (101.3,-159.9);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (-16.8,0);
+pos = (-3.6,0);
 ref = circumflex;
 }
 );
@@ -159140,12 +159141,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (265.6,-136.5);
+pos = (273.6,-129.5);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (47.8,0);
+pos = (73.7,0);
 ref = circumflex;
 }
 );
@@ -159158,12 +159159,12 @@ shapes = (
 ref = o;
 },
 {
-pos = (312.3,-57.6);
+pos = (320.3,-47.1);
 ref = hook.case;
 scale = (1.1,1.1);
 },
 {
-pos = (76.9,11.5);
+pos = (107.1,11.5);
 ref = circumflex;
 }
 );
@@ -245553,12 +245554,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (313.2,34.5);
+pos = (333.9,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (194.6,-32);
+pos = (214.6,-31);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245576,12 +245577,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (304.6,34.5);
+pos = (326.6,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (180.2,-32.9);
+pos = (200.2,-30.4);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245599,12 +245600,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (267.6,34.5);
+pos = (286.9,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (121.9,-40.8);
+pos = (141.9,-40.8);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245622,12 +245623,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (271,34.5);
+pos = (289,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (130.7,-45.2);
+pos = (150.7,-45.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245645,12 +245646,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (314.2,34.5);
+pos = (346.4,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (238.5,15.3);
+pos = (258.5,31.3);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245668,12 +245669,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (228.9,34.5);
+pos = (245.1,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (72,-57.6);
+pos = (92,-57.6);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245691,12 +245692,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (320.2,44.9);
+pos = (350.6,44.9);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (226.3,-28.4);
+pos = (246.3,-14.9);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245714,12 +245715,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (344.7,47);
+pos = (379.9,47);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (285.8,22.1);
+pos = (305.8,41.1);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -245891,12 +245892,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (378.6,34.5);
+pos = (357.9,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-76.5,-32.7);
+pos = (-96.5,-31.7);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -245914,12 +245915,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (372.6,34.5);
+pos = (350.6,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-82.2,-33);
+pos = (-102.2,-30.5);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -245937,12 +245938,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (330.2,34.5);
+pos = (310.9,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-100.8,-42.3);
+pos = (-120.8,-42.3);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -245960,12 +245961,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (331,34.5);
+pos = (313,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-102.2,-47.1);
+pos = (-122.2,-47.1);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -245983,12 +245984,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (402.6,34.5);
+pos = (370.4,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-94.3,12.5);
+pos = (-114.3,28);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -246006,12 +246007,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (285.3,34.5);
+pos = (269.1,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-131.5,-56.1);
+pos = (-151.5,-56.1);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -246029,12 +246030,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (405,44.9);
+pos = (374.6,44.9);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-75.9,-22.2);
+pos = (-95.9,-10.2);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -246052,12 +246053,12 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (439.1,47);
+pos = (403.9,47);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-74.5,21.7);
+pos = (-94.5,40.7);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -246084,11 +246085,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (316.6,34.5);
+pos = (333.9,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (197.7,-81.6);
+pos = (205.7,-69.1);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246106,11 +246107,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (308.2,34.5);
+pos = (326.6,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (192.4,-78);
+pos = (200.4,-65.5);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246128,11 +246129,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (270.9,34.5);
+pos = (286.9,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (133.8,-106.4);
+pos = (141.8,-94.9);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246150,11 +246151,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (274.1,34.5);
+pos = (289,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (139.7,-101.2);
+pos = (147.7,-92.7);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246172,11 +246173,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (318.9,34.5);
+pos = (346.4,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (283.3,-39.4);
+pos = (291.3,-33.4);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246194,11 +246195,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (231.9,34.5);
+pos = (245.1,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (80.8,-132.4);
+pos = (88.8,-125.4);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246216,11 +246217,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (324.8,44.9);
+pos = (350.6,44.9);
 ref = circumflexcomb;
 },
 {
-pos = (281.2,-91.6);
+pos = (289.2,-85.1);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -246238,11 +246239,11 @@ shapes = (
 ref = a.sc;
 },
 {
-pos = (349.7,47);
+pos = (379.9,47);
 ref = circumflexcomb;
 },
 {
-pos = (323.9,-22.1);
+pos = (331.9,-11.6);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263050,12 +263051,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (256.8,34.5);
+pos = (277.5,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (138.2,-32);
+pos = (158.2,-31);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263073,12 +263074,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (271.1,34.5);
+pos = (293.1,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (146.7,-32.9);
+pos = (166.7,-30.4);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263096,12 +263097,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (257.1,34.5);
+pos = (276.4,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (111.4,-40.8);
+pos = (131.4,-40.8);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263119,12 +263120,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (251.1,34.5);
+pos = (269.1,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (110.8,-45.2);
+pos = (130.8,-45.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263142,12 +263143,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (278.7,35.5);
+pos = (310.9,35.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (203,16.3);
+pos = (223,32.3);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263165,12 +263166,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (236.2,34.5);
+pos = (252.4,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (79.3,-57.6);
+pos = (99.3,-57.6);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263188,12 +263189,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (278.4,44.9);
+pos = (308.8,44.9);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (184.5,-28.4);
+pos = (204.5,-14.9);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263211,12 +263212,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (303.9,48.1);
+pos = (339.1,48.1);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (245,23.2);
+pos = (265,42.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -263388,12 +263389,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (322.2,34.5);
+pos = (301.5,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-132.9,-32.7);
+pos = (-152.9,-31.7);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263411,12 +263412,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (339.1,34.5);
+pos = (317.1,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-115.7,-33);
+pos = (-135.7,-30.5);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263434,12 +263435,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (319.7,34.5);
+pos = (300.4,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-111.3,-42.3);
+pos = (-131.3,-42.3);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263457,12 +263458,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (311.1,34.5);
+pos = (293.1,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-122.1,-47.1);
+pos = (-142.1,-47.1);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263480,12 +263481,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (367.1,35.5);
+pos = (334.9,35.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-129.8,13.5);
+pos = (-149.8,29);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263503,12 +263504,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (292.6,34.5);
+pos = (276.4,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-124.2,-56.1);
+pos = (-144.2,-56.1);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263526,12 +263527,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (363.2,44.9);
+pos = (332.8,44.9);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-117.7,-22.2);
+pos = (-137.7,-10.2);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263549,12 +263550,12 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (398.3,48.1);
+pos = (363.1,48.1);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-115.3,22.8);
+pos = (-135.3,41.8);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -263581,11 +263582,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (260.2,34.5);
+pos = (277.5,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (141.3,-81.6);
+pos = (149.3,-69.1);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263602,11 +263603,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (274.7,34.5);
+pos = (293.1,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (158.9,-78);
+pos = (166.9,-65.5);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263623,11 +263624,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (260.4,34.5);
+pos = (276.4,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (123.3,-106.4);
+pos = (131.3,-94.9);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263644,11 +263645,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (254.2,34.5);
+pos = (269.1,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (119.8,-101.2);
+pos = (127.8,-92.7);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263665,11 +263666,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (283.4,35.5);
+pos = (310.9,35.5);
 ref = circumflexcomb;
 },
 {
-pos = (247.8,-38.4);
+pos = (255.8,-32.4);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263686,11 +263687,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (239.2,34.5);
+pos = (252.4,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (88.1,-132.4);
+pos = (96.1,-125.4);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263707,11 +263708,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (283,44.9);
+pos = (308.8,44.9);
 ref = circumflexcomb;
 },
 {
-pos = (239.4,-91.6);
+pos = (247.4,-85.1);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -263728,11 +263729,11 @@ shapes = (
 ref = e.sc;
 },
 {
-pos = (308.9,48.1);
+pos = (339.1,48.1);
 ref = circumflexcomb;
 },
 {
-pos = (283.1,-21);
+pos = (291.1,-10.5);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287295,12 +287296,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (322.6,34.5);
+pos = (343.3,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (204,-32);
+pos = (224,-31);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287314,12 +287315,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (333.8,34.5);
+pos = (355.8,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (209.4,-32.9);
+pos = (229.4,-30.4);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287333,12 +287334,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (297.9,34.5);
+pos = (317.2,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (152.2,-40.8);
+pos = (172.2,-40.8);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287352,12 +287353,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (300.2,34.5);
+pos = (318.2,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (159.9,-45.2);
+pos = (179.9,-45.2);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287371,12 +287372,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (320.5,34.5);
+pos = (352.7,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (244.8,15.3);
+pos = (264.8,31.3);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287390,12 +287391,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (274.8,34.5);
+pos = (291,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (117.9,-57.6);
+pos = (137.9,-57.6);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287409,12 +287410,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (334.8,44.9);
+pos = (365.2,44.9);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (240.9,-28.4);
+pos = (260.9,-14.9);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287428,12 +287429,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (352,47);
+pos = (387.2,47);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (293.1,22.1);
+pos = (313.1,41.1);
 ref = acute.case;
 scale = (1.1,1.1);
 }
@@ -287601,12 +287602,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (388,34.5);
+pos = (367.3,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-67.1,-32.7);
+pos = (-87.1,-31.7);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287620,12 +287621,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (401.8,34.5);
+pos = (379.8,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-53,-33);
+pos = (-73,-30.5);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287639,12 +287640,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (360.5,34.5);
+pos = (341.2,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-70.5,-42.3);
+pos = (-90.5,-42.3);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287658,12 +287659,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (360.2,34.5);
+pos = (342.2,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-73,-47.1);
+pos = (-93,-47.1);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287677,12 +287678,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (408.9,34.5);
+pos = (376.7,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-88,12.5);
+pos = (-108,28);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287696,12 +287697,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (331.2,34.5);
+pos = (315,34.5);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-85.6,-56.1);
+pos = (-105.6,-56.1);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287715,12 +287716,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (419.6,44.9);
+pos = (389.2,44.9);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-61.3,-22.2);
+pos = (-81.3,-10.2);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287734,12 +287735,12 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (446.4,47);
+pos = (411.2,47);
 ref = circumflexcomb;
 },
 {
 alignment = -1;
-pos = (-67.2,21.7);
+pos = (-87.2,40.7);
 ref = grave.case;
 scale = (1.1,1.1);
 }
@@ -287762,11 +287763,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (326,34.5);
+pos = (343.3,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (207.1,-81.6);
+pos = (215.1,-69.1);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287780,11 +287781,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (337.4,34.5);
+pos = (355.8,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (221.6,-78);
+pos = (229.6,-65.5);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287798,11 +287799,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (301.2,34.5);
+pos = (317.2,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (164.1,-106.4);
+pos = (172.1,-94.9);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287816,11 +287817,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (303.3,34.5);
+pos = (318.2,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (168.9,-101.2);
+pos = (176.9,-92.7);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287834,11 +287835,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (325.2,34.5);
+pos = (352.7,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (289.6,-39.4);
+pos = (297.6,-33.4);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287852,11 +287853,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (277.8,34.5);
+pos = (291,34.5);
 ref = circumflexcomb;
 },
 {
-pos = (126.7,-132.4);
+pos = (134.7,-125.4);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287870,11 +287871,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (339.4,44.9);
+pos = (365.2,44.9);
 ref = circumflexcomb;
 },
 {
-pos = (295.8,-91.6);
+pos = (303.8,-85.1);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -287888,11 +287889,11 @@ shapes = (
 ref = o.sc;
 },
 {
-pos = (357,47);
+pos = (387.2,47);
 ref = circumflexcomb;
 },
 {
-pos = (331.2,-22.1);
+pos = (339.2,-11.6);
 ref = hook.case;
 scale = (1.1,1.1);
 }
@@ -807688,6 +807689,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -80;
 };
 tcaron = {
 "@MMK_R_colon" = -22;
@@ -808271,6 +808273,7 @@ quotedbl = -31;
 quotedblright = -31;
 quoteright = -31;
 quotesingle = -31;
+h = -16;
 };
 tcommaaccent = {
 g = 0;
@@ -813521,6 +813524,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -104;
 };
 "te-cy" = {
 "@MMK_R_period" = -94;
@@ -814822,6 +814826,7 @@ quotedbl = -31;
 quotedblright = -63;
 quoteright = -63;
 quotesingle = -31;
+h = -10;
 };
 tcommaaccent = {
 g = 0;
@@ -819999,6 +820004,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -84;
 };
 "te-cy" = {
 "@MMK_R_period" = -94;
@@ -821408,6 +821414,7 @@ quotedbl = -57;
 quotedblright = -68;
 quoteright = -68;
 quotesingle = -57;
+h = -10;
 };
 tcommaaccent = {
 g = 0;
@@ -826690,6 +826697,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -80;
 };
 "te-cy" = {
 "@MMK_R_period" = -94;
@@ -827976,13 +827984,14 @@ x = 21;
 };
 ecircumflexhookabove = {
 asterisk = -63;
-braceright = 8;
+braceright = 12;
 bracketright = 0;
 parenright = 2;
 quotedbl = -47;
 quotedblright = -68;
 quoteright = -68;
 quotesingle = -47;
+h = -5;
 };
 tcommaaccent = {
 g = 0;
@@ -833315,6 +833324,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -146;
 };
 tcaron = {
 "@MMK_R_colon" = -42;
@@ -834557,10 +834567,11 @@ asterisk = -55;
 braceright = 36;
 bracketright = 45;
 parenright = 18;
-quotedbl = -42;
+quotedbl = -37;
 quotedblright = -24;
 quoteright = -24;
-quotesingle = -42;
+quotesingle = -37;
+h = 0;
 };
 tcommaaccent = {
 g = -10;
@@ -843795,6 +843806,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -71;
 };
 tcaron = {
 "@MMK_R_colon" = 13;
@@ -844559,6 +844571,7 @@ quotedbl = -65;
 quotedblright = -82;
 quoteright = -82;
 quotesingle = -65;
+h = -6;
 };
 tcommaaccent = {
 g = 1;
@@ -853418,6 +853431,7 @@ Ygrave = 10;
 Ydotbelow = 10;
 Yhookabove = 10;
 Ytilde = 10;
+acircumflexgrave = -136;
 };
 tcaron = {
 "@MMK_R_guillemotleft" = -67;
@@ -854067,10 +854081,11 @@ asterisk = -57;
 braceright = 0;
 bracketright = 0;
 parenright = 0;
-quotedbl = -33;
+quotedbl = -32;
 quotedblright = -42;
 quoteright = -42;
-quotesingle = -33;
+quotesingle = -32;
+h = 6;
 };
 tcommaaccent = {
 g = 2;
@@ -854241,10 +854256,10 @@ acircumflexhookabove = {
 braceright = 0;
 bracketright = 0;
 guillemetright = 0;
-quotedbl = -78;
+quotedbl = -75;
 quotedblright = -73;
 quoteright = -73;
-quotesingle = -78;
+quotesingle = -75;
 };
 Acircumflextilde = {
 guillemetright = 0;
@@ -863100,6 +863115,7 @@ Ygrave = 0;
 Ydotbelow = 0;
 Yhookabove = 0;
 Ytilde = 0;
+acircumflexgrave = -146;
 };
 tcaron = {
 "@MMK_R_guillemotleft" = -57;
@@ -863765,6 +863781,7 @@ quotedbl = -51;
 quotedblright = -63;
 quoteright = -63;
 quotesingle = -51;
+h = 0;
 };
 tcommaaccent = {
 g = -16;

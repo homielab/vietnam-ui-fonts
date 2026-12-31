@@ -161,12 +161,12 @@ Greek and Cyrillic load only on pages that have them.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Pairs that touch, Regular, of 5976 | **0** | 7 | 6 | 11 | 67 | 73 |
 | Pairs that touch, Bold | **0** | 14 | 10 | 21 | 104 | 156 |
-| Told apart, 16 px, Regular | **5.16** | 4.33 | 3.75 | 3.55 | 2.93 | 2.98 |
-| Told apart, 16 px, Bold | **8.00** | 6.70 | 5.27 | 4.97 | 4.45 | 4.87 |
+| Told apart, 16 px, Regular | **5.00** | 4.33 | 3.75 | 3.55 | 2.93 | 2.98 |
+| Told apart, 16 px, Bold | **7.75** | 6.70 | 5.27 | 4.97 | 4.45 | 4.87 |
 
 The numbers are in the [benchmark](documentation/benchmark-serif.md); run it with `uv run scripts/benchmark_text.py serif`.
 
-Changes from Literata 3.103: 4.5% larger, so its letters and lines are as tall as those of the Sans; tones stand beside the circumflex and are a little larger; about 2,800 new kerning pairs for accents; arrows, check boxes, keys and `₿ ฿ ℃ ⌀` from the Sans.
+Changes from Literata 3.103: 4.5% larger, so its letters and lines are as tall as those of the Sans; tones sit at the shoulder of the circumflex and are a little larger; about 2,800 new kerning pairs for accents; arrows, check boxes, keys and `₿ ฿ ℃ ⌀` from the Sans.
 
 ## Changes from Be Vietnam Pro
 

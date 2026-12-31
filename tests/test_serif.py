@@ -88,6 +88,24 @@ def test_tones_stay_clear_of_the_circumflex_and_the_breve(serif_variable, weight
         assert min(a.distance(b) for a, b in combinations(shapes, 2)) >= 15, letter
 
 
+@pytest.mark.parametrize("size", SIZES)
+@pytest.mark.parametrize("weight", WEIGHTS)
+def test_the_circumflex_stays_over_the_letter(serif_variable, weight, size):
+    """Only the tone stands to one side: in ấ the circumflex is where it is in â."""
+    glyphs = glyphs_at(serif_variable, weight, size)
+
+    def circumflex(letter):
+        shapes = parts(solid(glyphs, serif_variable.cmap[ord(letter)]))
+        _, first, *_ = sorted(shapes, key=lambda shape: shape.bounds[1])
+        left, _, right, _ = first.bounds
+        return (left + right) / 2
+
+    for plain in "âêôÂÊÔ":
+        for tone in "\u0300\u0301\u0309":
+            letter = unicodedata.normalize("NFC", plain + tone)
+            assert abs(circumflex(letter) - circumflex(plain)) <= 15, letter
+
+
 def touching(font, pairs, weight, size, gap=13):
     glyphs = glyphs_at(font, weight, size)
     names = {c: font.shape(c)[0][0] for c in set("".join(pairs))}
