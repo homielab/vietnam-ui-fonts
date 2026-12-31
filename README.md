@@ -1,8 +1,8 @@
 # Vietnam UI Sans, Mono and Serif
 
-Three typefaces made for Vietnamese: a sans serif for interfaces, a monospaced one for code, terminals and tables, and a serif for reading and titles. Part of the [Vietnam UI](https://github.com/homielab/vui) project, based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro).
+Three typefaces made for Vietnamese: a sans serif for interfaces, a monospaced one for code, terminals and tables, and a serif for reading and titles. Part of the [Vietnam UI](https://github.com/homielab/vui) project. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), the Serif on [Literata](https://github.com/googlefonts/literata).
 
-*Font chữ của dự án [Vietnam UI](https://vui.homielab.com), phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro).*
+*Font chữ của dự án [Vietnam UI](https://vui.homielab.com), Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), Serif từ [Literata](https://github.com/googlefonts/literata).*
 
 ![Specimen: weights, Vietnamese accents, tabular figures and symbols](documentation/specimen.png)
 
