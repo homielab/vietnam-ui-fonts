@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-31
+
 - **Added:** `ȷ ˝ Τ Φ`.
 - **Fixed:** accents typed after `j` and `J` sit in place, as in Dutch `íj́` and `ÍJ́`.
 - **Fixed:** with `ss02` on, `ł` no longer touches the letter after it, as in `żółty` and `łza`.
