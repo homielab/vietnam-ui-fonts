@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+## [1.3.1] - 2027-01-01
+
 - **Fixed:** Vietnam UI Mono: in `ấ ầ ẩ`, `ế ề ể`, `ố ồ ổ` and their capitals the circumflex sits over the letter; it stood 8 to 9% of the font size to one side.
 - **Fixed:** the same in Vietnam UI Serif, where it stood 3 to 4% to one side.
 

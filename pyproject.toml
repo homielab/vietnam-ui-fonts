@@ -1,6 +1,6 @@
 [project]
 name = "vietnam-ui-sans"
-version = "1.3.0"
+version = "1.3.1"
 description = "Build tools of Vietnam UI Sans, the typeface of the Vietnam UI project, based on Be Vietnam Pro"
 requires-python = ">=3.12"
 dependencies = [
