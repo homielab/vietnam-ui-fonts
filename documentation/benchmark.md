@@ -9,21 +9,21 @@ How much ink, in whole pixels, a letter differs from the one it is most like: `�
 | | Vietnam UI Mono | JetBrains Mono | Fira Code | Roboto Mono | Source Code Pro | Geist Mono | IBM Plex Mono |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Vietnamese, small letters, Regular, 11 px (pixels) | **2.33** | 1.67 | – | 1.59 | 1.55 | 1.29 | 1.40 |
-| Vietnamese, small letters, Regular, 12 px (pixels) | **2.79** | 2.00 | – | 1.91 | 1.90 | 1.53 | 1.66 |
-| Vietnamese, small letters, Regular, 13 px (pixels) | **3.63** | 2.46 | – | 2.16 | 2.36 | 1.84 | 2.02 |
-| Vietnamese, small letters, Regular, 14 px (pixels) | **3.90** | 2.80 | – | 2.67 | 2.80 | 1.97 | 2.40 |
-| Vietnamese, capitals, Regular, 11 px (pixels) | **2.22** | 1.64 | – | 1.62 | 1.38 | 1.28 | 1.41 |
-| Vietnamese, capitals, Regular, 12 px (pixels) | **2.75** | 1.99 | – | 1.91 | 1.74 | 1.47 | 1.70 |
-| Vietnamese, capitals, Regular, 13 px (pixels) | **3.37** | 2.46 | – | 2.17 | 2.04 | 1.89 | 2.03 |
-| Vietnamese, capitals, Regular, 14 px (pixels) | **3.78** | 2.85 | – | 2.66 | 2.45 | 2.15 | 2.40 |
-| Vietnamese, small letters, Bold, 11 px (pixels) | **3.14** | 2.18 | – | 2.19 | 2.62 | 1.82 | 2.49 |
-| Vietnamese, small letters, Bold, 12 px (pixels) | **3.66** | 2.66 | – | 2.55 | 3.11 | 2.15 | 2.99 |
+| Vietnamese, small letters, Regular, 12 px (pixels) | **2.81** | 2.00 | – | 1.91 | 1.90 | 1.53 | 1.66 |
+| Vietnamese, small letters, Regular, 13 px (pixels) | **3.65** | 2.46 | – | 2.16 | 2.36 | 1.84 | 2.02 |
+| Vietnamese, small letters, Regular, 14 px (pixels) | **3.92** | 2.80 | – | 2.67 | 2.80 | 1.97 | 2.40 |
+| Vietnamese, capitals, Regular, 11 px (pixels) | **2.19** | 1.64 | – | 1.62 | 1.38 | 1.28 | 1.41 |
+| Vietnamese, capitals, Regular, 12 px (pixels) | **2.72** | 1.99 | – | 1.91 | 1.74 | 1.47 | 1.70 |
+| Vietnamese, capitals, Regular, 13 px (pixels) | **3.31** | 2.46 | – | 2.17 | 2.04 | 1.89 | 2.03 |
+| Vietnamese, capitals, Regular, 14 px (pixels) | **3.73** | 2.85 | – | 2.66 | 2.45 | 2.15 | 2.40 |
+| Vietnamese, small letters, Bold, 11 px (pixels) | **3.13** | 2.18 | – | 2.19 | 2.62 | 1.82 | 2.49 |
+| Vietnamese, small letters, Bold, 12 px (pixels) | **3.64** | 2.66 | – | 2.55 | 3.11 | 2.15 | 2.99 |
 | Vietnamese, small letters, Bold, 13 px (pixels) | **4.55** | 3.08 | – | 2.99 | 3.70 | 2.60 | 3.54 |
-| Vietnamese, small letters, Bold, 14 px (pixels) | **5.13** | 3.69 | – | 3.74 | 4.30 | 3.02 | 4.19 |
-| Vietnamese, capitals, Bold, 11 px (pixels) | **2.82** | 2.07 | – | 2.22 | 2.24 | 1.84 | 2.52 |
-| Vietnamese, capitals, Bold, 12 px (pixels) | **3.33** | 2.56 | – | 2.62 | 2.70 | 2.14 | 3.04 |
-| Vietnamese, capitals, Bold, 13 px (pixels) | **4.23** | 2.96 | – | 3.17 | 3.18 | 2.64 | 3.58 |
-| Vietnamese, capitals, Bold, 14 px (pixels) | **4.71** | 3.55 | – | 3.72 | 3.77 | 3.13 | 4.27 |
+| Vietnamese, small letters, Bold, 14 px (pixels) | **5.14** | 3.69 | – | 3.74 | 4.30 | 3.02 | 4.19 |
+| Vietnamese, capitals, Bold, 11 px (pixels) | **2.79** | 2.07 | – | 2.22 | 2.24 | 1.84 | 2.52 |
+| Vietnamese, capitals, Bold, 12 px (pixels) | **3.28** | 2.56 | – | 2.62 | 2.70 | 2.14 | 3.04 |
+| Vietnamese, capitals, Bold, 13 px (pixels) | **4.17** | 2.96 | – | 3.17 | 3.18 | 2.64 | 3.58 |
+| Vietnamese, capitals, Bold, 14 px (pixels) | **4.64** | 3.55 | – | 3.72 | 3.77 | 3.13 | 4.27 |
 
 ## Code on screen
 
@@ -79,5 +79,5 @@ Box drawing is stacked as a terminal does, with cells of whole pixels, at 1x and
 | Weights | 8 | 8 | 5 | 7 | 8 | **9** | 7 |
 | Height of small letters (‰ of the size) | **550** | **550** | 525 | 528 | 478 | 530 | 516 |
 | Height of capitals (‰ of the size) | **730** | **730** | 687 | 711 | 660 | 710 | 698 |
-| Variable web font, upright (KB) | **69.2** | 69.9 | 103.6 | 102.9 | 87.6 | 69.4 | – |
+| Variable web font, upright (KB) | **69.4** | 69.9 | 103.7 | 102.7 | 87.4 | **69.4** | – |
 | Box drawing without a gap, 11 to 18 px, of 16 | **16** | 8 | **16** | 0 | **16** | 11 | 8 |

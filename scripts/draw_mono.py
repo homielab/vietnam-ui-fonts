@@ -529,11 +529,12 @@ TONES = {
 }
 TOP_OF_SMALL = 1006
 # A tone beside the circumflex, or in the bowl of the breve: how far the tone moves aside, how far
-# the lower accent gives way, and how much of the height of that accent the two share.
+# the lower accent gives way, and how much of the height of that accent the two share. The
+# circumflex stays over the letter: readers see one that moves more than about 20 as misplaced.
 NESTED = {
-    ("\u0302", "\u0300"): (-150, 66, 0.55),
-    ("\u0302", "\u0301"): (150, -66, 0.55),
-    ("\u0302", "\u0309"): (132, -70, 0.45),
+    ("\u0302", "\u0300"): (-160, 12, 0.22),
+    ("\u0302", "\u0301"): (160, -12, 0.22),
+    ("\u0302", "\u0309"): (145, -12, 0.12),
     ("\u0302", "\u0303"): (0, 0, None),
     ("\u0306", "\u0300"): (-10, 0, -0.2),
     ("\u0306", "\u0301"): (10, 0, -0.2),
@@ -561,9 +562,8 @@ def stacked(first, tone, i, center, base):
     ceiling = TOP_OF_SMALL if small else UP - 8
     aside, give, shared = NESTED[first, tone]
     if give:  # heavy strokes need more room between them
-        aside += math.copysign([0, 4, 20][i], aside)
-        give += math.copysign([0, 4, 20][i], give)
-    lower = accent(first, i, center + give, [0.84, 0.82, 0.72][i] if give else 0.96)
+        aside += math.copysign([0, 4, 22][i], aside)
+    lower = accent(first, i, center + give, [0.86, 0.85, 0.78][i] if give else 0.96)
     _, bottom, _, top = box(lower)
     height = ([104, 118, 136] if small else [80, 92, 108])[i]
     if shared is None:  # below a tilde, only the shape tells ẫ from ẵ

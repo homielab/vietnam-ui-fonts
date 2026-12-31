@@ -66,14 +66,14 @@ code {
 
 ### Why this one
 
-![Bars: at 12 px a Vietnamese letter differs from the one most like it by 2.79 pixels in Vietnam UI Mono, 2.00 in JetBrains Mono, 1.91 in Roboto Mono, 1.90 in Source Code Pro, 1.66 in IBM Plex Mono, 1.53 in Geist Mono; beside them the same words enlarged](documentation/mono-tones.png)
+![Bars: at 12 px a Vietnamese letter differs from the one most like it by 2.81 pixels in Vietnam UI Mono, 2.00 in JetBrains Mono, 1.91 in Roboto Mono, 1.90 in Source Code Pro, 1.66 in IBM Plex Mono, 1.53 in Geist Mono; beside them the same words enlarged](documentation/mono-tones.png)
 
-At the size of code, a tone is a few grey pixels, and `ẩ` easily passes for `ấ`. Here tones are larger, stand beside the circumflex instead of on top of it, and never touch it. Vietnamese letters are 30 to 48% further apart than in JetBrains Mono, at every size from 11 to 14 px, in Regular and Bold.
+At the size of code, a tone is a few grey pixels, and `ẩ` easily passes for `ấ`. Here tones are larger, sit at the shoulder of the circumflex, and never touch it. Vietnamese letters are 28 to 48% further apart than in JetBrains Mono, at every size from 11 to 14 px, in Regular and Bold.
 
 | | Vietnam UI Mono | JetBrains Mono | Fira Code | Source Code Pro | Roboto Mono | IBM Plex Mono | Geist Mono |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Vietnamese letters, of 147 | **147** | **147** | 54 | **147** | **147** | **147** | 146 |
-| Vietnamese told apart, 12 px | **2.79** | 2.00 | – | 1.90 | 1.91 | 1.66 | 1.53 |
+| Vietnamese told apart, 12 px | **2.81** | 2.00 | – | 1.90 | 1.91 | 1.66 | 1.53 |
 | Code told apart, 12 px | **8.52** | 8.16 | 7.96 | 7.31 | 7.82 | 7.44 | 8.02 |
 | Spread of darkness, less is calmer | **0.144** | 0.150 | 0.194 | 0.213 | 0.185 | 0.174 | 0.177 |
 | Ligatures, of the 139 of JetBrains Mono | **139** | 138 | 131 | 0 | 0 | 0 | 0 |

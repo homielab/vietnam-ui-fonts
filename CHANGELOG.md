@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Fixed:** Vietnam UI Mono: in `ấ ầ ẩ`, `ế ề ể`, `ố ồ ổ` and their capitals the circumflex sits over the letter; it stood 8 to 9% of the font size to one side.
+
 ## [1.3.0] - 2026-12-31
 
 - **Added:** Vietnam UI Serif, a reading and title serif based on Literata, in eight weights with a true italic: no Vietnamese accents that touch, letters as tall as in the Sans, light web files; web package `@homielab/vietnam-ui-serif`.

@@ -275,16 +275,18 @@ def test_blocks_fill_the_cell():
 @pytest.mark.parametrize("weight", WEIGHTS)
 def test_accents_sit_over_the_letter(weight):
     font = roman()
-    for letter in "ắằẳẵặấầẩẫậếềểễệốồổỗộ":
+    small = "ắằẳẵặấầẩẫậếềểễệốồổỗộ"
+    for letter in small + small.upper():
         base, _, *rest = unicodedata.normalize("NFD", letter)
         assert rest
         stem = draw(font, base, weight).bounds
         mark = draw(font, letter, weight)
         top = [p.bounds for p in parts(mark) if p.bounds[1] > XH - 5]
         assert top, letter
-        # A tone may stand beside the circumflex: together they are over the middle.
-        middle = (min(b[0] for b in top) + max(b[2] for b in top)) / 2
-        assert abs(middle - (stem[0] + stem[2]) / 2) < 45, letter
+        # The tone may stand to one side; the circumflex or the breve below it stays over the letter.
+        first = min(top, key=lambda b: b[1])
+        assert abs((first[0] + first[2]) / 2 - (stem[0] + stem[2]) / 2) < 40, letter
+        assert min(b[0] for b in top) >= 0 and max(b[2] for b in top) <= CELL, letter
 
 
 @pytest.mark.parametrize("weight", WEIGHTS)
