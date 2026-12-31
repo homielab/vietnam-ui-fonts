@@ -1,5 +1,6 @@
 import pytest
 from fontTools.pens.areaPen import AreaPen
+from fontTools.pens.boundsPen import BoundsPen
 
 
 @pytest.mark.parametrize(
@@ -11,8 +12,23 @@ from fontTools.pens.areaPen import AreaPen
         "←↑→↓↔↕↖↗↘↙✓✕★☆",
         "⌘⇧⌥⌃⌫↵⏎",
         "′″₿№\u2011",
+        "▲▼◀▶●○■□◆◇☐☑☒✗⋮⋯⇐⇒⇔",
+        "℃℉⌀∅⅓⅔∂∫∏≡∈∉",
+        "₭฿₩₹₱₽",
+        "\u2002\u2003\u2007\u2008\u2009\u200a\u200b\u202f",
     ],
-    ids=["caron", "pinyin-u", "math", "arrows", "keys", "marks"],
+    ids=[
+        "caron",
+        "pinyin-u",
+        "math",
+        "arrows",
+        "keys",
+        "marks",
+        "shapes",
+        "units",
+        "currencies",
+        "spaces",
+    ],
 )
 def test_has_symbols(font, characters):
     assert [c for c in characters if ord(c) not in font.cmap] == []
@@ -34,7 +50,7 @@ def test_accents_attach_to_j(font):
 
 def test_symbols_get_heavier_with_the_weight(variable):
     """Masters that don't match would fold the outline between them."""
-    for character in "ΩΔΤΦπτφω∑√∞←↑→↓↔↕↗✓✕★☆⌘⇧⌥⌃⌫↵′″₿№":
+    for character in "ΩΔΤΦπτφω∑√∞←↑→↓↔↕↗✓✕★☆⌘⇧⌥⌃⌫↵′″₿№○□◇☐☑☒✗⋮⋯⇐⇒⇔℃℉⌀∅⅓⅔∂∫∏≡∈∉₭฿₩₹₱₽":
         areas = []
         for weight in range(100, 901, 100):
             glyphs = variable.tt.getGlyphSet(location={"wght": weight})
@@ -42,3 +58,28 @@ def test_symbols_get_heavier_with_the_weight(variable):
             glyphs[variable.cmap[ord(character)]].draw(pen)
             areas.append(abs(pen.value))
         assert areas == sorted(areas), character
+
+
+def bounds(font, glyph):
+    glyphs = font.tt.getGlyphSet()
+    pen = BoundsPen(glyphs)
+    glyphs[glyph].draw(pen)
+    return pen.bounds
+
+
+def test_fractions_end_inside_their_width(font):
+    for fraction in "½¼¾⅓⅔⅛⅜⅝⅞":
+        ((glyph, advance, _, _),) = font.shape(fraction)
+        assert bounds(font, glyph)[2] < advance, fraction
+
+
+def test_case_centers_dashes_and_quotes_on_capitals(font):
+    _, bottom, _, top = bounds(font, "H")
+    for character in "-–—«»‹›":
+        (glyph,) = font.names(character, case=True)
+        _, low, _, high = bounds(font, glyph)
+        assert (low + high) / 2 == pytest.approx((bottom + top) / 2, abs=2), character
+
+
+def test_figure_space_is_as_wide_as_a_tabular_figure(font):
+    assert font.shape("\u2007")[0][1] == font.shape("0", tnum=True)[0][1]
