@@ -32,7 +32,25 @@ The fallback is Arial scaled to the same size, so text does not jump while the f
 
 Give Vietnamese text a line height of 1.5 or more: at less, `ệ` can touch an `Ẳ` on the line below.
 
-For Figma, Office and apps, install the TTF files from the [releases](https://github.com/homielab/vietnam-ui-fonts/releases).
+### On your computer
+
+For Figma, Office, editors and every other app. Installs all three fonts for your account, without administrator rights; run it again to update.
+
+macOS, Linux:
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh
+```
+
+Windows 10 (1809) or later, in PowerShell:
+
+```powershell
+irm https://vui.homielab.com/fonts.ps1 | iex
+```
+
+To pick fonts or uninstall, see the top of [install.sh](install.sh) and [install.ps1](install.ps1). By hand: install the files in `static` from the [releases](https://github.com/homielab/vietnam-ui-fonts/releases).
+
+### Features
 
 | Feature | What it does |
 | --- | --- |
@@ -110,7 +128,7 @@ code --install-extension homielab.vietnam-ui
 }
 ```
 
-For VS Code, install the TTF files from the [releases](https://github.com/homielab/vietnam-ui-fonts/releases) first. The themes are also made for [Zed, Neovim, Helix, tmux and eight terminals](https://vui.homielab.com/en/editor-themes/).
+Install the font [on your computer](#on-your-computer) first. The themes are also made for [Zed, Neovim, Helix, tmux and eight terminals](https://vui.homielab.com/en/editor-themes/).
 
 ### Details
 

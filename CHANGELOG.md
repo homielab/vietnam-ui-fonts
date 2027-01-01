@@ -4,6 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Added:** `install.sh` (macOS, Linux) and `install.ps1` (Windows) install or update the fonts with one command.
+
 ## [1.3.1] - 2027-01-01
 
 - **Fixed:** Vietnam UI Mono: in `ấ ầ ẩ`, `ế ề ể`, `ố ồ ổ` and their capitals the circumflex sits over the letter; it stood 8 to 9% of the font size to one side.

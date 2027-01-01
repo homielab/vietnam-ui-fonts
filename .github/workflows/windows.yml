@@ -1,7 +1,7 @@
 name: Windows rendering
 
-# By hand, before a release: draws the fonts with Edge and with GDI (Office, older apps)
-# and keeps the pictures as an artifact.
+# By hand, before a release: runs the installer, draws the fonts with Edge and with GDI
+# (Office, older apps) and keeps the pictures as an artifact.
 on: workflow_dispatch
 
 permissions:
@@ -30,6 +30,8 @@ jobs:
         with:
           name: fonts
           path: fonts
+      - run: scripts/windows/install-check.ps1
+        shell: powershell
       - run: mkdir windows
       - run: scripts/windows/gdi.ps1
         shell: powershell
