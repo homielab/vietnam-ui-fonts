@@ -5,6 +5,7 @@ What changed in each version, newest first.
 ## [Unreleased]
 
 - **Added:** `install.sh` (macOS, Linux) and `install.ps1` (Windows) install or update the fonts with one command.
+- **Added:** Vietnam UI Mono NF, the Mono with the icons of Nerd Fonts 3.5.1 for terminals, in five weights, upright and italic; `mono-nerd` in the install commands.
 
 ## [1.3.1] - 2027-01-01
 

@@ -3,6 +3,7 @@
 #
 #   curl -fsSL https://vui.homielab.com/fonts.sh | sh                          all three
 #   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono               only some: sans, mono, serif
+#   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono-nerd          the Mono with icons, for terminals
 #   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- --uninstall
 #
 # Run it again to update. VUI_FONTS_VERSION=1.3.1 picks a version.
@@ -42,11 +43,14 @@ main() {
       sans) families="$families Sans" ;;
       mono) families="$families Mono" ;;
       serif) families="$families Serif" ;;
+      mono-nerd) families="$families MonoNF" ;;
       --uninstall) uninstall=1 ;;
-      *) fail "unknown option '$arg'; use sans, mono, serif or --uninstall" ;;
+      *) fail "unknown option '$arg'; use sans, mono, serif, mono-nerd or --uninstall" ;;
     esac
   done
-  families=${families:-Sans Mono Serif}
+  if [ -z "$families" ]; then
+    families="Sans Mono Serif${uninstall:+ MonoNF}"
+  fi
 
   case $(uname -s) in
     Darwin)

@@ -130,6 +130,16 @@ code --install-extension homielab.vietnam-ui
 
 Install the font [on your computer](#on-your-computer) first. The themes are also made for [Zed, Neovim, Helix, tmux and nine terminals](https://vui.homielab.com/en/editor-themes/).
 
+### Icons for terminals: Vietnam UI Mono NF
+
+Prompts and tools such as Starship, Powerlevel10k, eza, lazygit and many Neovim setups draw the icons of [Nerd Fonts](https://www.nerdfonts.com). Vietnam UI Mono NF is the Mono with all of them, more than 10,000, in five weights, 300 to 700, upright and italic. Letters and ligatures are the same; separators fill the line without gaps.
+
+```sh
+curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono-nerd
+```
+
+Then choose `Vietnam UI Mono NF` in the terminal. Ghostty, Kitty and WezTerm bring these icons themselves: the plain Mono is enough there. The icons keep their own licenses, listed in [ICONS.txt](documentation/ICONS.txt).
+
 ### Details
 
 - Every character is exactly 600 units wide, a mark over a letter takes no room, and there is no kerning.
@@ -209,6 +219,8 @@ With [uv](https://docs.astral.sh/uv/), from `sources/*.glyphs` to `fonts/`:
 uv run scripts/build.py
 uv run pytest
 ```
+
+`uv run scripts/build_nerd.py` then makes Vietnam UI Mono NF and its zip from the built Mono, in `fonts/nerd/`.
 
 The sources of the Mono are drawn by `scripts/draw_mono.py` from those of the Sans. After a change to either, run `uv run scripts/draw_mono.py` first.
 

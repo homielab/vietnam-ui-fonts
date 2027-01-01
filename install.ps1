@@ -3,6 +3,7 @@
 #
 #   irm https://vui.homielab.com/fonts.ps1 | iex                                         all three
 #   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono             only some: sans, mono, serif
+#   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono-nerd        the Mono with icons, for terminals
 #   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) -Uninstall
 #
 # Run it again to update. $env:VUI_FONTS_VERSION = '1.3.1' picks a version.
@@ -11,8 +12,8 @@
 function Install-VietnamUIFont {
   param(
     [Parameter(ValueFromRemainingArguments = $true)]
-    [ValidateSet('sans', 'mono', 'serif')]
-    [string[]]$Family = @('sans', 'mono', 'serif'),
+    [ValidateSet('sans', 'mono', 'serif', 'mono-nerd')]
+    [string[]]$Family,
     [switch]$Uninstall
   )
   $ErrorActionPreference = 'Stop'
@@ -22,7 +23,9 @@ function Install-VietnamUIFont {
   $repo = 'https://github.com/homielab/vietnam-ui-fonts'
   $folder = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
   $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-  $names = @($Family | ForEach-Object { $_.Substring(0, 1).ToUpper() + $_.Substring(1).ToLower() } | Select-Object -Unique)
+  $all = [ordered]@{ 'sans' = 'Sans'; 'mono' = 'Mono'; 'serif' = 'Serif'; 'mono-nerd' = 'MonoNF' }
+  if (-not $Family) { $Family = if ($Uninstall) { @($all.Keys) } else { 'sans', 'mono', 'serif' } }
+  $names = @($Family | ForEach-Object { $all[$_] } | Select-Object -Unique)
   $pattern = '^VietnamUI(' + ($names -join '|') + ')[-\[].*\.ttf$'
 
   if (-not ('VietnamUI.Fonts' -as [type])) {
@@ -84,7 +87,7 @@ function Install-VietnamUIFont {
         Copy-Item -LiteralPath $file.FullName -Destination $path -Force
       }
       # VietnamUISans-BoldItalic -> Vietnam UI Sans Bold Italic (TrueType)
-      $title = ($file.BaseName -replace '^VietnamUI', 'Vietnam UI ' -replace '-', ' ') -creplace '([a-z])Italic$', '$1 Italic'
+      $title = ($file.BaseName -replace '^VietnamUI', 'Vietnam UI ' -replace 'MonoNF', 'Mono NF' -replace '-', ' ') -creplace '([a-z])Italic$', '$1 Italic'
       Set-ItemProperty -LiteralPath $key -Name "$title (TrueType)" -Value $path
       [void][VietnamUI.Fonts]::AddFontResourceW($path)
     }
