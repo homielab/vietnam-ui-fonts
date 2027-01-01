@@ -128,7 +128,7 @@ code --install-extension homielab.vietnam-ui
 }
 ```
 
-Install the font [on your computer](#on-your-computer) first. The themes are also made for [Zed, Neovim, Helix, tmux and eight terminals](https://vui.homielab.com/en/editor-themes/).
+Install the font [on your computer](#on-your-computer) first. The themes are also made for [Zed, Neovim, Helix, tmux and nine terminals](https://vui.homielab.com/en/editor-themes/).
 
 ### Details
 
