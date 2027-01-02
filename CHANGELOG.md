@@ -4,6 +4,9 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Added:** Vietnam UI Sign writes the other languages of the Sans: Polish, Czech, Slovak, Hungarian, Romanian, Turkish, Latvian, Lithuanian and Pinyin (`Ł Ą Ę Ő Ș Ş Ğ Ā Ǘ` and the rest), with `≠ ≤ ≥ ≈`, the fraction slash, the figure dash and the fixed spaces.
+- **Fixed:** wide Vietnam UI Sign closes the gaps in `TÂY`, `LÝ`, `AV` as the narrow one does; the `4` keeps clear of the letter before it at every width.
+
 ## [1.5.0] - 2027-01-02
 
 - **Added:** Vietnam UI Sign, capitals after the blue street signs of Hanoi for signs, posters, menus and timetables: every Vietnamese letter, one weight, a width from 100 to 150; web package `@homielab/vietnam-ui-sign`.

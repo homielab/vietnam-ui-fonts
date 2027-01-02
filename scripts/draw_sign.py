@@ -181,6 +181,7 @@ class Sign:
         self.bar = 124 if wide else 117
         self.width = 400 * self.scale  # of H
         self.gap = 45 if not wide else 54  # beside a straight stem
+        self.pull = 0.6 if not wide else 0.8  # how much of a wide gap kerning closes
 
     # Parts
 
@@ -668,6 +669,35 @@ class Sign:
             solid(pill(-w, 0, w, 130, w * 0.97, 63)), hole(pill(-w + 44 * self.spread, 40, w - 44 * self.spread, 90, 26 * self.spread, 24)),
         ]  # fmt: skip
 
+    def macron(self):
+        w = 104 * self.spread
+        return [box(-w, 0, w, 66)]
+
+    def double_acute(self):
+        s = self.spread
+        one = [[(x * 0.78, y, k, m) for x, y, k, m in c] for c in self.acute()]
+        return [*move(one, -64 * s), *move(one, 64 * s)]
+
+    def comma_below(self):
+        """Its top at 0."""
+        s = self.spread
+        return [solid(path((-34 * s, 0), (48 * s, 0), (8 * s, -132), (-58 * s, -132)))]
+
+    def cedilla(self):
+        """A slanted bar that starts inside the letter."""
+        s = self.spread
+        return [solid(path((-26 * s, 20), (66 * s, 20), (22 * s, -150), (-74 * s, -150)))]
+
+    def ogonek(self):
+        """A hook to the right, its top from 0 to `reach` inside the foot of the letter."""
+        s = self.spread
+        return [
+            solid(path(
+                (0, 10), (84 * s, 10), (52 * s, -96), (104 * s, -96), (104 * s, -170),
+                (-44 * s, -170, 40 * s, 56),
+            ))
+        ]  # fmt: skip
+
     def horn(self, right, round_letter):
         """Joined to the upper right of O and U."""
         s = 1.0 if not self.wide else 1.2
@@ -686,8 +716,14 @@ class Sign:
 ABOVE = {
     "\u0301": "acute", "\u0300": "grave", "\u0302": "circumflex", "\u0306": "breve",
     "\u0303": "tilde", "\u0309": "hook", "\u0308": "dieresis", "\u030a": "ring_above", "\u030c": "caron",
-    "\u0307": "dot_above",
+    "\u0307": "dot_above", "\u0304": "macron", "\u030b": "double_acute",
 }  # fmt: skip
+BELOW = {"\u0326": "comma_below", "\u0327": "cedilla", "\u0328": "ogonek"}
+HATS = {
+    "\u0302": 104,
+    "\u0306": 76,
+    "\u0308": 104,
+}  # marks that carry a second one, and their height
 CLEAR = 32  # between a letter and its mark
 NEST = 28  # between two marks
 
@@ -700,6 +736,8 @@ def accented(sign: Sign, letter: str):
     middle = width / 2
     if base in "EFLR":
         middle = width * 0.5 + 4
+    if base == "L" and marks != ["\u0327"]:
+        middle = sign.stem / 2 + 30 * sign.spread  # over the stem: the foot carries no mark
     advance = width
     if "\u031b" in marks:
         marks.remove("\u031b")
@@ -709,8 +747,26 @@ def accented(sign: Sign, letter: str):
         marks.remove("\u0323")
         under = OVER if base in "OU" else 0
         contours += move(sign.dot(), middle, -44 - 122 - under)
+    if "\u0328" in marks:
+        marks.remove("\u0328")
+        foot = sign.stem * 1.02 if base == "A" else sign.stem
+        reach = 84 * sign.spread
+        start = {"A": width - foot + (foot - reach) / 2, "E": width - reach - 12, "U": width * 0.58}
+        contours += move(
+            sign.ogonek(), start.get(base, middle - reach / 2), -OVER if base == "U" else 0
+        )
+    if "\u0327" in marks:
+        marks.remove("\u0327")
+        if base in "CS":
+            contours += move(sign.cedilla(), middle)
+        else:  # Latvian and Romanian write a comma
+            contours += move(sign.comma_below(), middle, -44)
+    if "\u0326" in marks:
+        marks.remove("\u0326")
+        contours += move(sign.comma_below(), middle, -44 - (OVER if base == "S" else 0))
     top = CAP + CLEAR + (6 if base in "OCGQ" else 0)
-    hat = next((m for m in marks if m in "\u0302\u0306"), None)
+    stacked = len(marks) == 2
+    hat = next((m for m in marks if m in HATS), None) if stacked else None
     tone = next((m for m in marks if m != hat), None)
     if hat:
         contours += move(getattr(sign, ABOVE[hat])(), middle, top)
@@ -721,8 +777,10 @@ def accented(sign: Sign, letter: str):
             side = -1 if tone == "\u0300" else 1
             shift = 160 if tone != "\u0309" else 132
             x, y = middle + side * shift * sign.spread, top + (84 if tone != "\u0309" else 58)
+        elif hat == "\u0308":
+            y = top + HATS[hat] + NEST - 12  # Pinyin: closer, to stay in the line
         elif hat:
-            y = top + (104 + NEST if hat == "\u0302" else 76 + NEST)
+            y = top + HATS[hat] + NEST
         contours += move(shape, x, y)
     return contours, advance
 
@@ -730,6 +788,23 @@ def accented(sign: Sign, letter: str):
 def d_bar(sign: Sign):
     contours, w = sign.D()
     return [*contours, box(-46 * sign.spread, 318, sign.stem + 62 * sign.spread, 318 + 92)], w
+
+
+def l_slash(sign: Sign):
+    contours, w = sign.L()
+    st, s = sign.stem, sign.spread
+    stroke = path(
+        (-52 * s, 236), (st + 84 * s, 236 + 170), (st + 84 * s, 236 + 278), (-52 * s, 236 + 108)
+    )
+    return [*contours, solid(stroke)], w
+
+
+def l_caron(sign: Sign):
+    """Slovak Ľ: the caron of a tall letter is a tick beside it."""
+    contours, w = sign.L()
+    x, s = sign.stem + 34 * sign.spread, sign.spread
+    tick = path((x + 20 * s, CAP - 236), (x + 84 * s, CAP - 236), (x + 110 * s, CAP), (x, CAP))
+    return [*contours, solid(tick)], w
 
 
 def built(sign: Sign) -> dict:
@@ -811,7 +886,7 @@ def signs(sign: Sign) -> dict:
     )  # fmt: skip
     add("?", [solid(question), *move([point], neck + st * 0.48 - dot / 2)], w, 22)
 
-    for chars, width in (("-\u2010\u2011\u00ad", 190 * s), ("–", 330 * s), ("—", 560 * s)):
+    for chars, width in (("-\u2010\u2011\u00ad", 190 * s), ("–", 330 * s), ("—\u2015", 560 * s)):
         add(chars, [box(0, 306, width, 306 + 104)], width, 26)
     add("_", [box(0, -150, 400 * s, -150 + 80)], 400 * s, 0)
 
@@ -932,11 +1007,20 @@ def signs(sign: Sign) -> dict:
     )
     add("<", [less], w, 30)
     add(">", mirror([less], half), w, 30)
+    low = box(0, c - 220, w, c - 220 + thin)
+    flat = [[(x, c + 88 + (y - c) * 0.72, k, m) for x, y, k, m in less]]  # room for the line below
+    add("≤", [*flat, low], w, 30)
+    add("≥", [*mirror(flat, half), low], w, 30)
+    strike = solid(
+        path((half - 100, c - 262), (half - 6, c - 262), (half + 100, c + 262), (half + 6, c + 262))
+    )
+    add("≠", [*out["="][0], strike], w, 30)
     wave = [
-        [(x * 1.55 + half, y * 1.25 + c - 48, k, m) for x, y, k, m in contour]
+        [(x * 1.55 + half, y * 1.5 + c - 58, k, m) for x, y, k, m in contour]
         for contour in sign.tilde()
     ]
     add("~", wave, w, 30)
+    add("≈", [*move(wave, 0, 92), *move(wave, 0, -92)], w, 30)
     peak = solid(
         path(
             (0, CAP - 250),
@@ -1110,6 +1194,7 @@ def signs(sign: Sign) -> dict:
             (middle - 106 * s, 0), (middle - 36 * s, 0), (middle + 106 * s, CAP), (middle + 36 * s, CAP)
         )  # fmt: skip
         add(char, [*first, *second, solid(stroke)], foot + last, 22)
+    add("⁄", [solid(path((0, 0), (70 * s, 0), (212 * s, CAP), (142 * s, CAP)))], 212 * s, 0)
     w = 700 * (1.0 if not sign.wide else 1.16)
     circle = [
         solid(pill(0, -OVER, w, CAP + OVER, w * 0.46, 330)),
@@ -1246,26 +1331,26 @@ def profile(contours, width, side, rows=STEPS):
     return out
 
 
-def kern(first, second, normal):
-    """Bring a pair with much white between it closer to the distance of HH."""
+def kern(first, second, normal, most=130, pull=0.6):
+    """Bring a pair with much white between it closer to the distance of HH, by `most` at most."""
     gaps = [a + b for a, b in zip(first[1], second[0])]
     near = min(gaps)
     white = sum(min(g, near + DEPTH) for g in gaps) / len(gaps)
-    amount = -(white - normal) * 0.6
+    amount = -(white - normal) * pull
     floor = CLOSEST - near
-    return round(min(0, max(amount, floor, -130)))
+    return round(min(0, max(amount, floor, -most)))
 
 
 TUCKED = ["period", "comma", "ellipsis", "hyphen", "endash", "quoteright", "quotedblright", "quoteleft",
           "quotedblleft", "quotesingle", "quotedbl"]  # fmt: skip
 
 
-def tuck(letter, mark, usual):
+def tuck(letter, mark, usual, most=130):
     """Kerning of a small sign beside a letter: less white than beside an H, at its own height."""
     rows = [white for white, ink in zip(letter, mark) if ink < DEPTH]
     spare = sum(min(white, DEPTH + usual) for white in rows) / len(rows) - usual
     room = min(rows) - usual + 30  # some white always stays
-    return round(min(0, max(-spare * 0.8, -max(0, room), -130)))
+    return round(min(0, max(-spare * 0.8, -max(0, room), -most)))
 
 
 NEAR = 17  # no two shapes in a line come closer
@@ -1320,14 +1405,18 @@ VIETNAMESE = [
     )
     for tone in TONES
 ]
-OTHERS = list("ÄËÏÖÜŸÑÛÎŠŽČĚŇŘÅĔĬŎŬǍǏǑǓİ")
+OTHERS = list(
+    "ÄËÏÖÜŸÑÛÎŠŽČĚŇŘÅĔĬŎŬǍǏǑǓİ"
+    "ĄĆĘŃŚŹŻĎŤŮĹŔŐŰȘȚŞŢĞĀĒĪŌŪĖĮŲĢĶĻŅǕǗǙǛ"  # the other languages of the Sans
+)
 HORNED = {f"uni{ord(c):04X}" for c in VIETNAMESE if "\u031b" in unicodedata.normalize("NFD", c)}
 HORN_GROUP = {"Ohorn": "Ơ", "Uhorn": "Ư"}
 
 
 NAMES = {
     ".": "period", ",": "comma", ":": "colon", ";": "semicolon", "…": "ellipsis", "·•": "periodcentered",
-    "!": "exclam", "?": "question", "-\u2010\u2011\u00ad": "hyphen", "–": "endash", "—": "emdash", "_": "underscore",
+    "!": "exclam", "?": "question", "-\u2010\u2011\u00ad": "hyphen", "–": "endash", "—\u2015": "emdash", "≠": "notequal", "≤": "lessequal",
+    "≥": "greaterequal", "≈": "approxequal", "⁄": "fraction", "_": "underscore",
     "(": "parenleft", ")": "parenright", "[": "bracketleft", "]": "bracketright", "{": "braceleft",
     "}": "braceright", "/": "slash", "\\": "backslash", "|": "bar", "'": "quotesingle", '"': "quotedbl",
     "’": "quoteright", "”": "quotedblright", "‘": "quoteleft", "“": "quotedblleft", "‚": "quotesinglbase",
@@ -1344,7 +1433,7 @@ NAMES = {
 
 
 def base_of(letter):
-    return "D" if letter == "Đ" else unicodedata.normalize("NFD", letter)[0]
+    return {"Đ": "D", "Ł": "L"}.get(letter) or unicodedata.normalize("NFD", letter)[0]
 
 
 def glyph_name(letter):
@@ -1378,6 +1467,11 @@ def draw(sign: Sign) -> dict:
     contours, width = d_bar(sign)
     left, right = side_space(sign, "D")
     put("Dcroat", [0x110, 0x111, 0xD0, 0xF0], contours, width, (left + 22 * sign.spread, right))
+    left, right = side_space(sign, "L")
+    contours, width = l_slash(sign)
+    put("uni0141", codes("Ł"), contours, width, (left + 30 * sign.spread, right))
+    contours, width = l_caron(sign)
+    put("uni013D", codes("Ľ"), contours, width, (left, right))
     for letter, (contours, width, first, last) in built(sign).items():
         side = (side_space(sign, first)[0], side_space(sign, last)[1])
         put(glyph_name(letter), codes(letter), contours, width, side)
@@ -1404,10 +1498,25 @@ def draw(sign: Sign) -> dict:
             (0, 0),
         )
     put("uni0323", [0x323], move(sign.dot(), -sign.width / 2, -176), 0, (0, 0))
+    for mark, name in BELOW.items():
+        drop = -44 if name == "comma_below" else 0
+        put(
+            glyph_name(mark),
+            [ord(mark)],
+            move(getattr(sign, name)(), -sign.width / 2, drop),
+            0,
+            (0, 0),
+        )
     put("uni031B", [0x31B], move([sign.horn(0, False)], -sign.gap), 0, (0, 0))
     space = 150 * sign.scale
     put("space", [0x20, 0xA0], [], space, (0, 0))
-    put("uni202F", [0x202F], [], space * 0.6, (0, 0))
+    put("uni202F", [0x202F, 0x2009], [], space * 0.6, (0, 0))
+    put("uni200A", [0x200A], [], space * 0.3, (0, 0))
+    put("uni2002", [0x2002], [], 500, (0, 0))
+    put("uni2003", [0x2003], [], 1000, (0, 0))
+    put("uni2007", [0x2007], [], cell, (0, 0))
+    put("figuredash", [0x2012], [box(0, 306, cell - 60, 306 + 104)], cell - 60, (30, 30))
+    put("uni2008", [0x2008], [], glyphs["period"][2], (0, 0))
     put(
         ".notdef", [], [solid(box(0, 0, 340, CAP)), hole(box(70, 70, 270, CAP - 70))], 340, (40, 40)
     )
@@ -1418,7 +1527,23 @@ def draw(sign: Sign) -> dict:
         firsts[group] = profile(contours, advance, (0, 0))
     straight = shapes["H"]
     normal = sum(a + b for a, b in zip(straight[1], straight[0])) / len(STEPS)
-    pairs = {(a, b): kern(firsts[a], shapes[b], normal) for a in firsts for b in shapes}
+    most = 130 * sign.scale  # wide letters leave wider gaps
+    pairs = {
+        (a, b): kern(firsts[a], shapes[b], normal, most, sign.pull) for a in firsts for b in shapes
+    }
+    # The rows above miss a corner that passes over another, as the 4 does in 24 and L4.
+    corner = 30  # between the masters they come closer than at either
+    inks = {}
+    for key in firsts:
+        _, contours, advance = glyphs[FIGURES.get(key) or glyph_name(HORN_GROUP.get(key, key))]
+        inks[key] = outline(contours), advance
+    for (a, b), value in pairs.items():
+        while value < 0:
+            distance = inks[a][0].distance(translate(inks[b][0], inks[a][1] + value))
+            if distance >= corner - 1:
+                break
+            value = min(0, value + max(1, math.ceil((corner - distance) / 2)))
+        pairs[a, b] = value
     for name in TUCKED:
         _, contours, advance = glyphs[name]
         sign_profile = profile(contours, advance, (0, 0), rows=range(-90, CAP, 15))
@@ -1427,9 +1552,9 @@ def draw(sign: Sign) -> dict:
                 FIGURES.get(letter) or glyph_name(HORN_GROUP.get(letter, letter))
             ]
             letter_profile = profile(drawn, reach, (0, 0), rows=range(-90, CAP, 15))
-            pairs[letter, name] = tuck(letter_profile[1], sign_profile[0], sign.gap)
+            pairs[letter, name] = tuck(letter_profile[1], sign_profile[0], sign.gap, most)
             if letter in shapes:
-                pairs[name, letter] = tuck(letter_profile[0], sign_profile[1], sign.gap)
+                pairs[name, letter] = tuck(letter_profile[0], sign_profile[1], sign.gap, most)
             if name in ("hyphen", "endash") and letter in FIGURES:  # as in 7:30–21:00
                 for pair in ((letter, name), (name, letter)):
                     pairs[pair] = max(pairs[pair], -30)
@@ -1443,8 +1568,10 @@ def anchors(sign: Sign, name, contours, advance):
     if character in ABOVE:
         high = max(y for contour in contours for _, y, *_ in contour)
         return {"_top": (usual, CAP), "top": (usual, high + NEST - CLEAR)}
-    if character == "\u0323":
+    if character in "\u0323\u0326\u0327":
         return {"_bottom": (usual, 0)}
+    if character == "\u0328":
+        return {}
     if character == "\u031b":
         return {"_horn": (-sign.gap, CAP)}
     if len(character) > 1 or not character.isalpha():
@@ -1557,7 +1684,7 @@ def main() -> None:
             glyph.unicodes = [f"{code:04X}" for code in unicodes]
         glyph.category = (
             "Separator"
-            if name in ("space", "uni202F")
+            if name in ("space", "uni202F", "uni200A", "uni2002", "uni2003", "uni2007", "uni2008")
             else "Mark"
             if name.startswith("uni03")
             else "Letter"

@@ -217,8 +217,8 @@ bun add @homielab/vietnam-ui-sign
 
 - One weight, and one axis of width (`wdth`, 100 to 150): set the street name narrow and the small word above it wide, as on the signs. Installed on a computer it has three widths: Regular, Expanded and Wide.
 - Small letters come out as capitals, so text needs no retyping. Choose the Sans for paragraphs, passwords and codes.
-- Every Vietnamese letter, with two accents inside the line too; Western European letters, currencies, arrows, fractions. `tnum` lines up figures in prices and timetables.
-- The web file is 18 KB.
+- Every Vietnamese letter, with two accents inside the line too; the letters of the other languages the Sans covers (Polish, Czech, Hungarian, Romanian, Turkish, Baltic, Pinyin and more), currencies, arrows, fractions. `tnum` lines up figures in prices and timetables.
+- The web file is 20 KB.
 
 The drawing is made by `scripts/draw_sign.py`; nothing is traced from a sign or another font.
 

@@ -14,6 +14,7 @@ from fontTools.ttLib import TTFont
 from shapely.affinity import translate
 from shapely.geometry import LinearRing, Polygon
 from shapely.ops import unary_union
+from test_languages import ALPHABETS
 from test_spacing import Contours, outline
 
 ROOT = FOLDER.parent
@@ -214,6 +215,49 @@ def test_no_pair_touches(width):
     assert found == {}
 
 
+@each
+def test_covers_the_languages_of_the_sans(font):
+    letters = {c for alphabet in ALPHABETS.values() for c in alphabet + alphabet.upper()}
+    assert sorted(c for c in letters if ord(c) not in font.cmap) == []
+    assert [
+        c
+        for c in "\u2009\u200a\u2002\u2003\u2007\u2008\u2012\u2015≠≤≥≈⁄"
+        if ord(c) not in font.cmap
+    ] == []
+    figure = font.shape("0\u2007\u2012", tnum=True)
+    assert len({glyph[1] for glyph in figure}) == 1
+
+
+@at_widths
+def test_letters_of_other_languages_touch_nothing(width):
+    added = sorted(
+        {c.upper() for alphabet in ALPHABETS.values() for c in alphabet} - set(LETTERS) - {"SS"}
+    )
+    drawn = shapes([*added, *ascii_uppercase], width)
+    found = {}
+    for a, b in [(a, b) for a in added for b in drawn] + [
+        (a, b) for a in ascii_uppercase for b in added
+    ]:
+        right = translate(drawn[b], shape(a + b, width)[0][1])
+        if right.bounds[0] - drawn[a].bounds[2] < 16 and drawn[a].distance(right) < 14:
+            found[a + b] = round(drawn[a].distance(right), 1)
+    assert found == {}
+
+
+def test_wide_letters_close_up_like_narrow_ones():
+    """TÂY and LÝ are one word at every width: kerning grows with the letters."""
+
+    def white(pair, width):
+        drawn = shapes(pair, width)
+        return drawn[pair[0]].distance(translate(drawn[pair[1]], shape(pair, width)[0][1]))
+
+    for pair in ("TA", "AV", "AY", "LY", "LT", "VA", "PA"):
+        narrow, wide = (white(pair, width) / white("HH", width) for width in (100, 150))
+        assert wide < narrow * 1.15, pair
+    for width in WIDTHS:  # the 4 keeps its corner off the foot before it
+        assert white("24", width) >= 17 and white("L4", width) >= 17
+
+
 @at_widths
 def test_tabular_figures_share_one_width(width):
     assert len({glyph[1] for glyph in shape(digits, width, tnum=True)}) == 1
@@ -321,7 +365,7 @@ def test_loose_marks_sit_on_any_letter(font):
         assert marks[name] == 3
         ink = font.tt["glyf"][name]
         assert ink.xMax > ink.xMin
-        for letter in "MVT":
+        for letter in "MVX":  # T with a caron is a letter of its own
             base, placed = font.shape(letter + mark)
             assert placed[0] == name
             if mark != "\u031b":
