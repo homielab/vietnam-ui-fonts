@@ -44,7 +44,7 @@ WEIGHTS = [
     (800, "ExtraBold"),
     (900, "Black"),
 ]
-WIDTHS = [(100, "Regular"), (125, "Expanded"), (150, "ExtraExpanded")]  # of the Sign
+WIDTHS = [(100, "Regular"), (125, "Expanded"), (150, "Wide")]  # of the Sign
 
 
 FACE = """@font-face {{
@@ -185,15 +185,22 @@ def build_sign() -> None:
     font = TTFont(path)
     smooth_unhinted(font)
     widths = [{"value": value, "name": name} for value, name in WIDTHS]
-    widths[0]["flags"] = 0x2
-    buildStatTable(font, [{"tag": "wdth", "name": "Width", "values": widths}], macNames=False)
+    widths[0] |= {"name": "Normal", "flags": 0x2}
+    weight = {"value": 400, "name": "Regular", "flags": 0x2}
+    axes = [
+        {"tag": "wdth", "name": "Width", "values": widths},
+        {"tag": "wght", "name": "Weight", "values": [weight]},
+    ]
+    buildStatTable(font, axes, macNames=False)
     names = font["name"]
-    names.setName("VietnamUISign", 25, 3, 1, 0x409)
+    names.setName("VietnamUISignRoman", 25, 3, 1, 0x409)
     for instance, (_, style) in zip(font["fvar"].instances, WIDTHS):
         instance.postscriptNameID = (
             6
             if style == "Regular"  # the default must have the name of the font
-            else names.addMultilingualName({"en": f"VietnamUISign-{style}"}, ttFont=font, mac=False)
+            else names.addMultilingualName(
+                {"en": f"VietnamUISignRoman-{style}"}, ttFont=font, mac=False
+            )
         )
     for glyph in font["glyf"].glyphs.values():  # strokes lie across each other
         glyph.expand(font["glyf"])
@@ -213,9 +220,13 @@ def finish_static(path: Path) -> None:
     from ttfautohint import ttfautohint
 
     target = FONTS / "ttf" / path.name
-    ttfautohint(in_file=str(path), out_file=str(target), no_info=True)
-    font = TTFont(target)
-    font["head"].flags |= 1 << 3  # integer ppem, needed by the hinting
+    if path.name.startswith("VietnamUISign"):  # hinting flattens its low tilde into a macron
+        font = TTFont(path)
+        smooth_unhinted(font)
+    else:
+        ttfautohint(in_file=str(path), out_file=str(target), no_info=True)
+        font = TTFont(target)
+        font["head"].flags |= 1 << 3  # integer ppem, needed by the hinting
     font.save(target)
     to_woff2(target)
 
