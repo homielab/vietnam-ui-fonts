@@ -32862,5 +32862,5 @@ manufacturer = HomieLab;
 manufacturerURL = "https://vui.homielab.com";
 unitsPerEm = 1000;
 versionMajor = 1;
-versionMinor = 40;
+versionMinor = 50;
 }
