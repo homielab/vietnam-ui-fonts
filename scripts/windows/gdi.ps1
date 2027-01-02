@@ -1,9 +1,16 @@
 # Draws the static fonts with GDI, which Office and older apps use, and prints what GDI
 # reads from them. Accented and plain words must sit on the same baseline.
-Add-Type -AssemblyName System.Drawing, System.Windows.Forms
-Add-Type -Namespace Win -Name Gdi -MemberDefinition '[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResourceEx(string path, uint flags, IntPtr reserved);'
-Get-ChildItem fonts/ttf/*.ttf | ForEach-Object { [void][Win.Gdi]::AddFontResourceEx($_.FullName, 0, [IntPtr]::Zero) }
+param([switch]$Draw)
 
+# GDI+ lists the fonts once per process, maybe before the last one is in: a new process draws
+if (-not $Draw) {
+  Add-Type -Namespace Win -Name Gdi -MemberDefinition '[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResourceEx(string path, uint flags, IntPtr reserved);'
+  Get-ChildItem fonts/ttf/*.ttf | ForEach-Object { [void][Win.Gdi]::AddFontResourceEx($_.FullName, 0, [IntPtr]::Zero) }
+  powershell -NoProfile -File $PSCommandPath -Draw
+  exit $LASTEXITCODE
+}
+
+Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 $bitmap = New-Object System.Drawing.Bitmap 1150, 1150
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.Clear([System.Drawing.Color]::White)
