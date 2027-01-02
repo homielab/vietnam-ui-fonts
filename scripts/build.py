@@ -32,6 +32,7 @@ STYLES = [(family, italic) for family in FAMILIES for italic in (False, True)]
 PACKAGES = {
     "VietnamUIMono": ROOT / "packages" / "mono",
     "VietnamUISerif": ROOT / "packages" / "serif",
+    "VietnamUISign": ROOT / "packages" / "sign",
 }
 WEIGHTS = [
     (100, "Thin"),
@@ -210,6 +211,20 @@ def build_sign() -> None:
     to_woff2(path)
 
 
+def build_sign_package(folder: Path) -> None:
+    source = FONTS / "webfonts" / "VietnamUISign[wdth].woff2"
+    shutil.copy(source, folder / "files" / "vietnam-ui-sign.woff2")
+    css = FACE.format(
+        family="Vietnam UI Sign",
+        style="normal",
+        weights="1 1000",  # one weight for all, or browsers embolden headings themselves
+        file="vietnam-ui-sign.woff2",
+        unicodes="",
+    )
+    width = f"  font-stretch: {WIDTHS[0][0]}% {WIDTHS[-1][0]}%;\n"
+    (folder / "index.css").write_text(css.replace("  font-display", f"{width}  font-display"))
+
+
 def build_static(family: str, italic: bool) -> list[Path]:
     out = FONTS / "ttf" / source_of(family, italic)
     fontmake(source_of(family, italic), "-o", "ttf", "-i", "--output-dir", str(out))
@@ -370,6 +385,7 @@ def main() -> None:
     css = [build_web("VietnamUIMono", italic, mono) for italic in slopes]
     (mono / "index.css").write_text("\n".join(css))
     build_serif_package(PACKAGES["VietnamUISerif"])
+    build_sign_package(PACKAGES["VietnamUISign"])
     for style in [*STYLES, ("VietnamUISign", False)]:
         if (FONTS / "ttf" / source_of(*style)).exists():
             shutil.rmtree(FONTS / "ttf" / source_of(*style))

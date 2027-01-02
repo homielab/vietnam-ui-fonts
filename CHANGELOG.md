@@ -4,6 +4,9 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
+- **Added:** Vietnam UI Sign, capitals after the blue street signs of Hanoi for signs, posters, menus and timetables: every Vietnamese letter, one weight, a width from 100 to 150; web package `@homielab/vietnam-ui-sign`.
+- **Changed:** the install commands also install Vietnam UI Sign; `sign` installs only that one.
+
 ## [1.4.0] - 2027-01-02
 
 - **Added:** `install.sh` (macOS, Linux) and `install.ps1` (Windows) install or update the fonts with one command.

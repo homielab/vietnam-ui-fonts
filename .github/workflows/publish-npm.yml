@@ -1,7 +1,7 @@
 name: Publish npm package
 
 # Every release tag (v*) builds and tests the fonts, then publishes
-# @homielab/vietnam-ui-sans, -mono and -serif at the version in package.json.
+# @homielab/vietnam-ui-sans, -mono, -serif and -sign at the version in package.json.
 # Trusted publishing (OIDC, no token): npm trusts this file name in
 # homielab/vietnam-ui-fonts and the `npm` environment, for each package. A
 # version already on npm is skipped.
@@ -41,7 +41,7 @@ jobs:
             echo "::error::tag ${GITHUB_REF_NAME} does not match package.json ${version}"
             exit 1
           fi
-          for name in sans mono serif; do
+          for name in sans mono serif sign; do
             if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://registry.npmjs.org/@homielab/vietnam-ui-${name}/${version}")" = 200 ]; then
               echo "::notice::npm already has ${name} ${version}"
               echo "${name}=false" >> "$GITHUB_OUTPUT"
@@ -49,7 +49,7 @@ jobs:
               echo "${name}=true" >> "$GITHUB_OUTPUT"
             fi
           done
-      - if: steps.check.outputs.sans == 'true' || steps.check.outputs.mono == 'true' || steps.check.outputs.serif == 'true'
+      - if: steps.check.outputs.sans == 'true' || steps.check.outputs.mono == 'true' || steps.check.outputs.serif == 'true' || steps.check.outputs.sign == 'true'
         name: Build and test
         run: |
           pipx install uv
@@ -66,3 +66,7 @@ jobs:
         name: Publish the Serif
         run: npm publish --access public
         working-directory: packages/serif
+      - if: steps.check.outputs.sign == 'true'
+        name: Publish the Sign
+        run: npm publish --access public
+        working-directory: packages/sign

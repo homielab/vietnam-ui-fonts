@@ -1,21 +1,26 @@
 """Vietnam UI Sign: capitals with every Vietnamese mark, at every width."""
 
+import json
 import math
+import re
 import unicodedata
 from itertools import combinations
 from string import ascii_uppercase, digits, punctuation
 
 import pytest
+from conftest import FONTS as FOLDER
 from conftest import SIGN_STATIC, SIGN_VARIABLE, load
+from fontTools.ttLib import TTFont
 from shapely.affinity import translate
 from shapely.geometry import LinearRing, Polygon
 from shapely.ops import unary_union
 from test_spacing import Contours, outline
 
+ROOT = FOLDER.parent
 TONES = ["", "\u0300", "\u0301", "\u0303", "\u0309", "\u0323"]
 VOWELS = [unicodedata.normalize("NFC", v + t) for v in "AĂÂEÊIOÔƠUƯY" for t in TONES]
 LETTERS = [*VOWELS, *(c for c in ascii_uppercase + "Đ" if c not in VOWELS)]
-MARKS = "“”‘’…–—«»·−×÷±°²³½©®™£¥€₫№→←↑↓"
+MARKS = "′″“”‘’…–—«»·−×÷±°²³½©®™£¥€₫№→←↑↓"
 SIGNS = punctuation + MARKS
 PAGES = {  # everything Western and Vietnamese Windows can type
     c for page in ("cp1252", "cp1258") for c in bytes(range(32, 256)).decode(page, "ignore")
@@ -240,6 +245,18 @@ def test_names_and_widths():
         "VietnamUISignRoman-Wide",
     ]
     assert [i.coordinates["wdth"] for i in VARIABLE.tt["fvar"].instances] == [100, 125, 150]
+
+
+def test_web_package_has_the_whole_font():
+    folder = ROOT / "packages" / "sign"
+    css = (folder / "index.css").read_text()
+    assert "font-weight: 1 1000;" in css and "font-stretch: 100% 150%;" in css
+    web = TTFont(folder / re.search(r"url\('\./(.+?)'\)", css)[1])
+    assert web.getBestCmap() == VARIABLE.cmap
+    version = json.loads((ROOT / "package.json").read_text())["version"]
+    assert json.loads((folder / "package.json").read_text())["version"] == version
+    major, minor, patch = map(int, version.split("."))
+    assert VARIABLE.tt["name"].getDebugName(5) == f"Version {major}.{minor:02d}{patch}"
 
 
 def test_describes_its_styles():

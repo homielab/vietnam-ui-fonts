@@ -10,3 +10,5 @@ packages/mono/index.css
 .cache/
 packages/serif/files/
 packages/serif/*.css
+packages/sign/files/
+packages/sign/index.css

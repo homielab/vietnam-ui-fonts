@@ -4,7 +4,7 @@ Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 Add-Type -Namespace Win -Name Gdi -MemberDefinition '[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResourceEx(string path, uint flags, IntPtr reserved);'
 Get-ChildItem fonts/ttf/*.ttf | ForEach-Object { [void][Win.Gdi]::AddFontResourceEx($_.FullName, 0, [IntPtr]::Zero) }
 
-$bitmap = New-Object System.Drawing.Bitmap 1150, 900
+$bitmap = New-Object System.Drawing.Bitmap 1150, 1150
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.Clear([System.Drawing.Color]::White)
 $flags = [System.Windows.Forms.TextFormatFlags]'NoPadding, NoPrefix'
@@ -14,6 +14,16 @@ foreach ($size in 9, 10, 11, 12, 14, 18) {
   foreach ($style in 'Regular', 'Bold', 'Italic') {
     $font = [System.Drawing.Font]::new('Vietnam UI Sans', [single]$size, [System.Drawing.FontStyle]$style)
     [System.Windows.Forms.TextRenderer]::DrawText($graphics, "$size $text", $font, (New-Object System.Drawing.Point 8, $y), [System.Drawing.Color]::Black, [System.Drawing.Color]::White, $flags)
+    $y += [System.Windows.Forms.TextRenderer]::MeasureText($graphics, $text, $font, (New-Object System.Drawing.Size 9999, 999), $flags).Height
+  }
+}
+# The Sign: its widths are families of their own here
+$text = [regex]::Unescape('\u0110\u01AF\u1EDCNG NGUY\u1EC4N H\u1EEEU HU\u00C2N, PH\u1ED0 H\u00C0NG B\u1EA0C, NG\u00D5 36')
+foreach ($family in 'Vietnam UI Sign', 'Vietnam UI Sign Expanded', 'Vietnam UI Sign Wide') {
+  foreach ($size in 10, 14, 24) {
+    $font = [System.Drawing.Font]::new($family, [single]$size)
+    if ($font.Name -ne $family) { throw "GDI has no $family" }
+    [System.Windows.Forms.TextRenderer]::DrawText($graphics, $text, $font, (New-Object System.Drawing.Point 8, $y), [System.Drawing.Color]::Black, [System.Drawing.Color]::White, $flags)
     $y += [System.Windows.Forms.TextRenderer]::MeasureText($graphics, $text, $font, (New-Object System.Drawing.Size 9999, 999), $flags).Height
   }
 }

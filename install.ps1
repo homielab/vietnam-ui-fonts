@@ -1,8 +1,8 @@
 # Installs or updates the Vietnam UI fonts on Windows 10 (1809) and later, for the current user,
 # without administrator rights.
 #
-#   irm https://vui.homielab.com/fonts.ps1 | iex                                         all three
-#   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono             only some: sans, mono, serif
+#   irm https://vui.homielab.com/fonts.ps1 | iex                                         all four
+#   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono             only some: sans, mono, serif, sign
 #   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) mono-nerd        the Mono with icons, for terminals
 #   & ([scriptblock]::Create((irm https://vui.homielab.com/fonts.ps1))) -Uninstall
 #
@@ -12,7 +12,7 @@
 function Install-VietnamUIFont {
   param(
     [Parameter(ValueFromRemainingArguments = $true)]
-    [ValidateSet('sans', 'mono', 'serif', 'mono-nerd')]
+    [ValidateSet('sans', 'mono', 'serif', 'sign', 'mono-nerd')]
     [string[]]$Family,
     [switch]$Uninstall
   )
@@ -23,8 +23,9 @@ function Install-VietnamUIFont {
   $repo = 'https://github.com/homielab/vietnam-ui-fonts'
   $folder = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
   $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-  $all = [ordered]@{ 'sans' = 'Sans'; 'mono' = 'Mono'; 'serif' = 'Serif'; 'mono-nerd' = 'MonoNF' }
-  if (-not $Family) { $Family = if ($Uninstall) { @($all.Keys) } else { 'sans', 'mono', 'serif' } }
+  $all = [ordered]@{ 'sans' = 'Sans'; 'mono' = 'Mono'; 'serif' = 'Serif'; 'sign' = 'Sign'; 'mono-nerd' = 'MonoNF' }
+  $every = -not $Family
+  if ($every) { $Family = if ($Uninstall) { @($all.Keys) } else { 'sans', 'mono', 'serif', 'sign' } }
   $names = @($Family | ForEach-Object { $all[$_] } | Select-Object -Unique)
   $pattern = '^VietnamUI(' + ($names -join '|') + ')[-\[].*\.ttf$'
 
@@ -48,6 +49,7 @@ function Install-VietnamUIFont {
         $response.Close()
       }
       if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Could not find the latest version at $repo/releases" }
+      if ($every -and [version]$version -lt [version]'1.5.0') { $names = @($names -ne 'Sign') } # It came with 1.5.0
 
       # Download everything first, so a broken connection leaves the old fonts in place
       Add-Type -AssemblyName System.IO.Compression.FileSystem

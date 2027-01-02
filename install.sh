@@ -1,8 +1,8 @@
 #!/bin/sh
 # Installs or updates the Vietnam UI fonts on macOS and Linux, for the current user, without sudo.
 #
-#   curl -fsSL https://vui.homielab.com/fonts.sh | sh                          all three
-#   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono               only some: sans, mono, serif
+#   curl -fsSL https://vui.homielab.com/fonts.sh | sh                          all four
+#   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono               only some: sans, mono, serif, sign
 #   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- mono-nerd          the Mono with icons, for terminals
 #   curl -fsSL https://vui.homielab.com/fonts.sh | sh -s -- --uninstall
 #
@@ -43,13 +43,16 @@ main() {
       sans) families="$families Sans" ;;
       mono) families="$families Mono" ;;
       serif) families="$families Serif" ;;
+      sign) families="$families Sign" ;;
       mono-nerd) families="$families MonoNF" ;;
       --uninstall) uninstall=1 ;;
-      *) fail "unknown option '$arg'; use sans, mono, serif, mono-nerd or --uninstall" ;;
+      *) fail "unknown option '$arg'; use sans, mono, serif, sign, mono-nerd or --uninstall" ;;
     esac
   done
+  every=
   if [ -z "$families" ]; then
-    families="Sans Mono Serif${uninstall:+ MonoNF}"
+    every=1
+    families="Sans Mono Serif Sign${uninstall:+ MonoNF}"
   fi
 
   case $(uname -s) in
@@ -80,6 +83,11 @@ main() {
     case $version in
       [0-9]*.[0-9]*.[0-9]*) ;;
       *) fail "could not find the latest version at $repo/releases" ;;
+    esac
+
+    # Nothing was named, and the Sign came with 1.5.0: an older version has no file of it
+    case $every:$version in
+      1:1.[0-4].*) families="Sans Mono Serif" ;;
     esac
 
     tmp=$(mktemp -d)

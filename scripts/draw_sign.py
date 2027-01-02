@@ -871,6 +871,9 @@ def signs(sign: Sign) -> dict:
     for one, two, shape in (("'", '"', tick), ("’", "”", close), ("‘", "“", open_)):
         add(one, [shape], q, 26)
         add(two, [shape, *move([shape], step)], q + step, 26)
+    prime = solid(path((0, CAP - 250), (q * 0.66, CAP - 250), (q * 1.24, CAP), (q * 0.36, CAP)))
+    add("′", [prime], q * 1.24, 22)
+    add("″", [prime, *move([prime], step)], q * 1.24 + step, 22)
     low = move([close], 0, -CAP + dot - 4)
     add("‚", low, q, 26)
     add("„", [*low, *move(low, step)], q + step, 26)
@@ -1336,7 +1339,7 @@ NAMES = {
     "¾": "threequarters", "©": "copyright", "®": "registered", "™": "trademark", "±": "plusminus",
     "`": "grave", "¥": "yen", "£": "sterling", "¡": "exclamdown", "¿": "questiondown", "ª": "ordfeminine", "º": "ordmasculine", "№": "numero", "´": "acute", "ˆ": "circumflex", "˜": "tilde", "¨": "dieresis", "¯": "macron", "¸": "cedilla",
     "¢": "cent", "¦": "brokenbar", "¬": "logicalnot", "¤": "currency", "§": "section", "¶": "paragraph",
-    "†": "dagger", "‡": "daggerdbl", "ƒ": "florin", "µ": "mu", "‰": "perthousand", "→": "arrowright", "←": "arrowleft", "↑": "arrowup", "↓": "arrowdown",
+    "†": "dagger", "‡": "daggerdbl", "ƒ": "florin", "µ": "mu", "‰": "perthousand", "′": "minute", "″": "second", "→": "arrowright", "←": "arrowleft", "↑": "arrowup", "↓": "arrowdown",
 }  # fmt: skip
 
 

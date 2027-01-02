@@ -1,8 +1,8 @@
-# Vietnam UI Sans, Mono and Serif
+# Vietnam UI Sans, Mono, Serif and Sign
 
-Three typefaces made for Vietnamese: a sans serif for interfaces, a monospaced one for code, terminals and tables, and a serif for reading and titles. Part of the [Vietnam UI](https://github.com/homielab/vui) project. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), the Serif on [Literata](https://github.com/googlefonts/literata).
+Four typefaces made for Vietnamese: a sans serif for interfaces, a monospaced one for code, terminals and tables, a serif for reading and titles, and capitals for signs and posters. Part of the [Vietnam UI](https://github.com/homielab/vui) project. The Sans and the Mono are based on [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), the Serif on [Literata](https://github.com/googlefonts/literata); the Sign is drawn from scratch.
 
-*Font chữ của dự án [Vietnam UI](https://vui.homielab.com), Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), Serif từ [Literata](https://github.com/googlefonts/literata).*
+*Font chữ của dự án [Vietnam UI](https://vui.homielab.com), Sans và Mono phát triển từ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), Serif từ [Literata](https://github.com/googlefonts/literata), Sign vẽ mới.*
 
 ![Specimen: weights, Vietnamese accents, tabular figures and symbols](documentation/specimen.png)
 
@@ -34,7 +34,7 @@ Give Vietnamese text a line height of 1.5 or more: at less, `ệ` can touch an `
 
 ### On your computer
 
-For Figma, Office, editors and every other app. Installs all three fonts for your account, without administrator rights; run it again to update.
+For Figma, Office, editors and every other app. Installs all four fonts for your account, without administrator rights; run it again to update.
 
 macOS, Linux:
 
@@ -196,6 +196,32 @@ The numbers are in the [benchmark](documentation/benchmark-serif.md); run it wit
 
 Changes from Literata 3.103: 4.5% larger, so its letters and lines are as tall as those of the Sans; tones sit at the shoulder of the circumflex and are a little larger; about 2,800 new kerning pairs for accents; arrows, check boxes, keys and `₿ ฿ ℃ ⌀` from the Sans.
 
+## Vietnam UI Sign
+
+![Street names of Hanoi in white capitals on blue, beside a red and white pole](documentation/sign.png)
+
+Capitals after the blue street signs of Hanoi: narrow, heavy, straight sides, flat marks. For signs, shop fronts, menus, tickets, timetables, posters and video titles.
+
+```sh
+bun add @homielab/vietnam-ui-sign
+```
+
+```css
+@import '@homielab/vietnam-ui-sign';
+
+.sign {
+  font-family: 'Vietnam UI Sign', 'Arial Narrow', sans-serif;
+  font-stretch: 100%; /* to 150% */
+}
+```
+
+- One weight, and one axis of width (`wdth`, 100 to 150): set the street name narrow and the small word above it wide, as on the signs. Installed on a computer it has three widths: Regular, Expanded and Wide.
+- Small letters come out as capitals, so text needs no retyping. Choose the Sans for paragraphs, passwords and codes.
+- Every Vietnamese letter, with two accents inside the line too; Western European letters, currencies, arrows, fractions. `tnum` lines up figures in prices and timetables.
+- The web file is 18 KB.
+
+The drawing is made by `scripts/draw_sign.py`; nothing is traced from a sign or another font.
+
 ## Changes from Be Vietnam Pro
 
 - Added tabular figures.
@@ -222,7 +248,7 @@ uv run pytest
 
 `uv run scripts/build_nerd.py` then makes Vietnam UI Mono NF and its zip from the built Mono, in `fonts/nerd/`.
 
-The sources of the Mono are drawn by `scripts/draw_mono.py` from those of the Sans. After a change to either, run `uv run scripts/draw_mono.py` first.
+The sources of the Mono are drawn by `scripts/draw_mono.py` from those of the Sans. After a change to either, run `uv run scripts/draw_mono.py` first. Those of the Sign come from `scripts/draw_sign.py`.
 
 ## Credits
 

@@ -7790,6 +7790,43 @@ unicode = 2212;
 category = Symbol;
 },
 {
+glyphname = minute;
+layers = (
+{
+layerId = "sign-100";
+paths = (
+{
+closed = 1;
+nodes = (
+"22 480 LINE",
+"103 480 LINE",
+"173 730 LINE",
+"66 730 LINE"
+);
+}
+);
+width = 195;
+},
+{
+layerId = "sign-150";
+paths = (
+{
+closed = 1;
+nodes = (
+"22 480 LINE",
+"109 480 LINE",
+"186 730 LINE",
+"70 730 LINE"
+);
+}
+);
+width = 208;
+}
+);
+unicode = 2032;
+category = Symbol;
+},
+{
 glyphname = mu;
 layers = (
 {
@@ -10942,6 +10979,61 @@ width = 860;
 }
 );
 unicode = 00AE;
+category = Symbol;
+},
+{
+glyphname = second;
+layers = (
+{
+layerId = "sign-100";
+paths = (
+{
+closed = 1;
+nodes = (
+"22 480 LINE",
+"103 480 LINE",
+"173 730 LINE",
+"66 730 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"188 480 LINE",
+"269 480 LINE",
+"340 730 LINE",
+"232 730 LINE"
+);
+}
+);
+width = 362;
+},
+{
+layerId = "sign-150";
+paths = (
+{
+closed = 1;
+nodes = (
+"22 480 LINE",
+"109 480 LINE",
+"186 730 LINE",
+"70 730 LINE"
+);
+},
+{
+closed = 1;
+nodes = (
+"208 480 LINE",
+"296 480 LINE",
+"372 730 LINE",
+"256 730 LINE"
+);
+}
+);
+width = 394;
+}
+);
+unicode = 2033;
 category = Symbol;
 },
 {

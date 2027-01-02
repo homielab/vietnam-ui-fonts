@@ -2,13 +2,14 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <title>Vietnam UI Sans on Windows</title>
+    <title>Vietnam UI fonts on Windows</title>
     <style>
       @font-face { font-family: Variable; font-weight: 100 900; src: url('../../fonts/variable/VietnamUISans[wght].ttf'); }
       @font-face { font-family: Variable; font-weight: 100 900; font-style: italic; src: url('../../fonts/variable/VietnamUISans-Italic[wght].ttf'); }
       @font-face { font-family: Static; font-weight: 400; src: url('../../fonts/ttf/VietnamUISans-Regular.ttf'); }
       @font-face { font-family: Static; font-weight: 700; src: url('../../fonts/ttf/VietnamUISans-Bold.ttf'); }
       @font-face { font-family: Static; font-weight: 400; font-style: italic; src: url('../../fonts/ttf/VietnamUISans-Italic.ttf'); }
+      @font-face { font-family: Sign; font-stretch: 100% 150%; src: url('../../fonts/variable/VietnamUISign[wdth].ttf'); }
       body { margin: 12px; width: 1100px; background: #fff; color: #000; }
       p { margin: 2px 0; line-height: 1.5; white-space: nowrap; }
       h2 { font: 700 13px Static; margin: 12px 0 4px; }
@@ -24,6 +25,10 @@
             if (size < 17 || style === '400')
               document.body.insertAdjacentHTML('beforeend', `<p style="font:${style} ${size}px/1.5 ${family}">${size} ${text}</p>`)
       }
+      document.body.insertAdjacentHTML('beforeend', '<h2>Sign</h2>')
+      for (const width of [100, 125, 150])
+        for (const size of [12, 14, 16, 20, 28])
+          document.body.insertAdjacentHTML('beforeend', `<p style="font:${size}px/1.5 Sign;font-stretch:${width}%">ĐƯỜNG NGUYỄN HỮU HUÂN, PHỐ HÀNG BẠC, NGÕ 36</p>`)
     </script>
   </body>
 </html>
