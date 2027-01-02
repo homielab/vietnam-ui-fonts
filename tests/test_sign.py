@@ -228,6 +228,25 @@ def test_covers_the_languages_of_the_sans(font):
     assert len({glyph[1] for glyph in figure}) == 1
 
 
+NOTICES = "↔↕↖↗↘↙■□▲▼▶◀◆◇○●★☆✓✕✗☐☑☒⁰⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉⅓⅔⅛⅜⅝⅞℃℉₩₱₽₭฿₹Ω∞⋯ĦŦŴŶẀẂẄĊĠ\u200b"
+
+
+@each
+def test_has_the_signs_of_notices_and_price_boards(font):
+    assert [c for c in NOTICES if ord(c) not in font.cmap] == []
+    glyphs = font.tt.getGlyphSet()
+    marks = font.tt["GDEF"].table.GlyphClassDef.classDefs
+    for c in NOTICES[:-1]:
+        name = font.cmap[ord(c)]
+        assert marks.get(name) != 3, c  # Ω is a letter, not an accent
+        assert glyphs[name].width > 0, c
+    ink = font.tt["glyf"]
+    assert all(
+        -265 <= ink[font.cmap[ord(c)]].yMin and ink[font.cmap[ord(c)]].yMax <= 1000
+        for c in NOTICES[:-1]
+    )
+
+
 @at_widths
 def test_letters_of_other_languages_touch_nothing(width):
     added = sorted(

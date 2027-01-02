@@ -4,7 +4,8 @@ What changed in each version, newest first.
 
 ## [Unreleased]
 
-- **Added:** Vietnam UI Sign writes the other languages of the Sans: Polish, Czech, Slovak, Hungarian, Romanian, Turkish, Latvian, Lithuanian and Pinyin (`Ł Ą Ę Ő Ș Ş Ğ Ā Ǘ` and the rest), with `≠ ≤ ≥ ≈`, the fraction slash, the figure dash and the fixed spaces.
+- **Added:** Vietnam UI Sign writes the other languages of the Sans: Polish, Czech, Slovak, Hungarian, Romanian, Turkish, Latvian, Lithuanian and Pinyin (`Ł Ą Ę Ő Ș Ş Ğ Ā Ǘ` and the rest), Welsh and Maltese too.
+- **Added:** signs for notices and price boards in Vietnam UI Sign: arrows to the corners and both ways `↗ ↘ ↔ ↕`, `✓ ✕ ☑ ● ■ ▲ ★`, small figures above and below (`m²`, `CO₂`), more fractions, `℃ ℉`, `₩ ₱ ₹ ฿ ₭ ₽`, `Ω ∞`, `≠ ≤ ≥ ≈`, the figure dash and the fixed spaces.
 - **Fixed:** wide Vietnam UI Sign closes the gaps in `TÂY`, `LÝ`, `AV` as the narrow one does; the `4` keeps clear of the letter before it at every width.
 
 ## [1.5.0] - 2027-01-02

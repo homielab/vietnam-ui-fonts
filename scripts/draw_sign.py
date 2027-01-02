@@ -923,7 +923,7 @@ def signs(sign: Sign) -> dict:
         add(right, mirror([shape], width / 2), width, 28)
     lean = 250 * s
     slash = solid(path((0, -60), (104 * s, -60), (lean + 104 * s, CAP + 40), (lean, CAP + 40)))
-    add("/", [slash], lean + 104 * s, 8)
+    add("/\u2215", [slash], lean + 104 * s, 8)
     add("\\", mirror([slash], (lean + 104 * s) / 2), lean + 104 * s, 8)
     add("|", [box(0, -110, 92, CAP + 40)], 92, 50)
 
@@ -1282,7 +1282,222 @@ def signs(sign: Sign) -> dict:
     north = [solid(path((m - t / 2, 0), (m + t / 2, 0), (m + t / 2, CAP - 200), (w, CAP - 270), (w, CAP - 132), (m, CAP), (0, CAP - 132), (0, CAP - 270), (m - t / 2, CAP - 200)))]  # fmt: skip
     add("↑", north, w, 24)
     add("↓", half_turn(north, w, CAP), w, 24)
+    more(sign, out, add, small_figure)
     return out
+
+
+def stroke(start, end, thick, past=0.0):
+    """A straight stroke from one point to another, its ends cut square, `past` beyond each."""
+    (ax, ay), (bx, by) = start, end
+    far = math.hypot(bx - ax, by - ay)
+    ux, uy = (bx - ax) / far, (by - ay) / far
+    ax, ay, bx, by = ax - ux * past, ay - uy * past, bx + ux * past, by + uy * past
+    nx, ny = -uy * thick / 2, ux * thick / 2
+    return solid(
+        path((ax + nx, ay + ny), (ax - nx, ay - ny), (bx - nx, by - ny), (bx + nx, by + ny))
+    )
+
+
+def widened(contours, factor, left=None):
+    """Stretched sideways, as the wide master is; its left edge at `left`."""
+    out = [[(x * factor, y, k, m) for x, y, k, m in c] for c in contours]
+    if left is None:
+        return out
+    return move(out, left - min(x for c in out for x, *_ in c))
+
+
+def more(sign: Sign, out: dict, add, small_figure) -> None:
+    """Signs of notices, price boards and way-finding."""
+    st, bar, s = sign.stem, sign.bar, sign.spread
+    c = CAP / 2
+
+    # Arrows: both ways, and the four corners
+    w, t, head = 760 * s, 112, 218
+    tip = [(112 * s, c + head), (250 * s, c + head), (190 * s, c + t / 2)]
+    both = path(
+        (0, c), *tip, *[(w - x, y) for x, y in reversed(tip)], (w, c),
+        *[(w - x, 2 * c - y) for x, y in tip], *[(x, 2 * c - y) for x, y in reversed(tip)],
+    )  # fmt: skip
+    add("↔", [solid(both)], w, 30)
+    w, t = 430 * s, 122 * (1 if not sign.wide else 1.1)
+    m, low, high = w / 2, -40, CAP + 40
+    tip = [(0, low + 132), (0, low + 270), (m - t / 2, low + 200)]
+    updown = path(
+        (m, low), *tip, *[(x, low + high - y) for x, y in reversed(tip)], (m, high),
+        *[(w - x, low + high - y) for x, y in tip], *[(w - x, y) for x, y in reversed(tip)],
+    )  # fmt: skip
+    add("↕", [solid(updown)], w, 24)
+    long, t, head = 620, 112, 218
+    east = solid(path(
+        (0, -t / 2), (long - 190, -t / 2), (long - 250, -head), (long - 112, -head), (long, 0),
+        (long - 112, head), (long - 250, head), (long - 190, t / 2), (0, t / 2),
+    ))  # fmt: skip
+    for char, turn in (("↗", 45), ("↖", 135), ("↙", 225), ("↘", 315)):
+        turned_ = rotate([east], turn, long / 2, 0)
+        turned_ = move(turned_, 0, c)
+        drawn = widened(turned_, s, 0)
+        add(char, drawn, max(x for part in drawn for x, *_ in part), 30)
+
+    # Shapes, on the middle of the capitals
+    side, line = 540, 88
+    w = side * s
+    low, high = c - side / 2, c + side / 2
+    add("■", [box(0, low, w, high)], w, 34)
+    frame = [
+        solid(box(0, low, w, high)),
+        hole(box(line * s, low + line, w - line * s, high - line)),
+    ]
+    add("□☐", frame, w, 34)
+    disc = solid(pill(0, low - OVER, w, high + OVER, w * 0.49, side * 0.49))
+    add("●", [disc], w, 34)
+    inner = hole(pill(line * s, low - OVER + line, w - line * s, high + OVER - line, (w - 2 * line * s) * 0.49, (side - 2 * line) * 0.49))  # fmt: skip
+    add("○", [disc, inner], w, 34)
+    reach = side / 2 + 40
+    diamond = path((0, c), (reach * s, c - reach), (2 * reach * s, c), (reach * s, c + reach))
+    add("◆", [solid(diamond)], 2 * reach * s, 28)
+    gap = line * 1.5
+    add("◇", [
+        solid(diamond),
+        hole(path((gap * s, c), (reach * s, c - reach + gap), ((2 * reach - gap) * s, c), (reach * s, c + reach - gap))),
+    ], 2 * reach * s, 28)  # fmt: skip
+    add("▲", [solid(path((0, low), (w, low), (w / 2, high)))], w, 28)
+    add("▼", [solid(path((0, high), (w / 2, low), (w, high)))], w, 28)
+    add("▶", [solid(path((0, low), (w, c), (0, high)))], w, 34)
+    add("◀", [solid(path((w, low), (w, high), (0, c)))], w, 34)
+
+    def star(outer, x, y):
+        points = []
+        for index in range(10):
+            radius = outer if index % 2 == 0 else outer * 0.44
+            angle = math.radians(90 + index * 36)
+            points.append(((x + radius * math.cos(angle)) * s, y + radius * math.sin(angle)))
+        return path(*points)
+
+    size = 330
+    add("★", [solid(star(size, size, c - 20))], 2 * size * s, 20)
+    add(
+        "☆",
+        [solid(star(size, size, c - 20)), hole(star(size * 0.56, size, c - 20))],
+        2 * size * s,
+        20,
+    )
+
+    thick = 124
+    foot, left, right = (214 * s, 96), (44 * s, 330), (566 * s, 668)
+    bent = LineString([left, foot, right]).buffer(thick / 2, cap_style="flat", join_style="mitre")
+    check = [solid(path(*list(bent.exterior.coords)[:-1]))]
+    add("✓", check, 610 * s, 24)
+    arm = 250
+    cross = [
+        stroke(((arm - arm) * s, c - arm), (2 * arm * s, c + arm), thick),
+        stroke((0, c + arm), (2 * arm * s, c - arm), thick),
+    ]
+    add("✕✗", cross, 2 * arm * s, 34)
+    small_check = [
+        [((x - 305 * s) * 0.5 + w / 2, (y - c) * 0.5 + c, k, m) for x, y, k, m in part]
+        for part in check
+    ]
+    add("☑", [*frame, *small_check], w, 34)
+    small_cross = [
+        [((x - arm * s) * 0.5 + w / 2, (y - c) * 0.5 + c, k, m) for x, y, k, m in part]
+        for part in cross
+    ]
+    add("☒", [*frame, *small_cross], w, 34)
+
+    # Small figures above and below, and the other fractions
+    rise = CAP * 0.44
+    for number, name in enumerate(FIGURES.values()):
+        if number not in (1, 2, 3):
+            contours, width = small_figure(name, 0, rise)
+            add(chr(0x2070 + number), contours, width, 20)
+        contours, width = small_figure(name, 0, -118)
+        add(chr(0x2080 + number), contours, width, 20)
+    for char, top, bottom in (
+        ("⅓", "one", "three"), ("⅔", "two", "three"), ("⅛", "one", "eight"), ("⅜", "three", "eight"),
+        ("⅝", "five", "eight"), ("⅞", "seven", "eight"),
+    ):  # fmt: skip
+        first, width = small_figure(top, 0, rise)
+        foot = width + 176 * s
+        second, last = small_figure(bottom, foot)
+        middle = (width + foot) / 2
+        bar_ = path(
+            (middle - 106 * s, 0),
+            (middle - 36 * s, 0),
+            (middle + 106 * s, CAP),
+            (middle + 36 * s, CAP),
+        )
+        add(char, [*first, *second, solid(bar_)], foot + last, 22)
+
+    # Degrees of heat, and money of the neighbours
+    degree, d, _ = out["°"]
+    for char, letter in (("℃", "C"), ("℉", "F")):
+        body, width = getattr(sign, letter)()
+        add(char, [*degree, *move(body, d + 26 * s)], d + 26 * s + width, 22)
+    body, w = sign.W()
+    add(
+        "₩",
+        [*body, box(-14 * s, 396, w + 14 * s, 396 + 62), box(-14 * s, 266, w + 14 * s, 266 + 62)],
+        w,
+        24,
+    )
+    body, w = sign.P()
+    add(
+        "₱",
+        [*body, box(-44 * s, 560, w + 40 * s, 560 + 58), box(-44 * s, 440, w + 40 * s, 440 + 58)],
+        w,
+        44 * s + 20,
+    )
+    add("₽", [*body, box(-44 * s, 110, w * 0.66, 110 + 84)], w, 44 * s + 20)
+    body, w = sign.K()
+    add("₭", [*body, box(-44 * s, 130, w * 0.5, 130 + 84)], w, 44 * s + 20)
+    body, w = sign.B()
+    add("฿", [*body, box(w * 0.46 - 46, CAP - 20, w * 0.46 + 46, CAP + 88), box(w * 0.46 - 46, -88, w * 0.46 + 46, 20)], w, 30)  # fmt: skip
+    # Rupee: two bars, a bowl hung from them, a leg
+    w, k = sign.width * 0.96, st * 1.04
+    bowl = [
+        solid(pill(w * 0.18, 300, w, CAP, sign.outer(w)[0], 190, (0, 1, 1, 0))),
+        hole(
+            pill(
+                w * 0.18,
+                300 + bar * 0.9,
+                w - st,
+                CAP - bar,
+                sign.inner(w)[0] * 1.1,
+                70,
+                (0, 1, 1, 0),
+            )
+        ),
+    ]
+    add("₹", [
+        *bowl, box(0, CAP - bar, w + 20 * s, CAP), box(0, 470, w + 20 * s, 470 + 84),
+        solid(path((w - k + 6, 0), (w + 6, 0), (w * 0.16 + k, 340), (w * 0.16, 340))),
+        box(0, 300, w * 0.5, 300 + bar * 0.9),
+    ], w + 20 * s, 22)  # fmt: skip
+
+    # Ohm and infinity
+    body, w = sign.U()
+    arch = half_turn(body, w, CAP)
+    reach = st + 58 * s
+    add(
+        "Ω\u2126",
+        [*arch, box(-34 * s, 0, reach, bar), box(w - reach, 0, w + 34 * s, bar)],
+        w,
+        sign.gap,
+    )
+    o, t, tall = 330 * s, 96 * s, 400
+    loop = [
+        solid(pill(0, c - tall / 2, o, c + tall / 2, o * 0.48, 150)),
+        hole(pill(t, c - tall / 2 + 92, o - t, c + tall / 2 - 92, (o - 2 * t) * 0.49, 70)),
+    ]
+    add("∞", [*loop, *move(loop, o - t)], 2 * o - t, 28)
+    dots, width, _ = out["…"]
+    add("⋯", move(dots, 0, c - 70), width, sign.gap)
+    for char, mark, half, high in (
+        ("ˇ", "caron", 122, 104), ("˘", "breve", 112, 76), ("˙", "dot_above", 54, 108),
+        ("˚", "ring_above", 72, 130), ("˝", "double_acute", 128, 118),
+    ):  # fmt: skip
+        add(char, move(getattr(sign, mark)(), half * s, CAP - high), 2 * half * s, 24)
+    add("˛", move(sign.ogonek(), 44 * s, 0), 150 * s, 24)
 
 
 # --- Spacing ----------------------------------------------------------------------------------
@@ -1408,6 +1623,7 @@ VIETNAMESE = [
 OTHERS = list(
     "ÄËÏÖÜŸÑÛÎŠŽČĚŇŘÅĔĬŎŬǍǏǑǓİ"
     "ĄĆĘŃŚŹŻĎŤŮĹŔŐŰȘȚŞŢĞĀĒĪŌŪĖĮŲĢĶĻŅǕǗǙǛ"  # the other languages of the Sans
+    "ĊĠŖŴŶǦḠẀẂẄ"
 )
 HORNED = {f"uni{ord(c):04X}" for c in VIETNAMESE if "\u031b" in unicodedata.normalize("NFD", c)}
 HORN_GROUP = {"Ohorn": "Ơ", "Uhorn": "Ư"}
@@ -1418,7 +1634,7 @@ NAMES = {
     "!": "exclam", "?": "question", "-\u2010\u2011\u00ad": "hyphen", "–": "endash", "—\u2015": "emdash", "≠": "notequal", "≤": "lessequal",
     "≥": "greaterequal", "≈": "approxequal", "⁄": "fraction", "_": "underscore",
     "(": "parenleft", ")": "parenright", "[": "bracketleft", "]": "bracketright", "{": "braceleft",
-    "}": "braceright", "/": "slash", "\\": "backslash", "|": "bar", "'": "quotesingle", '"': "quotedbl",
+    "}": "braceright", "/\u2215": "slash", "\\": "backslash", "|": "bar", "'": "quotesingle", '"': "quotedbl",
     "’": "quoteright", "”": "quotedblright", "‘": "quoteleft", "“": "quotedblleft", "‚": "quotesinglbase",
     "„": "quotedblbase", "‹": "guilsinglleft", "›": "guilsinglright", "«": "guillemetleft",
     "»": "guillemetright", "+": "plus", "−": "minus", "=": "equal", "×": "multiply", "÷": "divide",
@@ -1432,8 +1648,13 @@ NAMES = {
 }  # fmt: skip
 
 
+SPACES = ("space", "uni202F", "uni200A", "uni2002", "uni2003", "uni2007", "uni2008", "uni200B")
+
+
 def base_of(letter):
-    return {"Đ": "D", "Ł": "L"}.get(letter) or unicodedata.normalize("NFD", letter)[0]
+    return {"Đ": "D", "Ł": "L", "Ħ": "H", "Ŧ": "T"}.get(letter) or unicodedata.normalize(
+        "NFD", letter
+    )[0]
 
 
 def glyph_name(letter):
@@ -1470,6 +1691,16 @@ def draw(sign: Sign) -> dict:
     left, right = side_space(sign, "L")
     contours, width = l_slash(sign)
     put("uni0141", codes("Ł"), contours, width, (left + 30 * sign.spread, right))
+    contours, width = sign.H()
+    out = 34 * sign.spread
+    put("uni0126", codes("Ħ"), [*contours, box(-out, 548, width + out, 548 + 74)], width,
+        (sign.gap + out * 0.6, sign.gap + out * 0.6))  # fmt: skip
+    contours, width = sign.T()
+    left, right = side_space(sign, "T")
+    middle = width / 2
+    put("uni0166", codes("Ŧ"), [*contours, box(middle - 150 * sign.spread, 318, middle + 150 * sign.spread, 318 + 84)],
+        width, (left, right))  # fmt: skip
+    left, right = side_space(sign, "L")
     contours, width = l_caron(sign)
     put("uni013D", codes("Ľ"), contours, width, (left, right))
     for letter, (contours, width, first, last) in built(sign).items():
@@ -1486,7 +1717,8 @@ def draw(sign: Sign) -> dict:
         contours, width = getattr(sign, name)()
         put(f"{name}.tf", [], contours, width, ((cell - width) / 2,) * 2)
     for chars, (contours, width, side) in signs(sign).items():
-        put(NAMES[chars], [ord(c) for c in chars], contours, width, (side, side))
+        name = NAMES.get(chars) or f"uni{ord(chars[0]):04X}"
+        put(name, [ord(c) for c in chars], contours, width, (side, side))
     # Marks typed after a letter. The letters above are ready made; these serve text that has
     # them apart, and stand over the letter before when there is no ready-made one.
     for mark, name in ABOVE.items():
@@ -1514,6 +1746,7 @@ def draw(sign: Sign) -> dict:
     put("uni200A", [0x200A], [], space * 0.3, (0, 0))
     put("uni2002", [0x2002], [], 500, (0, 0))
     put("uni2003", [0x2003], [], 1000, (0, 0))
+    put("uni200B", [0x200B], [], 0, (0, 0))
     put("uni2007", [0x2007], [], cell, (0, 0))
     put("figuredash", [0x2012], [box(0, 306, cell - 60, 306 + 104)], cell - 60, (30, 30))
     put("uni2008", [0x2008], [], glyphs["period"][2], (0, 0))
@@ -1684,11 +1917,11 @@ def main() -> None:
             glyph.unicodes = [f"{code:04X}" for code in unicodes]
         glyph.category = (
             "Separator"
-            if name in ("space", "uni202F", "uni200A", "uni2002", "uni2003", "uni2007", "uni2008")
+            if name in SPACES
             else "Mark"
-            if name.startswith("uni03")
+            if unicodes and unicodedata.combining(chr(unicodes[0]))
             else "Letter"
-            if len(name) == 1 or "uni" in name
+            if unicodes and unicodedata.category(chr(unicodes[0]))[0] == "L"
             else "Symbol"
         )
         if glyph.category == "Mark":
