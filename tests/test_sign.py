@@ -7,13 +7,15 @@ from string import ascii_uppercase, digits, punctuation
 import pytest
 from conftest import SIGN_STATIC, SIGN_VARIABLE, load
 from shapely.affinity import translate
-from test_spacing import outline
+from shapely.geometry import LinearRing, Polygon
+from shapely.ops import unary_union
+from test_spacing import Contours, outline
 
 TONES = ["", "\u0300", "\u0301", "\u0303", "\u0309", "\u0323"]
 VOWELS = [unicodedata.normalize("NFC", v + t) for v in "AĂÂEÊIOÔƠUƯY" for t in TONES]
 LETTERS = [*VOWELS, *(c for c in ascii_uppercase + "Đ" if c not in VOWELS)]
-MARKS = "“”‘’…–—«»·−×÷°€₫№→←↑↓"
-SIGNS = punctuation.replace("`", "") + MARKS
+MARKS = "“”‘’…–—«»·−×÷±°²³½©®™£¥€₫№→←↑↓"
+SIGNS = punctuation + MARKS
 WIDTHS = [100, 112, 125, 137, 150]
 VARIABLE = load(SIGN_VARIABLE[0])
 FONTS = [load(path) for path in SIGN_VARIABLE + SIGN_STATIC]
@@ -54,6 +56,30 @@ def test_decomposed_text_looks_like_composed_text(font):
 
 
 @each
+def test_has_marks_for_text_typed_apart(font):
+    """HarfBuzz joins letter and mark by itself; Apple's engine needs both in the font."""
+    joined = {
+        (first, *ligature.Component): ligature.LigGlyph
+        for lookup in font.tt["GSUB"].table.LookupList.Lookup
+        for table in lookup.SubTable
+        if hasattr(table, "ligatures")
+        for first, ligatures in table.ligatures.items()
+        for ligature in ligatures
+    }
+    for letter in VOWELS:
+        typed = unicodedata.normalize("NFD", letter)
+        names = tuple(font.cmap[ord(c)] for c in typed)
+        if len(names) > 1:
+            assert joined[names] == font.cmap[ord(letter)], letter
+
+
+@each
+def test_tells_windows_it_has_vietnamese(font):
+    pages = font.tt["OS/2"].ulCodePageRange1
+    assert pages & 1 and pages & 1 << 8
+
+
+@each
 def test_stays_in_the_line_of_the_sans(font):
     hhea, os2 = font.tt["hhea"], font.tt["OS/2"]
     assert (hhea.ascent, hhea.descent, hhea.lineGap) == (1000, -265, 0)
@@ -86,6 +112,42 @@ def test_the_circumflex_stays_over_the_letter(width):
             assert abs(middle(letter) - middle(plain)) <= 2, letter
 
 
+def inked(name, width):
+    """The glyph as it is filled, its counters open."""
+    glyphs = VARIABLE.tt.getGlyphSet(location={"wdth": width})
+    pen = Contours(glyphs)
+    glyphs[name].draw(pen)
+    rings = [LinearRing(c) for c in pen.contours if len(c) > 2]
+    # TrueType: outer contours run clockwise, counters the other way.
+    counters = [Polygon(r) for r in rings if r.is_ccw]
+    filled = []
+    for shape in (Polygon(r).buffer(0) for r in rings if not r.is_ccw):
+        inside = [c for c in counters if shape.buffer(1).contains(c)]
+        filled.append(shape.difference(unary_union(inside)))
+    return unary_union(filled)
+
+
+@at_widths
+def test_hooks_and_bowls_stay_open(width):
+    """No slit narrower than 20 units, which would clog in print and on screen."""
+    characters = "ỈBCDGOPQRS0235689&@₫€£©®?"
+    for character in characters:
+        shape = inked(VARIABLE.cmap[ord(character)], width)
+        slits = shape.buffer(10, join_style="mitre").buffer(-10, join_style="mitre")
+        lost = max((p.area for p in parts(slits.difference(shape.buffer(0.5)))), default=0)
+        assert lost < 60, (character, lost)
+
+
+@at_widths
+def test_punctuation_tucks_under_open_letters(width):
+    def width_of(text):
+        return sum(glyph[1] for glyph in shape(text, width))
+
+    for pair in ("T.", "T,", "P.", "V,", "Y.", "F.", "7.", "L’", "T-"):
+        assert width_of(pair) <= sum(map(width_of, pair)) - 20, pair
+    assert width_of("H.") == width_of("H") + width_of(".")
+
+
 @at_widths
 def test_no_pair_touches(width):
     characters = [*LETTERS, *digits, *".,:;!?-–()/“”‘’\"'&%₫"]
@@ -115,13 +177,17 @@ def test_gets_wider_with_the_axis():
     assert 1.35 < widths[-1] / widths[0] < 1.6
 
 
-def test_names():
-    assert [path.stem for path in SIGN_STATIC] == [
-        "VietnamUISign-Expanded",
-        "VietnamUISign-ExtraExpanded",
-        "VietnamUISign-Regular",
-    ]
+def test_names_and_widths():
+    styles = {"Regular": 5, "Expanded": 7, "ExtraExpanded": 8}
+    assert {path.stem for path in SIGN_STATIC} == {f"VietnamUISign-{style}" for style in styles}
     for font in FONTS:
         names = font.tt["name"]
-        assert (names.getBestFamilyName()) == "Vietnam UI Sign"
+        assert names.getBestFamilyName() == "Vietnam UI Sign"
         assert "SIL Open Font License" in names.getDebugName(13)
+    for path in SIGN_STATIC:
+        tt = load(path).tt
+        assert tt["name"].getDebugName(6) == path.stem
+        assert tt["OS/2"].usWidthClass == styles[path.stem.split("-")[1]]
+    names = VARIABLE.tt["name"]
+    instances = [names.getDebugName(i.postscriptNameID) for i in VARIABLE.tt["fvar"].instances]
+    assert instances == [f"VietnamUISign-{style}" for style in styles]

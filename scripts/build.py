@@ -16,6 +16,7 @@ from pathlib import Path
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables._g_l_y_f import flagOverlapSimple
 from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -186,6 +187,18 @@ def build_sign() -> None:
     widths = [{"value": value, "name": name} for value, name in WIDTHS]
     widths[0]["flags"] = 0x2
     buildStatTable(font, [{"tag": "wdth", "name": "Width", "values": widths}], macNames=False)
+    names = font["name"]
+    names.setName("VietnamUISign", 25, 3, 1, 0x409)
+    for instance, (_, style) in zip(font["fvar"].instances, WIDTHS):
+        instance.postscriptNameID = (
+            6
+            if style == "Regular"  # the default must have the name of the font
+            else names.addMultilingualName({"en": f"VietnamUISign-{style}"}, ttFont=font, mac=False)
+        )
+    for glyph in font["glyf"].glyphs.values():  # strokes lie across each other
+        glyph.expand(font["glyf"])
+        if glyph.numberOfContours > 1:
+            glyph.flags[0] |= flagOverlapSimple
     font.save(path)
     to_woff2(path)
 

@@ -337,7 +337,7 @@ class Sign:
         along = 0.30
         x = st - 20 + (w - 10 - k / 2 - st + 20) * along
         y = 365 + (CAP - 365) * along
-        leg = path((w - k, 0), (w, 0), (x + k * 0.46, y), (x - k * 0.46, y))
+        leg = path((w - k, 0), (w, 0), (x + k * 0.36, y), (x - k * 0.40, y))
         return [box(0, 0, st, CAP), solid(arm), solid(leg)], w
 
     # Round letters
@@ -636,13 +636,13 @@ class Sign:
         return [solid(low + high[:-1] + [(-w, 2 + t, "curve", False)])]
 
     def hook(self):
-        """The hook above, as in Ả."""
-        s, t, high = self.spread, 50, 132
-        w = 62 * s
+        """The hook above, as in Ả: a small question mark, open to the left."""
+        s, high, t = self.spread, 132, 40
+        w, side = 74 * s, 46 * s
         return [
             solid(path(
-                (-w, high - t), (-w, high), (w, high, w, 46), (w, 36, 46, w * 0.9), (26 * s, 36), (26 * s, 0),
-                (-28 * s, 0), (-28 * s, 78), (w - 54 * s, 78, 12, 2), (w - 54 * s, high - t, 2, 12),
+                (-w, high - t), (-w, high), (w, high, 34 * s, 34), (w, 24, 34, 34 * s), (20 * s, 24), (20 * s, 0),
+                (-26 * s, 0), (-26 * s, 60), (w - side, 60, 8, 8), (w - side, high - t, 8, 8),
             ))
         ]  # fmt: skip
 
@@ -654,6 +654,12 @@ class Sign:
         half, gap = 50 * self.spread, 72 * self.spread
         one = pill(-half, 0, half, 104, 26)
         return [*move([one], -gap), *move([one], gap)]
+
+    def ring_above(self):
+        w = 72 * self.spread
+        return [
+            solid(pill(-w, 0, w, 130, w * 0.97, 63)), hole(pill(-w + 44 * self.spread, 40, w - 44 * self.spread, 90, 26 * self.spread, 24)),
+        ]  # fmt: skip
 
     def horn(self, right, round_letter):
         """Joined to the upper right of O and U."""
@@ -672,7 +678,7 @@ class Sign:
 
 ABOVE = {
     "\u0301": "acute", "\u0300": "grave", "\u0302": "circumflex", "\u0306": "breve",
-    "\u0303": "tilde", "\u0309": "hook", "\u0308": "dieresis", "\u030c": "caron",
+    "\u0303": "tilde", "\u0309": "hook", "\u0308": "dieresis", "\u030a": "ring_above", "\u030c": "caron",
 }  # fmt: skip
 CLEAR = 32  # between a letter and its mark
 NEST = 20  # between two marks
@@ -716,6 +722,39 @@ def accented(sign: Sign, letter: str):
 def d_bar(sign: Sign):
     contours, w = sign.D()
     return [*contours, box(-46 * sign.spread, 318, sign.stem + 62 * sign.spread, 318 + 92)], w
+
+
+def built(sign: Sign) -> dict:
+    """{letter: (contours, width, letter whose left side it has, and right side)}"""
+    st, s = sign.stem, sign.spread
+    o, w = sign.O()
+    e, e_width = sign.E()
+    c, c_width = sign.C()
+    ess, ess_width = sign.S()
+    slash = solid(
+        path((-16 * s, -46), (66 * s, -46), (w + 16 * s, CAP + 46), (w - 66 * s, CAP + 46))
+    )
+    tail = path((-44 * s, 20), (34 * s, 20), (30 * s, -52), (62 * s, -52), (62 * s, -176, 52, 58 * s),
+                (-62 * s, -176), (-62 * s, -126), (4 * s, -126), (4 * s, -92), (-44 * s, -92))  # fmt: skip
+    # The left stroke of an A leaning on an E.
+    reach = (sign.width + 38 * sign.scale) * 0.56
+    lean = path((0, 0), (st * 1.02, 0), (reach + st * 0.8, CAP), (reach - st * 0.35, CAP))
+    a = [
+        solid(lean),
+        box(st * 0.6, 124, reach + 20, 124 + sign.bar * 0.9),
+        box(reach - st * 0.3, CAP - sign.bar, reach + 20, CAP),
+    ]
+    bowl_width = sign.width - 12
+    bowl = [[(x, y - 132, k, m) for x, y, k, m in part] for part in sign.bowl(bowl_width, 264)]
+    gap = 2 * side_space(sign, "S")[0]
+    return {
+        "Ø": ([*o, slash], w, "O", "O"),
+        "Œ": ([*o, *move(e, w - st * 0.95)], w - st * 0.95 + e_width, "O", "E"),
+        "Æ": ([*a, *move(e, reach)], reach + e_width, "A", "E"),
+        "Ç": ([*c, *move([solid(tail)], c_width / 2)], c_width, "C", "C"),
+        "Þ": ([box(0, 0, st, CAP), *bowl], bowl_width, "P", "P"),
+        "ẞ": ([*ess, *move(ess, ess_width + gap)], 2 * ess_width + gap, "S", "S"),
+    }
 
 
 # --- Punctuation and signs --------------------------------------------------------------------
@@ -958,8 +997,8 @@ def signs(sign: Sign) -> dict:
         "€",
         [
             *move(body, 52 * s),
-            box(0, 400, w * 0.62 + 52 * s, 400 + 76),
-            box(0, 262, w * 0.58 + 52 * s, 262 + 76),
+            box(0, 400, w * 0.53 + 52 * s, 400 + 76),
+            box(0, 262, w * 0.50 + 52 * s, 262 + 76),
         ],
         w + 52 * s,
         18,
@@ -989,21 +1028,21 @@ def signs(sign: Sign) -> dict:
         22,
     )
 
-    # Ampersand
-    w = sign.width * (1.34 if not sign.wide else 1.2)
-    lower, upper = w * 0.86, w * 0.70
-    dx = (lower - upper) / 2
+    # Ampersand: a closed bowl over an open one, whose right end rises as an arm
+    w, t, b = sign.width * (1.42 if not sign.wide else 1.24), st * 0.78, bar * 0.86
+    arm, upper, dx = w * 0.90, w * 0.64, w * 0.07
+    waist = 424
     amp = [
-        solid(pill(0, -OVER, lower, 430, lower * 0.47, 190)),
-        hole(pill(st * 0.84, bar * 0.9 - OVER, lower - st * 0.84, 430 - bar * 0.9, (lower - 1.68 * st) * 0.49, 78)),
-        solid(pill(dx, 352, dx + upper, CAP + OVER, upper * 0.47, 176)),
-        hole(pill(dx + st * 0.78, 352 + bar * 0.86, dx + upper - st * 0.78, CAP + OVER - bar * 0.84, (upper - 1.56 * st) * 0.49, 62)),
-        solid(path((w + 26 - st * 1.02, 0), (w + 26, 0), (dx + st * 0.92, 412), (dx + st * 0.1, 360))),
-        solid(path((lower - st * 0.9, 120), (lower * 0.99, 90), (w + 20, 330), (w + 20 - st * 0.78, 330))),
-        # Closes the corner of the lower bowl above the leg.
-        solid(path((dx + st * 0.6, 400), (lower * 0.74, 130), (lower - st * 0.5, 130), (lower - st * 0.5, 340), (lower * 0.6, 400))),
+        solid(pill(dx, 344, dx + upper, CAP + OVER, upper * 0.47, 172)),
+        hole(pill(dx + t, 344 + b, dx + upper - t, CAP + OVER - b, (upper - 2 * t) * 0.49, 66)),
+        solid(path(
+            (w * 0.34, waist), (0, waist, w * 0.26, 150), (0, -OVER, 190, w * 0.38), (arm, -OVER, w * 0.38, 210),
+            (arm, 330), (arm - t, 330), (arm - t, b - OVER, 130, w * 0.24), (t, b - OVER, w * 0.20, 88),
+            (t, waist - b, 70, w * 0.12), (w * 0.34, waist - b),
+        )),
+        solid(path((w + 14 - t * 1.28, 0), (w + 14, 0), (dx + t * 1.25, waist + 30), (dx + t * 0.10, waist - 10))),
     ]  # fmt: skip
-    add("&", amp, w + 20, 20)
+    add("&", amp, w + 14, 20)
 
     # At
     w, t = 690 * s, 74 * s
@@ -1034,6 +1073,59 @@ def signs(sign: Sign) -> dict:
         w + 44 + o,
         30,
     )
+
+    # Small figures and what is built with them
+    def small_figure(name, x=0.0, y=0.0, scale=0.56):
+        contours, width = getattr(sign, name)()
+        return [
+            [(x + a * scale, y + b_ * scale, k, m) for a, b_, k, m in c] for c in contours
+        ], width * scale
+
+    rise = CAP * 0.44
+    for char, name in (("¹", "one"), ("²", "two"), ("³", "three")):
+        contours, width = small_figure(name, 0, rise)
+        add(char, contours, width, 20)
+    for char, top, bottom in (("½", "one", "two"), ("¼", "one", "four"), ("¾", "three", "four")):
+        first, width = small_figure(top, 0, rise)
+        foot = width + 176 * s
+        second, last = small_figure(bottom, foot)
+        middle = (width + foot) / 2
+        stroke = path(
+            (middle - 106 * s, 0), (middle - 36 * s, 0), (middle + 106 * s, CAP), (middle + 36 * s, CAP)
+        )  # fmt: skip
+        add(char, [*first, *second, solid(stroke)], foot + last, 22)
+    w = 700 * (1.0 if not sign.wide else 1.16)
+    circle = [
+        solid(pill(0, -OVER, w, CAP + OVER, w * 0.46, 330)),
+        hole(pill(66 * s, 56, w - 66 * s, CAP - 56, (w - 132 * s) * 0.46, 270)),
+    ]
+    for char, name in (("©", "C"), ("®", "R")):
+        contours, width = small_figure(name, scale=0.52)
+        add(char, [*circle, *move(contours, (w - width) / 2, CAP * 0.24)], w, 24)
+    first, width = small_figure("T", 0, CAP * 0.54, 0.46)
+    second, last = small_figure("M", width + 34 * s, CAP * 0.54, 0.46)
+    add("™", [*first, *second], width + 34 * s + last, 20)
+    w = sign.figure
+    add("±", [box(0, 0, w, thin), box(0, c - thin / 2 + 50, w, c + thin / 2 + 50),
+              box(w / 2 - thin * 0.56, c - 115, w / 2 + thin * 0.56, c + 235)], w, 30)  # fmt: skip
+    add("`", move(sign.grave(), 80 * s, CAP - 118), 160 * s, 24)
+    body, w = sign.Y()
+    add(
+        "¥",
+        [*body, box(w * 0.14, 236, w * 0.86, 236 + 68), box(w * 0.14, 92, w * 0.86, 92 + 68)],
+        w,
+        10,
+    )
+    w = sign.width * 0.98
+    (rx, ry), (ix, iy) = sign.outer(w), sign.inner(w)
+    pound = path(
+        (w, 508), (w, CAP + OVER, ry, rx), (30, CAP + OVER, rx, ry), (30, 60), (30 + st, 60),
+        (30 + st, CAP + OVER - bar, min(iy, 74), ix * 0.9), (w - st, CAP + OVER - bar, ix * 0.9, min(iy, 74)), (w - st, 508),
+    )  # fmt: skip
+    add("£", [solid(pound), box(0, 0, w, bar), box(0, 300, w * 0.78, 300 + 92)], w, 20)
+    for char, name in (("¡", "!"), ("¿", "?")):
+        contours, width, side = out[name]
+        add(char, half_turn(contours, width, CAP), width, side)
 
     # Arrows
     w, t, head = 560 * s, 112, 218
@@ -1078,12 +1170,12 @@ DEPTH = 120  # how far into a letter white still counts
 STEPS = range(20, CAP, 30)
 
 
-def profile(contours, width, side):
+def profile(contours, width, side, rows=STEPS):
     """White from the edge of the letter's space to its ink at each height."""
     shape = outline(contours)
     left, right = side
     out = ([], [])
-    for y in STEPS:
+    for y in rows:
         cut = shape.intersection(LineString([(-200, y), (width + 200, y)]))
         if cut.is_empty:
             out[0].append(DEPTH + 40)
@@ -1104,6 +1196,18 @@ def kern(first, second, normal):
     return round(min(0, max(amount, floor, -130)))
 
 
+TUCKED = ["period", "comma", "ellipsis", "hyphen", "endash", "quoteright", "quotedblright", "quoteleft",
+          "quotedblleft", "quotesingle", "quotedbl"]  # fmt: skip
+
+
+def tuck(letter, mark, usual):
+    """Kerning of a small sign beside a letter: less white than beside an H, at its own height."""
+    rows = [white for white, ink in zip(letter, mark) if ink < DEPTH]
+    spare = sum(min(white, DEPTH + usual) for white in rows) / len(rows) - usual
+    room = min(rows) - usual + 30  # some white always stays
+    return round(min(0, max(-spare * 0.8, -max(0, room), -130)))
+
+
 NEAR = 17  # no two shapes in a line come closer
 
 
@@ -1112,7 +1216,9 @@ def apart(glyphs, pairs, group_of):
 
     `group_of` gives the kerning group of a glyph, as first and as second of a pair.
     """
-    names = [n for n in glyphs if glyphs[n][0] and n not in ("space", "underscore")]
+    names = [
+        n for n in glyphs if glyphs[n][0] and glyphs[n][2] and n not in ("space", "underscore")
+    ]
     drawn = {n: outline(glyphs[n][1]) for n in names}
     found = {}
     for a in names:
@@ -1154,7 +1260,7 @@ VIETNAMESE = [
     )
     for tone in TONES
 ]
-OTHERS = list("ÄËÏÖÜŸÑÛÎŠŽČĚŇŘ")
+OTHERS = list("ÄËÏÖÜŸÑÛÎŠŽČĚŇŘÅ")
 HORNED = {f"uni{ord(c):04X}" for c in VIETNAMESE if "\u031b" in unicodedata.normalize("NFD", c)}
 NAMES = {
     ".": "period", ",": "comma", ":": "colon", ";": "semicolon", "…": "ellipsis", "·•": "periodcentered",
@@ -1166,7 +1272,9 @@ NAMES = {
     "»": "guillemetright", "+": "plus", "−": "minus", "=": "equal", "×": "multiply", "÷": "divide",
     "<": "less", ">": "greater", "~": "asciitilde", "^": "asciicircum", "*": "asterisk", "%": "percent",
     "°": "degree", "#": "numbersign", "$": "dollar", "€": "euro", "₫": "dong", "&": "ampersand", "@": "at",
-    "№": "numero", "→": "arrowright", "←": "arrowleft", "↑": "arrowup", "↓": "arrowdown",
+    "¹": "onesuperior", "²": "twosuperior", "³": "threesuperior", "½": "onehalf", "¼": "onequarter",
+    "¾": "threequarters", "©": "copyright", "®": "registered", "™": "trademark", "±": "plusminus",
+    "`": "grave", "¥": "yen", "£": "sterling", "¡": "exclamdown", "¿": "questiondown", "№": "numero", "→": "arrowright", "←": "arrowleft", "↑": "arrowup", "↓": "arrowdown",
 }  # fmt: skip
 
 
@@ -1202,7 +1310,10 @@ def draw(sign: Sign) -> dict:
         put(glyph_name(letter), codes(letter), contours, width, side)
     contours, width = d_bar(sign)
     left, right = side_space(sign, "D")
-    put("Dcroat", [0x110, 0x111], contours, width, (left + 22 * sign.spread, right))
+    put("Dcroat", [0x110, 0x111, 0xD0, 0xF0], contours, width, (left + 22 * sign.spread, right))
+    for letter, (contours, width, first, last) in built(sign).items():
+        side = (side_space(sign, first)[0], side_space(sign, last)[1])
+        put(glyph_name(letter), codes(letter), contours, width, side)
     for figure, name in FIGURES.items():
         contours, width = getattr(sign, name)()
         side = side_space(sign, figure)
@@ -1215,6 +1326,18 @@ def draw(sign: Sign) -> dict:
         put(f"{name}.tf", [], contours, width, ((cell - width) / 2,) * 2)
     for chars, (contours, width, side) in signs(sign).items():
         put(NAMES[chars], [ord(c) for c in chars], contours, width, (side, side))
+    # Marks typed after a letter. The letters above are ready made; these serve text that has
+    # them apart, and stand over the letter before when there is no ready-made one.
+    for mark, name in ABOVE.items():
+        put(
+            glyph_name(mark),
+            [ord(mark)],
+            move(getattr(sign, name)(), -sign.width / 2, CAP + CLEAR),
+            0,
+            (0, 0),
+        )
+    put("uni0323", [0x323], move(sign.dot(), -sign.width / 2, -176), 0, (0, 0))
+    put("uni031B", [0x31B], move([sign.horn(0, False)], -sign.gap), 0, (0, 0))
     space = 150 * sign.scale
     put("space", [0x20, 0xA0], [], space, (0, 0))
     put(
@@ -1224,16 +1347,48 @@ def draw(sign: Sign) -> dict:
     straight = shapes["H"]
     normal = sum(a + b for a, b in zip(straight[1], straight[0])) / len(STEPS)
     pairs = {(a, b): kern(shapes[a], shapes[b], normal) for a in shapes for b in shapes}
+    for name in TUCKED:
+        _, contours, advance = glyphs[name]
+        sign_profile = profile(contours, advance, (0, 0), rows=range(-90, CAP, 15))
+        for letter in shapes:
+            _, drawn, reach = glyphs[FIGURES.get(letter, letter)]
+            letter_profile = profile(drawn, reach, (0, 0), rows=range(-90, CAP, 15))
+            pairs[letter, name] = tuck(letter_profile[1], sign_profile[0], sign.gap)
+            pairs[name, letter] = tuck(letter_profile[0], sign_profile[1], sign.gap)
     return glyphs, pairs
 
 
 def members(glyph_names, letter):
     """The glyphs kerned like `letter`."""
     group = {FIGURES.get(letter, letter)}
+    if len(letter) > 1:
+        return group
     for name in glyph_names:
-        if re.fullmatch(r"uni[0-9A-F]{4}", name) and base_of(chr(int(name[3:], 16))) == letter:
+        character = chr(int(name[3:], 16)) if re.fullmatch(r"uni[0-9A-F]{4}", name) else ""
+        if character.isalpha() and base_of(character) == letter:
             group.add(name)
     return group
+
+
+def compositions(names):
+    """Every way to type a letter and its marks apart, as Apple's text engine passes them on."""
+    for name in names:
+        if not re.fullmatch(r"uni[0-9A-F]{4}", name):
+            continue
+        letter = chr(int(name[3:], 16))
+        whole = unicodedata.normalize("NFD", letter)
+        if not letter.isalpha() or len(whole) == 1:
+            continue
+        spellings = {tuple(whole)}
+        for index in range(1, len(whole)):
+            rest = whole[:index] + whole[index + 1 :]
+            ready = unicodedata.normalize("NFC", rest)
+            if len(ready) == 1:
+                spellings.add((ready, whole[index]))
+        for spelling in sorted(spellings, key=lambda spelling: (-len(spelling), spelling)):
+            parts = [glyph_name(c) for c in spelling]
+            if all(part in names for part in parts):
+                yield name, parts
 
 
 def main() -> None:
@@ -1258,6 +1413,8 @@ def main() -> None:
         "description": "Capitals, figures and signs after the blue street signs of Hanoi, "
         "part of the Vietnam UI project.",
         "fsType": [],
+        "vendorID": "NONE",
+        "codePageRanges": ["1252", "1258"],
         "Use Typo Metrics": True,
         "Don't use Production Names": True,
     }.items():
@@ -1320,7 +1477,7 @@ def main() -> None:
         for _, table in drawn
     ]
     group_of = {name: [None, None] for name in names}
-    for letter in {a for a, _ in drawn[0][1]}:
+    for letter in sorted({a for a, _ in drawn[0][1]}):
         for name in members(names, letter):
             group_of[name][1] = font.glyphs[name].leftKerningGroup = letter
             if name not in HORNED:
@@ -1337,6 +1494,8 @@ def main() -> None:
     figures = " ".join(FIGURES.values())
     tabular = " ".join(f"{name}.tf" for name in FIGURES.values())
     font.features.append(GSFeature("tnum", f"sub [{figures}] by [{tabular}];"))
+    rules = [f"    sub {' '.join(parts)} by {name};" for name, parts in compositions(names)]
+    font.features.insert(0, GSFeature("ccmp", "\n".join(rules)))
     font.save(str(TARGET))
     print(f"{len(names)} glyphs, top {top:.0f}: {TARGET.relative_to(ROOT)}")
 
