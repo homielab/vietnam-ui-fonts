@@ -1,0 +1,1345 @@
+"""Draw Vietnam UI Sign into sources/VietnamUISign.glyphs.
+
+uv run scripts/draw_sign.py
+
+Capitals after the blue street signs of Hanoi: narrow, heavy, straight sides, flat marks. Each
+letter is drawn from the measures in `Sign`, nothing is traced. The .glyphs file is the output:
+change the drawing here, not there. The two masters, the narrow and the wide, run the same code
+and so match point by point.
+"""
+
+import math
+import re
+import tomllib
+import unicodedata
+from datetime import datetime
+from itertools import pairwise
+from pathlib import Path
+
+from glyphsLib.classes import (
+    GSFeature,
+    GSFont,
+    GSFontMaster,
+    GSGlyph,
+    GSInstance,
+    GSLayer,
+    GSNode,
+    GSPath,
+)
+from shapely.affinity import translate
+from shapely.geometry import LineString, Polygon
+from shapely.ops import unary_union
+
+ROOT = Path(__file__).resolve().parent.parent
+TARGET = ROOT / "sources" / "VietnamUISign.glyphs"
+CAP = 730  # as tall as the capitals of the Sans
+ASCENT, DESCENT = 1000, -265  # the line of the Sans
+OVER = 10  # how far round shapes pass the line
+CURVE = 0.66  # squarer than a circle (0.5523)
+WIDTHS = [(100, "Regular"), (125, "Expanded"), (150, "ExtraExpanded")]
+
+
+# --- Contours ---------------------------------------------------------------------------------
+# A corner is (x, y), or (x, y, a, b) to round it: the curve starts a before the corner and ends
+# b after it. A contour is a list of (x, y, type, smooth), its start point last.
+
+
+def path(*corners):
+    nodes = []
+    count = len(corners)
+    for index, corner in enumerate(corners):
+        x, y, *cut = corner
+        if not cut:
+            nodes.append((x, y, "line", False))
+            continue
+        ends = []
+        for (px, py, *_), length in (
+            (corners[index - 1], cut[0]),
+            (corners[(index + 1) % count], cut[1]),
+        ):
+            far = math.hypot(px - x, py - y)
+            ends.append((x + (px - x) * length / far, y + (py - y) * length / far))
+        (ax, ay), (bx, by) = ends
+        nodes += [
+            (ax, ay, "line", True),
+            (ax + (x - ax) * CURVE, ay + (y - ay) * CURVE, "offcurve", False),
+            (bx + (x - bx) * CURVE, by + (y - by) * CURVE, "offcurve", False),
+            (bx, by, "curve", True),
+        ]
+    return nodes
+
+
+def box(x0, y0, x1, y1):
+    return path((x0, y0), (x1, y0), (x1, y1), (x0, y1))
+
+
+def pill(x0, y0, x1, y1, rx, ry=None, corners=(1, 1, 1, 1)):
+    """A box with round corners, from the bottom left one counterclockwise."""
+    ry = ry or rx
+    rx, ry = min(rx, (x1 - x0) * 0.495), min(ry, (y1 - y0) * 0.495)
+    spots = [(x0, y0, ry, rx), (x1, y0, rx, ry), (x1, y1, ry, rx), (x0, y1, rx, ry)]
+    return path(*(spot if on else spot[:2] for spot, on in zip(spots, corners)))
+
+
+def area(contour):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(contour, contour[1:] + contour[:1])) / 2
+
+
+def turned(contour):
+    """The other direction, the start point still last."""
+    back = contour[::-1]
+    out = []
+    for index, (x, y, kind, smooth) in enumerate(back):
+        if kind != "offcurve":
+            kind = "curve" if back[index - 1][2] == "offcurve" else "line"
+        out.append((x, y, kind, smooth))
+    while out[-1][2] == "offcurve":
+        out.append(out.pop(0))
+    return out
+
+
+def solid(contour):
+    return contour if area(contour) > 0 else turned(contour)
+
+
+def hole(contour):
+    return contour if area(contour) < 0 else turned(contour)
+
+
+def move(contours, dx=0.0, dy=0.0):
+    return [[(x + dx, y + dy, kind, smooth) for x, y, kind, smooth in c] for c in contours]
+
+
+def half_turn(contours, width, height):
+    """Turned by 180 degrees, as a 6 into a 9."""
+    return [[(width - x, height - y, kind, smooth) for x, y, kind, smooth in c] for c in contours]
+
+
+def mirror(contours, axis):
+    """Mirrored left to right; direction is kept."""
+    return [turned([(2 * axis - x, y, k, s) for x, y, k, s in c]) for c in contours]
+
+
+def rotate(contours, degrees, cx, cy):
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return [
+        [
+            (cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c, k, m)
+            for x, y, k, m in p
+        ]
+        for p in contours
+    ]
+
+
+def outline(contours):
+    """The filled shape, for measuring."""
+    solids, holes = [], []
+    for contour in contours:
+        points, queue = [], []
+        last = contour[-1][:2]
+        for x, y, kind, _ in contour:
+            if kind == "offcurve":
+                queue.append((x, y))
+            elif kind == "curve":
+                (bx, by), (cx, cy) = queue
+                for step in range(1, 13):
+                    t = step / 12
+                    u = 1 - t
+                    points.append(
+                        (
+                            u**3 * last[0] + 3 * u * u * t * bx + 3 * u * t * t * cx + t**3 * x,
+                            u**3 * last[1] + 3 * u * u * t * by + 3 * u * t * t * cy + t**3 * y,
+                        )
+                    )
+                queue, last = [], (x, y)
+            else:
+                points.append((x, y))
+                last = (x, y)
+        (solids if area(contour) > 0 else holes).append(Polygon(points).buffer(0))
+    # A hole empties only the contour around it, not a stroke laid across it.
+    shapes = []
+    for shape in solids:
+        for gap in holes:
+            if shape.buffer(1).contains(gap):
+                shape = shape.difference(gap)
+        shapes.append(shape)
+    return unary_union(shapes)
+
+
+# --- Letters ----------------------------------------------------------------------------------
+
+
+class Sign:
+    """One master. Every letter returns its contours and its width, side space not included."""
+
+    def __init__(self, wide: bool):
+        self.wide = wide
+        self.scale = 1.5 if wide else 1.0
+        self.stem = 158 if wide else 148
+        self.bar = 124 if wide else 117
+        self.width = 400 * self.scale  # of H
+        self.gap = 45 if not wide else 54  # beside a straight stem
+
+    # Parts
+
+    def outer(self, width):
+        return width * 0.47, width * (0.5 if not self.wide else 0.352)
+
+    def inner(self, width):
+        room = width - 2 * self.stem
+        return room * 0.49, room * (0.62 if not self.wide else 0.5)
+
+    def diagonal(self, width, stroke, tip):
+        """Height where the inside of a V (or an A upside down) meets, and how far it leans."""
+        lean = (width - tip) / 2 / CAP
+        return CAP * (1 - (width / 2 - stroke) / (width / 2 - tip / 2)), lean
+
+    def open_ring(self, width, cut_top, cut_low, low=-OVER, high=CAP + OVER):
+        """A C: the corners from the upper end round to the lower one."""
+        st, bar = self.stem, self.bar
+        (rx, ry), (ix, iy) = self.outer(width), self.inner(width)
+        return path(
+            (width, cut_top), (width, high, ry, rx), (0, high, rx, ry), (0, low, ry, rx),
+            (width, low, rx, ry), (width, cut_low), (width - st, cut_low),
+            (width - st, low + bar, iy, ix), (st, low + bar, ix, iy), (st, high - bar, iy, ix),
+            (width - st, high - bar, ix, iy), (width - st, cut_top),
+        )  # fmt: skip
+
+    def ring(self, width, low=-OVER, high=CAP + OVER):
+        st, bar = self.stem, self.bar
+        return [
+            solid(pill(0, low, width, high, *self.outer(width))),
+            hole(pill(st, low + bar, width - st, high - bar, *self.inner(width))),
+        ]
+
+    # Straight and diagonal letters
+
+    def H(self):
+        w, st, bar = self.width, self.stem, self.bar
+        return [box(0, 0, st, CAP), box(w - st, 0, w, CAP), box(20, 312, w - 20, 312 + bar)], w
+
+    def I(self):
+        return [box(0, 0, self.stem, CAP)], self.stem
+
+    def L(self):
+        w, st = self.width * 0.75, self.stem
+        return [path((0, 0), (w, 0), (w, self.bar), (st, self.bar), (st, CAP), (0, CAP))], w
+
+    def E(self):
+        w, st, bar = self.width * 0.78, self.stem, self.bar
+        return [
+            box(0, 0, st, CAP), box(20, 0, w, bar), box(20, CAP - bar, w, CAP),
+            box(20, 312, w - 14, 312 + bar),
+        ], w  # fmt: skip
+
+    def F(self):
+        w, st, bar = self.width * 0.76, self.stem, self.bar
+        return [box(0, 0, st, CAP), box(20, CAP - bar, w, CAP), box(20, 290, w - 14, 290 + bar)], w
+
+    def T(self):
+        w, st = self.width * 0.91, self.stem
+        return [box((w - st) / 2, 0, (w + st) / 2, CAP - 20), box(0, CAP - self.bar, w, CAP)], w
+
+    def N(self):
+        w, st = self.width + 8, self.stem * 0.93
+        k = self.stem * (0.97 if not self.wide else 1.12)
+        slant = path((0, CAP), (k, CAP), (w, 0), (w - k, 0))
+        return [box(0, 0, st, CAP), box(w - st, 0, w, CAP), solid(slant)], w
+
+    def M(self):
+        st, k = self.stem * 0.92, self.stem * (0.98 if not self.wide else 1.1)
+        w = self.width * 1.0 + (128 if not self.wide else 130)
+        foot, m = self.stem * 0.40, w / 2
+        left = solid(path((0, CAP), (k, CAP), (m + foot, 0), (m - foot, 0)))
+        return [box(0, 0, st, CAP), box(w - st, 0, w, CAP), left, *mirror([left], m)], w
+
+    def V(self):
+        w, k = self.width + 34 * self.scale, self.stem * 1.05
+        tip = self.stem * 1.2
+        inside, _ = self.diagonal(w, k, tip)
+        m = w / 2
+        return [
+            path(
+                (m - tip / 2, 0),
+                (m + tip / 2, 0),
+                (w, CAP),
+                (w - k, CAP),
+                (m, inside),
+                (k, CAP),
+                (0, CAP),
+            )
+        ], w
+
+    def A(self):
+        w, k = self.width + 38 * self.scale, self.stem * 1.02
+        tip, m = self.stem * 1.2, w / 2
+        _, lean = self.diagonal(w, k, tip)
+        low, high = 124, 124 + self.bar * 0.9
+        peak = CAP - (150 if not self.wide else 190)
+        shape = path(
+            (0, 0), (k, 0), (k + low * lean, low), (w - k - low * lean, low), (w - k, 0), (w, 0),
+            (m + tip / 2, CAP), (m - tip / 2, CAP),
+        )  # fmt: skip
+        x = k + high * lean
+        flat = 10 if not self.wide else 12
+        return [
+            solid(shape),
+            hole(path((x, high), (w - x, high), (m + flat, peak), (m - flat, peak))),
+        ], w
+
+    def W(self):
+        w, k = self.width * 1.62, self.stem * (0.94 if not self.wide else 0.98)
+        tip, half = self.stem * 1.02, self.width * 1.62 / 2 + self.stem * 0.40
+        inside, _ = self.diagonal(half, k, tip)
+        m = half / 2
+        left = path(
+            (m - tip / 2, 0),
+            (m + tip / 2, 0),
+            (half, CAP),
+            (half - k, CAP),
+            (m, inside),
+            (k, CAP),
+            (0, CAP),
+        )
+        return [left, *mirror([left], w / 2)], w
+
+    def X(self):
+        w, k = self.width + 26 * self.scale, self.stem * (1.08 if not self.wide else 1.18)
+        stroke = solid(path((0, 0), (k, 0), (w - 8, CAP), (w - 8 - k, CAP)))
+        return [stroke, *mirror([stroke], w / 2)], w
+
+    def Y(self):
+        w, st, k = self.width + 30 * self.scale, self.stem, self.stem * 1.06
+        m = w / 2
+        drop = 275
+        lean = (m - st / 2) / (CAP - drop)
+        inside = CAP - (m - k) / lean
+        return [
+            path((m - st / 2, 0), (m + st / 2, 0), (m + st / 2, drop), (w, CAP), (w - k, CAP), (m, inside),
+                 (k, CAP), (0, CAP), (m - st / 2, drop))
+        ], w  # fmt: skip
+
+    def Z(self):
+        w, bar, k = self.width * 0.88, self.bar, self.stem * (1.08 if not self.wide else 1.3)
+        return [
+            path((0, 0), (w, 0), (w, bar), (k, bar), (w, CAP - bar), (w, CAP), (8, CAP), (8, CAP - bar),
+                 (w - k, CAP - bar), (0, bar))
+        ], w  # fmt: skip
+
+    def K(self):
+        w, st, k = (
+            self.width + 22 * self.scale,
+            self.stem,
+            self.stem * (1.08 if not self.wide else 1.22),
+        )
+        arm = path((st - 20, 262), (st - 20, 262 + 205), (w - 10 - k, CAP), (w - 10, CAP))
+        # The leg starts on the middle line of the arm.
+        along = 0.30
+        x = st - 20 + (w - 10 - k / 2 - st + 20) * along
+        y = 365 + (CAP - 365) * along
+        leg = path((w - k, 0), (w, 0), (x + k * 0.46, y), (x - k * 0.46, y))
+        return [box(0, 0, st, CAP), solid(arm), solid(leg)], w
+
+    # Round letters
+
+    def O(self):
+        return self.ring(self.width), self.width
+
+    def Q(self):
+        w, st = self.width, self.stem
+        tail = path(
+            (w * 0.50, 50), (w * 0.50 + st * 0.9, 50), (w + 14, -112), (w + 14 - st * 0.95, -112)
+        )
+        return [*self.ring(w), solid(tail)], w
+
+    def C(self):
+        w = self.width - 6
+        return [solid(self.open_ring(w, 468, 270))], w
+
+    def G(self):
+        w, st, bar = self.width, self.stem, self.bar
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        low, high = -OVER, CAP + OVER
+        shelf, lip = 402, w * 0.52
+        return [
+            solid(path(
+                (w, 482), (w, high, ry, rx), (0, high, rx, ry), (0, low, ry, rx), (w, low, rx, ry),
+                (w, shelf), (lip, shelf), (lip, shelf - bar * 0.88), (w - st, shelf - bar * 0.88),
+                (w - st, low + bar, min(iy, 110), ix), (st, low + bar, ix, iy), (st, high - bar, iy, ix),
+                (w - st, high - bar, ix, iy), (w - st, 482),
+            ))
+        ], w  # fmt: skip
+
+    def U(self):
+        w, st, low = self.width, self.stem, -OVER
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        return [
+            path((0, CAP), (0, low, ry, rx), (w, low, rx, ry), (w, CAP), (w - st, CAP),
+                 (w - st, low + self.bar, iy, ix), (st, low + self.bar, ix, iy), (st, CAP))
+        ], w  # fmt: skip
+
+    def J(self):
+        w, st, low = self.width * 0.9, self.stem, -OVER
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        return [
+            path((0, 232), (0, low, ry, rx), (w, low, rx, ry), (w, CAP), (w - st, CAP),
+                 (w - st, low + self.bar, iy, ix), (st, low + self.bar, ix, min(iy, 90)), (st, 232))
+        ], w  # fmt: skip
+
+    def D(self):
+        w, st, bar = self.width, self.stem, self.bar
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        right = (0, 1, 1, 0)
+        return [
+            pill(0, 0, w, CAP, rx, ry, right),
+            hole(pill(st, bar, w - st, CAP - bar, ix * 1.1, iy, right)),
+        ], w
+
+    def bowl(self, w, low, left=0):
+        """The upper half of P and R."""
+        st, bar = self.stem, self.bar * 0.97
+        rx, _ = self.outer(w)
+        ix, _ = self.inner(w)
+        right = (0, 1, 1, 0)
+        return [
+            pill(left, low, w, CAP, rx, 200, right),
+            hole(
+                pill(st, low + bar, w - st, CAP - bar, ix * 1.1, 72 if not self.wide else 86, right)
+            ),
+        ]
+
+    def P(self):
+        w = self.width - 12
+        return [box(0, 0, self.stem, CAP), *self.bowl(w, 264)], w
+
+    def R(self):
+        w, st, k = self.width, self.stem, self.stem * 1.03
+        leg = path((w + 10 - k, 0), (w + 10, 0), (w * 0.44 + k, 340), (w * 0.44, 340))
+        return [box(0, 0, st, CAP), *self.bowl(w - 8, 290), solid(leg)], w + 10
+
+    def stack(self, w, corners, small=12, mid=378):
+        """B and 8: two bowls, one on the other."""
+        st, bar = self.stem, self.bar * 0.93
+        rx, _ = self.outer(w)
+        ix, _ = self.inner(w)
+        over = OVER if corners[0] else 0
+        left = small if corners[0] else 0
+        tall = 0.40
+        grow = 1 if corners[0] else 1.1
+        return [
+            pill(0, -over, w, mid + 34, rx, w * tall if not self.wide else 205, corners),
+            pill(
+                left,
+                mid - 34,
+                w - small,
+                CAP + over,
+                rx * 0.97,
+                w * tall if not self.wide else 200,
+                corners,
+            ),
+            hole(pill(st, bar - over, w - st, mid - bar / 2, ix * grow, 74, corners)),
+            hole(
+                pill(
+                    st + left * 0.5,
+                    mid + bar / 2,
+                    w - st - small * 0.5,
+                    CAP + over - bar,
+                    ix * grow,
+                    70,
+                    corners,
+                )
+            ),
+        ]
+
+    def B(self):
+        w = self.width
+        return self.stack(w, (0, 1, 1, 0)), w
+
+    def S(self, w=None):
+        w, st, bar = w or self.width - 4, self.stem, self.bar
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        low, high, mid = -OVER, CAP + OVER, CAP / 2
+        slope = 0.50 if not self.wide else 0.20
+        thick = self.bar * (1.42 if not self.wide else 1.10)
+        a = mid + slope * w / 2 - thick / 2
+        b = a - slope * (w - st)
+        c, d = CAP - b, CAP - a
+        turn, flow = (135, 150) if not self.wide else (150, 190)
+        small, run = (62, 84) if not self.wide else (62, 130)
+        return [
+            solid(path(
+                (w, 508), (w, high, ry, rx), (0, high, rx, ry), (0, a, turn, flow), (w - st, b, run, small),
+                (w - st, low + bar, min(iy, 62), ix), (st, low + bar, ix, min(iy, 74)), (st, CAP - 508),
+                (0, CAP - 508), (0, low, ry, rx), (w, low, rx, ry), (w, d, turn, flow), (st, c, run, small),
+                (st, high - bar, min(iy, 62), ix), (w - st, high - bar, ix, min(iy, 74)), (w - st, 508),
+            ))
+        ], w  # fmt: skip
+
+    # Figures, all of one width except 1
+
+    @property
+    def figure(self):
+        return self.width - 10
+
+    def zero(self):
+        return self.ring(self.figure), self.figure
+
+    def one(self):
+        st = self.stem
+        w = st + 92 * (1.0 if not self.wide else 1.25)
+        return [
+            path((w - st, 0), (w, 0), (w, CAP), (w - st * 0.86, CAP), (0, CAP - 92), (0, CAP - 92 - 128),
+                 (w - st, CAP - 138))
+        ], w  # fmt: skip
+
+    def two(self):
+        w, st, bar, high = self.figure, self.stem, self.bar, CAP + OVER
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        knee = 455 if not self.wide else 430
+        return [
+            solid(path(
+                (0, 0), (w, 0), (w, bar), (st * 1.12, bar), (w, knee, 210, 90), (w, high, ry * 0.9, rx),
+                (0, high, rx, ry), (0, 490), (st, 490), (st, high - bar, min(iy, 74), ix),
+                (w - st, high - bar, ix, min(iy, 62)), (w - st, knee - 10, 50, 120), (0, bar * 1.08),
+            ))
+        ], w  # fmt: skip
+
+    def three(self):
+        w, st, bar, mid = self.figure, self.stem, self.bar * 0.95, 380
+        rx, _ = self.outer(w)
+        ix, _ = self.inner(w)
+        low, high, stub = -OVER, CAP + OVER, w * 0.30
+        r = 176 if not self.wide else 200
+        bottom = path(
+            (0, 226), (0, low, r, rx), (w, low, rx, r), (w, mid + 36, r, rx), (stub, mid + 36),
+            (stub, mid - bar / 2), (w - st, mid - bar / 2, ix, 72), (w - st, low + bar, 72, ix),
+            (st, low + bar, ix, 72), (st, 226),
+        )  # fmt: skip
+        s = w - 10
+        top = path(
+            (4, 512), (4, high, r, rx * 0.97), (s, high, rx * 0.97, r), (s, mid - 36, r, rx * 0.97),
+            (stub, mid - 36), (stub, mid + bar / 2), (s - st + 4, mid + bar / 2, ix, 68),
+            (s - st + 4, high - bar, 68, ix), (st + 4, high - bar, ix, 68), (st + 4, 512),
+        )  # fmt: skip
+        return [solid(bottom), solid(top)], w
+
+    def four(self):
+        w, st, bar = self.figure + 14, self.stem, self.bar * 0.95
+        post, base = w - 34 - st, 138
+        k, top = st * 1.02, post - st * 0.30
+        peak = base + bar + (post - k) * (CAP - base - bar) / top
+        return [
+            box(post, 0, post + st, CAP), box(0, base, w, base + bar),
+            solid(path((0, base), (post + 30, base), (post + 30, CAP), (top, CAP), (0, base + bar))),
+            hole(path((k, base + bar), (post, base + bar), (post, peak))),
+        ], w  # fmt: skip
+
+    def five(self):
+        w, st, bar = self.figure, self.stem, self.bar
+        rx, ry = self.outer(w)
+        ix, _ = self.inner(w)
+        low, top = -OVER, 478
+        return [
+            solid(path(
+                (w - 16, CAP), (10, CAP), (10, 300), (st, 300), (st, top - bar, 40, ix),
+                (w - st, top - bar, ix, 74), (w - st, low + bar, 74, ix), (st, low + bar, ix, 74), (st, 226),
+                (0, 226), (0, low, ry * 0.94, rx), (w, low, rx, ry), (w, top, ry * 0.94, rx * 0.86),
+                (10 + st * 0.92, top), (10 + st * 0.92, CAP - bar), (w - 16, CAP - bar),
+            ))
+        ], w  # fmt: skip
+
+    def six(self):
+        w, st, bar = self.figure, self.stem, self.bar
+        (rx, ry), (ix, iy) = self.outer(w), self.inner(w)
+        low, high, top = -OVER, CAP + OVER, 462
+        return [
+            solid(path(
+                (w, 528), (w, high, ry, rx), (0, high, rx, ry), (0, low, ry, rx), (w, low, rx, ry),
+                (w, top, ry * 0.94, rx), (st, top), (st, high - bar, min(iy, 74), ix),
+                (w - st, high - bar, ix, min(iy, 74)), (w - st, 528),
+            )),
+            hole(pill(st, low + bar, w - st, top - bar * 0.95, ix, min(iy, 92))),
+        ], w  # fmt: skip
+
+    def seven(self):
+        w, bar, k = self.width * 0.9, self.bar, self.stem * 1.05
+        foot = w * 0.20
+        return [
+            solid(path((foot, 0), (foot + k, 0), (w, CAP - bar * 1.05), (w, CAP), (0, CAP), (0, CAP - bar),
+                       (w - k * 1.03, CAP - bar)))
+        ], w  # fmt: skip
+
+    def eight(self):
+        return self.stack(self.figure, (1, 1, 1, 1)), self.figure
+
+    def nine(self):
+        contours, w = self.six()
+        return half_turn(contours, w, CAP), w
+
+    # Marks. Each sits with its lowest point at 0 and its middle at 0.
+
+    @property
+    def spread(self):
+        return 1.0 if not self.wide else 1.22
+
+    def acute(self):
+        s = self.spread
+        return [path((-75 * s, 0), (11 * s, 0), (80 * s, 118), (-38 * s, 118))]
+
+    def grave(self):
+        return mirror(self.acute(), 0)
+
+    def circumflex(self):
+        s, w, high, tip = self.spread, 122, 104, 47
+        return [
+            path(
+                (-w * s, 0),
+                (-28 * s, 0),
+                (0, 46),
+                (28 * s, 0),
+                (w * s, 0),
+                (tip * s, high),
+                (-tip * s, high),
+            )
+        ]
+
+    def caron(self):
+        return [turned([(x, 104 - y, k, m) for x, y, k, m in c]) for c in self.circumflex()]
+
+    def breve(self):
+        w, t, high = 112 * self.spread, 54 * self.spread, 88
+        return [
+            path((-w, high), (-w, 0, 72, w * 0.9), (w, 0, w * 0.9, 72), (w, high), (w - t, high),
+                 (w - t, 48, 34, (w - t) * 0.9), (t - w, 48, (w - t) * 0.9, 34), (t - w, high))
+        ]  # fmt: skip
+
+    def tilde(self):
+        """One band with two bends, its ends cut upright."""
+        w, t = 114 * self.spread, 60
+        bend, pull = w * 0.50, w * 0.24
+        points = [(-w, 2), (-bend, 34), (bend, 0), (w, 32)]
+        flow = []
+        for (ax, ay), (bx, by) in pairwise(points):
+            out = pull * (0.4 if ax == -w else 1.3)
+            back = pull * (0.4 if bx == w else 1.3)
+            lift = 20 if ax == -w else 0
+            sink = 20 if bx == w else 0
+            flow.append(((ax + out, ay + lift), (bx - back, by - sink), (bx, by)))
+        low = [(-w, 2, "line", False)]
+        for a, b, c in flow:
+            low += [(*a, "offcurve", False), (*b, "offcurve", False), (*c, "curve", c[0] != w)]
+        high = [
+            (x, y + t, "line", False) if k == "line" else (x, y + t, k, m)
+            for x, y, k, m in turned(low)
+        ]
+        high[0] = (w, 32 + t, "line", False)
+        return [solid(low + high[:-1] + [(-w, 2 + t, "curve", False)])]
+
+    def hook(self):
+        """The hook above, as in Ả."""
+        s, t, high = self.spread, 50, 132
+        w = 62 * s
+        return [
+            solid(path(
+                (-w, high - t), (-w, high), (w, high, w, 46), (w, 36, 46, w * 0.9), (26 * s, 36), (26 * s, 0),
+                (-28 * s, 0), (-28 * s, 78), (w - 54 * s, 78, 12, 2), (w - 54 * s, high - t, 2, 12),
+            ))
+        ]  # fmt: skip
+
+    def dot(self):
+        w = 64 * (1.0 if not self.wide else 1.15)
+        return [pill(-w, 0, w, 122, 30)]
+
+    def dieresis(self):
+        half, gap = 50 * self.spread, 72 * self.spread
+        one = pill(-half, 0, half, 104, 26)
+        return [*move([one], -gap), *move([one], gap)]
+
+    def horn(self, right, round_letter):
+        """Joined to the upper right of O and U."""
+        s = 1.0 if not self.wide else 1.2
+        reach, rise, t = 84 * s, 58, 66 * s
+        low = CAP - 128 if round_letter else CAP - 92
+        high = low + 92
+        start = right - self.stem * 0.6
+        return solid(path(
+            (start, low), (right + reach, low, 78, 84), (right + reach, CAP + rise), (right + reach - t, CAP + rise),
+            (right + reach - t, high), (start, high),
+        ))  # fmt: skip
+
+
+# --- Accented letters -------------------------------------------------------------------------
+
+ABOVE = {
+    "\u0301": "acute", "\u0300": "grave", "\u0302": "circumflex", "\u0306": "breve",
+    "\u0303": "tilde", "\u0309": "hook", "\u0308": "dieresis", "\u030c": "caron",
+}  # fmt: skip
+CLEAR = 32  # between a letter and its mark
+NEST = 20  # between two marks
+
+
+def accented(sign: Sign, letter: str):
+    """Contours and width of a letter with marks; the letter keeps its own width."""
+    base, *marks = unicodedata.normalize("NFD", letter)
+    contours, width = getattr(sign, base)()
+    contours = list(contours)
+    middle = width / 2
+    if base in "EFLR":
+        middle = width * 0.5 + 4
+    advance = width
+    if "\u031b" in marks:
+        marks.remove("\u031b")
+        contours.append(sign.horn(width, base == "O"))
+        advance += 58 * (1.0 if not sign.wide else 1.2)
+    if "\u0323" in marks:
+        marks.remove("\u0323")
+        under = OVER if base in "OU" else 0
+        contours += move(sign.dot(), middle, -44 - 122 - under)
+    top = CAP + CLEAR + (6 if base in "OCGQ" else 0)
+    hat = next((m for m in marks if m in "\u0302\u0306"), None)
+    tone = next((m for m in marks if m != hat), None)
+    if hat:
+        contours += move(getattr(sign, ABOVE[hat])(), middle, top)
+    if tone:
+        shape, x, y = getattr(sign, ABOVE[tone])(), middle, top
+        if hat == "\u0302" and tone in "\u0301\u0300\u0309":
+            # Beside the tip of the circumflex, which stays over the middle of the letter.
+            side = -1 if tone == "\u0300" else 1
+            shift = 160 if tone != "\u0309" else 132
+            x, y = middle + side * shift * sign.spread, top + (84 if tone != "\u0309" else 58)
+        elif hat:
+            y = top + (104 + NEST if hat == "\u0302" else 88 + 17)
+        contours += move(shape, x, y)
+    return contours, advance
+
+
+def d_bar(sign: Sign):
+    contours, w = sign.D()
+    return [*contours, box(-46 * sign.spread, 318, sign.stem + 62 * sign.spread, 318 + 92)], w
+
+
+# --- Punctuation and signs --------------------------------------------------------------------
+
+
+def signs(sign: Sign) -> dict:
+    """{character: (contours, width, side space)}"""
+    st, bar, s = sign.stem, sign.bar, sign.spread
+    thin = bar * 0.86  # strokes of signs
+    dot = 142 if not sign.wide else 154
+    gap = sign.gap
+    out = {}
+
+    def add(chars, contours, width, side=gap):
+        out[chars] = (contours, width, side)
+
+    point = box(0, 0, dot, dot - 4)
+    comma = path(
+        (0, dot - 4),
+        (0, 0),
+        (dot * 0.42, 0),
+        (dot * 0.10, -106),
+        (dot * 0.56, -106),
+        (dot, 10),
+        (dot, dot - 4),
+    )
+    add(".", [point], dot)
+    add(",", [solid(comma)], dot)
+    add(":", [point, *move([point], 0, 372)], dot)
+    add(";", [solid(comma), *move([point], 0, 372)], dot)
+    add("…", [c for i in range(3) for c in move([point], i * (dot + 62))], 3 * dot + 124)
+    add("·•", move([pill(0, 0, dot * 1.1, dot * 1.1, 42)], 0, CAP / 2 - dot * 0.55), dot * 1.1)
+    bang = path((dot * 0.17, 218), (dot * 0.83, 218), (dot + 8, CAP), (-8, CAP))
+    add("!", [point, solid(bang)], dot)
+
+    w = sign.width * 0.94
+    (rx, ry), (ix, iy) = sign.outer(w), sign.inner(w)
+    high, neck = CAP + OVER, w * 0.5 - st * 0.5
+    question = path(
+        (0, 500), (0, high, ry, rx), (w, high, rx, ry), (w, 330, ry * 0.9, rx * 0.5), (neck + st * 0.96, 330),
+        (neck + st * 0.96, 218), (neck, 218), (neck, 330 + bar), (w - st, 330 + bar, ix, 58),
+        (w - st, high - bar, min(iy, 62), ix), (st, high - bar, ix, min(iy, 74)), (st, 500),
+    )  # fmt: skip
+    add("?", [solid(question), *move([point], neck + st * 0.48 - dot / 2)], w, 22)
+
+    for chars, width in (("-\u2010\u2011", 190 * s), ("–", 330 * s), ("—", 560 * s)):
+        add(chars, [box(0, 306, width, 306 + 104)], width, 26)
+    add("_", [box(0, -150, 400 * s, -150 + 80)], 400 * s, 0)
+
+    # Brackets
+    w = 214 * s
+    curve = path(
+        (w, CAP + 40), (0, CAP + 40, w * 0.72, 220), (0, -110, 220, w * 0.72), (w, -110), (w, -110 + 88, ),
+        (st * 0.94, -110 + 88, w * 0.36, 170), (st * 0.94, CAP + 40 - 88, 170, w * 0.36), (w, CAP + 40 - 88),
+    )  # fmt: skip
+    square = path(
+        (0, -110),
+        (w, -110),
+        (w, -18),
+        (st * 0.9, -18),
+        (st * 0.9, CAP - 52),
+        (w, CAP - 52),
+        (w, CAP + 40),
+        (0, CAP + 40),
+    )
+    b = w + 26
+    hang, mid = b * 0.26, 318
+    arm = hang + st * 0.84
+    curly = path(
+        (b, -110), (b, -22), (arm, -22, 60, 50), (arm, mid, 90, 40), (arm - 40, mid), (arm, mid, 40, 90),
+        (arm, CAP - 48, 50, 60), (b, CAP - 48), (b, CAP + 40), (hang, CAP + 40, 90, 110),
+        (hang, mid + 46, 60, 50), (0, mid + 46), (0, mid - 46), (hang, mid - 46, 50, 60), (hang, -110, 110, 90),
+    )  # fmt: skip
+    for left, right, shape, width in (
+        ("(", ")", curve, w),
+        ("[", "]", square, w),
+        ("{", "}", curly, b),
+    ):
+        shape = solid(shape)
+        add(left, [shape], width, 28)
+        add(right, mirror([shape], width / 2), width, 28)
+    lean = 250 * s
+    slash = solid(path((0, -60), (104 * s, -60), (lean + 104 * s, CAP + 40), (lean, CAP + 40)))
+    add("/", [slash], lean + 104 * s, 8)
+    add("\\", mirror([slash], (lean + 104 * s) / 2), lean + 104 * s, 8)
+    add("|", [box(0, -110, 92, CAP + 40)], 92, 50)
+
+    # Quotes
+    q = dot * 0.86
+    tick = solid(path((q * 0.14, CAP - 250), (q * 0.86, CAP - 250), (q, CAP), (0, CAP)))
+    close = solid(
+        path(
+            (0, CAP),
+            (0, CAP - 118),
+            (q * 0.42, CAP - 118),
+            (q * 0.08, CAP - 232),
+            (q * 0.56, CAP - 232),
+            (q, CAP - 106),
+            (q, CAP),
+        )
+    )
+    open_ = half_turn([close], q, 2 * CAP - 232)[0]
+    step = q + 44 * s
+    for one, two, shape in (("'", '"', tick), ("’", "”", close), ("‘", "“", open_)):
+        add(one, [shape], q, 26)
+        add(two, [shape, *move([shape], step)], q + step, 26)
+    low = move([close], 0, -CAP + dot - 4)
+    add("‚", low, q, 26)
+    add("„", [*low, *move(low, step)], q + step, 26)
+    g, h, t = 176 * s, 380, 108 * s
+    chevron = solid(
+        path(
+            (0, 358),
+            (g - t, 358 + h / 2),
+            (g, 358 + h / 2),
+            (t, 358),
+            (g, 358 - h / 2),
+            (g - t, 358 - h / 2),
+        )
+    )
+    add("‹", [chevron], g, 24)
+    add("›", mirror([chevron], g / 2), g, 24)
+    add("«", [chevron, *move([chevron], g * 0.92)], g * 1.92, 24)
+    add("»", mirror([chevron, *move([chevron], g * 0.92)], g * 0.96), g * 1.92, 24)
+
+    # Arithmetic, on the middle of the capitals
+    w, c = sign.figure, CAP / 2
+    half = w / 2
+    add(
+        "+",
+        [
+            box(0, c - thin / 2, w, c + thin / 2),
+            box(half - thin * 0.56, c - 195, half + thin * 0.56, c + 195),
+        ],
+        w,
+        30,
+    )
+    add("−", [box(0, c - thin / 2, w, c + thin / 2)], w, 30)
+    add("=", [box(0, c + 44, w, c + 44 + thin), box(0, c - 44 - thin, w, c - 44)], w, 30)
+    cross = box(half - 225, c - thin * 0.54, half + 225, c + thin * 0.54)
+    add("×", [*rotate([cross], 45, half, c), *rotate([cross], -45, half, c)], w, 30)
+    add(
+        "÷",
+        [
+            box(0, c - thin / 2, w, c + thin / 2),
+            box(half - 62, c + 104, half + 62, c + 222),
+            box(half - 62, c - 222, half + 62, c - 104),
+        ],
+        w,
+        30,
+    )
+    less = solid(
+        path(
+            (0, c - 52),
+            (w, c - 220),
+            (w, c - 98),
+            (w * 0.36, c),
+            (w, c + 98),
+            (w, c + 220),
+            (0, c + 52),
+        )
+    )
+    add("<", [less], w, 30)
+    add(">", mirror([less], half), w, 30)
+    wave = [
+        [(x * 1.55 + half, y * 1.25 + c - 48, k, m) for x, y, k, m in contour]
+        for contour in sign.tilde()
+    ]
+    add("~", wave, w, 30)
+    peak = solid(
+        path(
+            (0, CAP - 250),
+            (118 * s, CAP - 250),
+            (half, CAP - 120),
+            (w - 118 * s, CAP - 250),
+            (w, CAP - 250),
+            (half + 62 * s, CAP),
+            (half - 62 * s, CAP),
+        )
+    )
+    add("^", [peak], w, 30)
+
+    spoke = 196
+    ray = box(190 - 46, CAP - spoke, 190 + 46, CAP)
+    add(
+        "*",
+        [p for d in (0, 72, 144, 216, 288) for p in rotate([ray], d, 190, CAP - spoke)],
+        380,
+        14,
+    )
+
+    o, t = 246 * s, 74 * s
+    small = [
+        solid(pill(0, 0, o, 338, o * 0.47, 132)),
+        hole(pill(t, 70, o - t, 268, (o - 2 * t) * 0.49, 58)),
+    ]
+    p = o * 2 + 78 * s
+    bar_ = solid(
+        path(
+            (p * 0.5 - 150 * s, -OVER),
+            (p * 0.5 - 62 * s, -OVER),
+            (p * 0.5 + 150 * s, CAP + OVER),
+            (p * 0.5 + 62 * s, CAP + OVER),
+        )
+    )
+    add("%", [*move(small, 0, CAP + OVER - 338), *move(small, p - o, -OVER), bar_], p, 24)
+    d = 232 * s
+    add(
+        "°",
+        [
+            solid(pill(0, CAP - 222, d, CAP + OVER, d * 0.48, 112)),
+            hole(pill(66 * s, CAP - 158, d - 66 * s, CAP - 54, (d - 132 * s) * 0.49, 50)),
+        ],
+        d,
+        22,
+    )
+
+    w = 470 * s
+    up = solid(path((70 * s, 0), (168 * s, 0), (226 * s, CAP), (128 * s, CAP)))
+    add(
+        "#",
+        [up, *move([up], 172 * s), box(0, 176, w - 16, 176 + 92), box(16, 462, w, 462 + 92)],
+        w,
+        20,
+    )
+
+    body, w = sign.S()
+    add(
+        "$",
+        [
+            *body,
+            box(w / 2 - 46, CAP - 20, w / 2 + 46, CAP + 88),
+            box(w / 2 - 46, -88, w / 2 + 46, 20),
+        ],
+        w,
+        25,
+    )
+    body, w = sign.C()
+    add(
+        "€",
+        [
+            *move(body, 52 * s),
+            box(0, 400, w * 0.62 + 52 * s, 400 + 76),
+            box(0, 262, w * 0.58 + 52 * s, 262 + 76),
+        ],
+        w + 52 * s,
+        18,
+    )
+
+    # đồng: a small d with its bar, and a line below
+    w = sign.width * 0.86
+    dong_top = 500
+    ring = [
+        solid(pill(0, 90, w, 90 + dong_top - 60, *[v * 0.9 for v in sign.outer(w)], (1, 0, 0, 1))),
+        hole(
+            pill(
+                st * 0.9,
+                90 + bar * 0.84,
+                w - st * 0.9,
+                90 + dong_top - 60 - bar * 0.84,
+                sign.inner(w)[0],
+                72,
+            )
+        ),
+    ]
+    stem_ = box(w - st * 0.9, 90, w, CAP)
+    add(
+        "₫",
+        [*ring, stem_, box(w * 0.46, 586, w + 62 * s, 586 + 74), box(0, -62, w, 20)],
+        w + 30 * s,
+        22,
+    )
+
+    # Ampersand
+    w = sign.width * (1.34 if not sign.wide else 1.2)
+    lower, upper = w * 0.86, w * 0.70
+    dx = (lower - upper) / 2
+    amp = [
+        solid(pill(0, -OVER, lower, 430, lower * 0.47, 190)),
+        hole(pill(st * 0.84, bar * 0.9 - OVER, lower - st * 0.84, 430 - bar * 0.9, (lower - 1.68 * st) * 0.49, 78)),
+        solid(pill(dx, 352, dx + upper, CAP + OVER, upper * 0.47, 176)),
+        hole(pill(dx + st * 0.78, 352 + bar * 0.86, dx + upper - st * 0.78, CAP + OVER - bar * 0.84, (upper - 1.56 * st) * 0.49, 62)),
+        solid(path((w + 26 - st * 1.02, 0), (w + 26, 0), (dx + st * 0.92, 412), (dx + st * 0.1, 360))),
+        solid(path((lower - st * 0.9, 120), (lower * 0.99, 90), (w + 20, 330), (w + 20 - st * 0.78, 330))),
+        # Closes the corner of the lower bowl above the leg.
+        solid(path((dx + st * 0.6, 400), (lower * 0.74, 130), (lower - st * 0.5, 130), (lower - st * 0.5, 340), (lower * 0.6, 400))),
+    ]  # fmt: skip
+    add("&", amp, w + 20, 20)
+
+    # At
+    w, t = 690 * s, 74 * s
+    low, high = -96, CAP + 4
+    r = w * 0.40
+    a0, a1 = w * 0.265, w * 0.735
+    at = [
+        solid(path(
+            (w * 0.80, low), (w * 0.80, low + 76), (t, low + 76, r * 0.8, 200), (t, high - 76, 200, r * 0.8),
+            (w - t, high - 76, r * 0.8, 200), (w - t, 128, 70, 18 * s), (a1, 128, 8 * s, 30), (a1, 540), (a1 - 88 * s, 540),
+            (a1 - 88 * s, 48, 70, 50 * s), (w, 48, 110 * s, 190), (w, high, 260, r), (0, high, r, 260), (0, low, 260, r),
+        )),
+        solid(pill(a0, 118, a1 - 20, 540, (a1 - a0) * 0.42, 160, (1, 0, 0, 1))),
+        hole(pill(a0 + 96 * s, 206, a1 - 88 * s, 452, (a1 - a0 - 184 * s) * 0.49, 74)),
+    ]  # fmt: skip
+    add("@", at, w, 24)
+
+    # Number sign of Vietnamese and French papers
+    body, w = sign.N()
+    o = 236 * s
+    ring = [
+        solid(pill(0, 0, o, 330, o * 0.47, 128)),
+        hole(pill(76 * s, 74, o - 76 * s, 256, (o - 152 * s) * 0.49, 54)),
+    ]
+    add(
+        "№",
+        [*body, *move(ring, w + 44, CAP + OVER - 330), box(w + 44, 268, w + 44 + o, 268 + 76)],
+        w + 44 + o,
+        30,
+    )
+
+    # Arrows
+    w, t, head = 560 * s, 112, 218
+    east = [solid(path((0, c - t / 2), (w - 190 * s, c - t / 2), (w - 250 * s, c - head), (w - 112 * s, c - head), (w, c), (w - 112 * s, c + head), (w - 250 * s, c + head), (w - 190 * s, c + t / 2), (0, c + t / 2)))]  # fmt: skip
+    add("→", east, w, 30)
+    add("←", mirror(east, w / 2), w, 30)
+    w, t = 430 * s, 122 * (1 if not sign.wide else 1.1)
+    m = w / 2
+    north = [solid(path((m - t / 2, 0), (m + t / 2, 0), (m + t / 2, CAP - 200), (w, CAP - 270), (w, CAP - 132), (m, CAP), (0, CAP - 132), (0, CAP - 270), (m - t / 2, CAP - 200)))]  # fmt: skip
+    add("↑", north, w, 24)
+    add("↓", half_turn(north, w, CAP), w, 24)
+    return out
+
+
+# --- Spacing ----------------------------------------------------------------------------------
+
+ROUND_LEFT, ROUND_RIGHT = set("CGOQ0689"), set("DOQ0689")
+DIAGONAL = set("AVWXY")
+FIGURES = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine"}  # fmt: skip
+
+
+def side_space(sign: Sign, letter: str):
+    gap = sign.gap
+    left = right = gap
+    if letter in ROUND_LEFT:
+        left = gap * 0.76
+    if letter in ROUND_RIGHT or letter == "B":
+        right = gap * 0.76
+    if letter in DIAGONAL:
+        left = right = 14
+    special = {
+        "C": (None, 22), "G": (None, 26), "E": (None, 22), "F": (None, 14), "L": (None, 14), "K": (None, 10),
+        "R": (None, 18), "P": (None, 16), "S": (20, 20), "T": (14, 14), "Z": (16, 16), "J": (12, None), "U": (gap * 0.94,) * 2,
+        "1": (12, None), "2": (20, 18), "3": (20, 24), "4": (10, 10), "5": (26, 24), "7": (12, 8),
+    }  # fmt: skip
+    a, b = special.get(letter, (None, None))
+    return a if a is not None else left, b if b is not None else right
+
+
+CLOSEST = 42  # where kerning stops
+DEPTH = 120  # how far into a letter white still counts
+STEPS = range(20, CAP, 30)
+
+
+def profile(contours, width, side):
+    """White from the edge of the letter's space to its ink at each height."""
+    shape = outline(contours)
+    left, right = side
+    out = ([], [])
+    for y in STEPS:
+        cut = shape.intersection(LineString([(-200, y), (width + 200, y)]))
+        if cut.is_empty:
+            out[0].append(DEPTH + 40)
+            out[1].append(DEPTH + 40)
+            continue
+        out[0].append(cut.bounds[0] + left)
+        out[1].append(width + right - cut.bounds[2])
+    return out
+
+
+def kern(first, second, normal):
+    """Bring a pair with much white between it closer to the distance of HH."""
+    gaps = [a + b for a, b in zip(first[1], second[0])]
+    near = min(gaps)
+    white = sum(min(g, near + DEPTH) for g in gaps) / len(gaps)
+    amount = -(white - normal) * 0.6
+    floor = CLOSEST - near
+    return round(min(0, max(amount, floor, -130)))
+
+
+NEAR = 17  # no two shapes in a line come closer
+
+
+def apart(glyphs, pairs, group_of):
+    """{(glyph, glyph): kerning} for pairs whose marks or corners would come too close.
+
+    `group_of` gives the kerning group of a glyph, as first and as second of a pair.
+    """
+    names = [n for n in glyphs if glyphs[n][0] and n not in ("space", "underscore")]
+    drawn = {n: outline(glyphs[n][1]) for n in names}
+    found = {}
+    for a in names:
+        left, advance = drawn[a], glyphs[a][2]
+        for b in names:
+            value = pairs.get((group_of[a][0], group_of[b][1]), 0)
+            start, right = value, drawn[b]
+            while True:
+                shift = advance + value
+                if right.bounds[0] + shift - left.bounds[2] >= NEAR:
+                    break
+                distance = left.distance(translate(right, shift))
+                if distance >= NEAR:
+                    break
+                value += max(1, math.ceil((NEAR - distance) / 2))
+            if value != start:
+                found[a, b] = value
+    return found
+
+
+# --- The font ---------------------------------------------------------------------------------
+
+TONES = ["", "\u0300", "\u0301", "\u0303", "\u0309", "\u0323"]
+VIETNAMESE = [
+    unicodedata.normalize("NFC", base + tone)
+    for base in (
+        "A",
+        "A\u0302",
+        "A\u0306",
+        "E",
+        "E\u0302",
+        "I",
+        "O",
+        "O\u0302",
+        "O\u031b",
+        "U",
+        "U\u031b",
+        "Y",
+    )
+    for tone in TONES
+]
+OTHERS = list("ÄËÏÖÜŸÑÛÎŠŽČĚŇŘ")
+HORNED = {f"uni{ord(c):04X}" for c in VIETNAMESE if "\u031b" in unicodedata.normalize("NFD", c)}
+NAMES = {
+    ".": "period", ",": "comma", ":": "colon", ";": "semicolon", "…": "ellipsis", "·•": "periodcentered",
+    "!": "exclam", "?": "question", "-\u2010\u2011": "hyphen", "–": "endash", "—": "emdash", "_": "underscore",
+    "(": "parenleft", ")": "parenright", "[": "bracketleft", "]": "bracketright", "{": "braceleft",
+    "}": "braceright", "/": "slash", "\\": "backslash", "|": "bar", "'": "quotesingle", '"': "quotedbl",
+    "’": "quoteright", "”": "quotedblright", "‘": "quoteleft", "“": "quotedblleft", "‚": "quotesinglbase",
+    "„": "quotedblbase", "‹": "guilsinglleft", "›": "guilsinglright", "«": "guillemetleft",
+    "»": "guillemetright", "+": "plus", "−": "minus", "=": "equal", "×": "multiply", "÷": "divide",
+    "<": "less", ">": "greater", "~": "asciitilde", "^": "asciicircum", "*": "asterisk", "%": "percent",
+    "°": "degree", "#": "numbersign", "$": "dollar", "€": "euro", "₫": "dong", "&": "ampersand", "@": "at",
+    "№": "numero", "→": "arrowright", "←": "arrowleft", "↑": "arrowup", "↓": "arrowdown",
+}  # fmt: skip
+
+
+def base_of(letter):
+    return "D" if letter == "Đ" else unicodedata.normalize("NFD", letter)[0]
+
+
+def glyph_name(letter):
+    return letter if letter.isascii() and letter.isalpha() else f"uni{ord(letter):04X}"
+
+
+def codes(letter):
+    """A capital also stands for its small letter: the font has no others."""
+    small = letter.lower()
+    return [ord(letter)] + ([ord(small)] if len(small) == 1 and small != letter else [])
+
+
+def draw(sign: Sign) -> dict:
+    """{name: (codes, contours shifted to their place, advance)}, and what kerning needs."""
+    glyphs, shapes = {}, {}
+
+    def put(name, unicodes, contours, width, side):
+        glyphs[name] = (unicodes, move(contours, side[0]), width + sum(side))
+
+    for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        contours, width = getattr(sign, letter)()
+        side = side_space(sign, letter)
+        shapes[letter] = profile(contours, width, side)
+        put(letter, codes(letter), contours, width, side)
+    for letter in dict.fromkeys([c for c in VIETNAMESE if not c.isascii()] + OTHERS):
+        contours, width = accented(sign, letter)
+        side = side_space(sign, base_of(letter))
+        put(glyph_name(letter), codes(letter), contours, width, side)
+    contours, width = d_bar(sign)
+    left, right = side_space(sign, "D")
+    put("Dcroat", [0x110, 0x111], contours, width, (left + 22 * sign.spread, right))
+    for figure, name in FIGURES.items():
+        contours, width = getattr(sign, name)()
+        side = side_space(sign, figure)
+        shapes[figure] = profile(contours, width, side)
+        put(name, [ord(figure)], contours, width, side)
+    # In tabular figures every one has the width of 0.
+    cell = glyphs["zero"][2]
+    for figure, name in FIGURES.items():
+        contours, width = getattr(sign, name)()
+        put(f"{name}.tf", [], contours, width, ((cell - width) / 2,) * 2)
+    for chars, (contours, width, side) in signs(sign).items():
+        put(NAMES[chars], [ord(c) for c in chars], contours, width, (side, side))
+    space = 150 * sign.scale
+    put("space", [0x20, 0xA0], [], space, (0, 0))
+    put(
+        ".notdef", [], [solid(box(0, 0, 340, CAP)), hole(box(70, 70, 270, CAP - 70))], 340, (40, 40)
+    )
+
+    straight = shapes["H"]
+    normal = sum(a + b for a, b in zip(straight[1], straight[0])) / len(STEPS)
+    pairs = {(a, b): kern(shapes[a], shapes[b], normal) for a in shapes for b in shapes}
+    return glyphs, pairs
+
+
+def members(glyph_names, letter):
+    """The glyphs kerned like `letter`."""
+    group = {FIGURES.get(letter, letter)}
+    for name in glyph_names:
+        if re.fullmatch(r"uni[0-9A-F]{4}", name) and base_of(chr(int(name[3:], 16))) == letter:
+            group.add(name)
+    return group
+
+
+def main() -> None:
+    masters = [Sign(wide=False), Sign(wide=True)]
+    drawn = [draw(sign) for sign in masters]
+    names = list(drawn[0][0])
+
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"].split(".")
+    font = GSFont()
+    font.familyName = "Vietnam UI Sign"
+    font.upm = 1000
+    font.versionMajor, font.versionMinor = int(version[0]), int(version[1]) * 10 + int(version[2])
+    font.date = datetime(2027, 1, 2)
+    font.copyright = "Copyright 2027 The Vietnam UI Fonts Project Authors (https://github.com/homielab/vietnam-ui-fonts)"
+    font.designer, font.designerURL = "HomieLab", "https://homielab.com"
+    font.manufacturer, font.manufacturerURL = "HomieLab", "https://vui.homielab.com"
+    for key, value in {
+        "Axes": [{"Name": "Width", "Tag": "wdth"}],
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+        "This license is available with a FAQ at: https://openfontlicense.org",
+        "licenseURL": "https://openfontlicense.org",
+        "description": "Capitals, figures and signs after the blue street signs of Hanoi, "
+        "part of the Vietnam UI project.",
+        "fsType": [],
+        "Use Typo Metrics": True,
+        "Don't use Production Names": True,
+    }.items():
+        font.customParameters[key] = value
+
+    top = max(
+        y for glyphs, _ in drawn for _, cs, _ in glyphs.values() for c in cs for _, y, *_ in c
+    )
+    font.masters = []
+    for name, value in (("Regular", 100), ("ExtraExpanded", 150)):
+        master = GSFontMaster()
+        master.name, master.axes = name, [value]
+        master.id = f"sign-{value}"
+        master.ascender, master.capHeight, master.xHeight, master.descender = CAP, CAP, CAP, DESCENT
+        for key, number in {
+            "typoAscender": ASCENT, "typoDescender": DESCENT, "typoLineGap": 0, "hheaAscender": ASCENT,
+            "hheaDescender": DESCENT, "hheaLineGap": 0, "winAscent": max(ASCENT, math.ceil(top)),
+            "winDescent": -DESCENT, "underlinePosition": -140, "underlineThickness": 90,
+        }.items():  # fmt: skip
+            master.customParameters[key] = number
+        master.customParameters["Axis Location"] = [{"Axis": "Width", "Location": value}]
+        font.masters.append(master)
+    for value, name in WIDTHS:
+        instance = GSInstance()
+        instance.name, instance.axes = name, [value]
+        instance.width = {100: "Medium (normal)", 125: "Expanded", 150: "Extra Expanded"}[value]
+        instance.customParameters["Axis Location"] = [{"Axis": "Width", "Location": value}]
+        font.instances.append(instance)
+
+    font.glyphs = []
+    for name in sorted(names, key=lambda n: (n != ".notdef", n)):
+        glyph = GSGlyph(name)
+        unicodes = drawn[0][0][name][0]
+        if unicodes:
+            glyph.unicodes = [f"{code:04X}" for code in unicodes]
+        glyph.category = (
+            "Separator"
+            if name == "space"
+            else "Letter"
+            if len(name) == 1 or "uni" in name
+            else "Symbol"
+        )
+        for master, (glyphs, _) in zip(font.masters, drawn):
+            layer = GSLayer()
+            layer.layerId = layer.associatedMasterId = master.id
+            _, contours, advance = glyphs[name]
+            layer.width = round(advance)
+            for contour in contours:
+                shape = GSPath()
+                shape.closed = True
+                for x, y, kind, smooth in contour:
+                    shape.nodes.append(GSNode((round(x), round(y)), kind, smooth))
+                layer.paths.append(shape)
+            glyph.layers.append(layer)
+        font.glyphs.append(glyph)
+
+    # Kerning by group: an accented letter like its base. A horn reaches too far for that.
+    pairs = [
+        {pair: value for pair, value in table.items() if min(d[1][pair] for d in drawn) <= -8}
+        for _, table in drawn
+    ]
+    group_of = {name: [None, None] for name in names}
+    for letter in {a for a, _ in drawn[0][1]}:
+        for name in members(names, letter):
+            group_of[name][1] = font.glyphs[name].leftKerningGroup = letter
+            if name not in HORNED:
+                group_of[name][0] = font.glyphs[name].rightKerningGroup = letter
+    close = [apart(glyphs, table, group_of) for (glyphs, _), table in zip(drawn, pairs)]
+    for master, table, tight in zip(font.masters, pairs, close):
+        for (a, b), value in table.items():
+            font.setKerningForPair(master.id, f"@MMK_L_{a}", f"@MMK_R_{b}", value)
+        for a, b in sorted({pair for found in close for pair in found}):
+            value = tight.get((a, b), table.get((group_of[a][0], group_of[b][1]), 0))
+            font.setKerningForPair(master.id, a, b, value)
+    print(f"{len(pairs[0])} pairs of groups, {len({p for c in close for p in c})} of glyphs")
+
+    figures = " ".join(FIGURES.values())
+    tabular = " ".join(f"{name}.tf" for name in FIGURES.values())
+    font.features.append(GSFeature("tnum", f"sub [{figures}] by [{tabular}];"))
+    font.save(str(TARGET))
+    print(f"{len(names)} glyphs, top {top:.0f}: {TARGET.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

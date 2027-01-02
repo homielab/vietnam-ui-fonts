@@ -43,6 +43,8 @@ WEIGHTS = [
     (800, "ExtraBold"),
     (900, "Black"),
 ]
+WIDTHS = [(100, "Regular"), (125, "Expanded"), (150, "ExtraExpanded")]  # of the Sign
+
 
 FACE = """@font-face {{
   font-family: '{family}';
@@ -171,6 +173,19 @@ def build_variable(family: str, italic: bool) -> None:
         instance.postscriptNameID = names.addMultilingualName(
             {"en": f"{prefix}-{style}"}, ttFont=font, mac=False
         )
+    font.save(path)
+    to_woff2(path)
+
+
+def build_sign() -> None:
+    """Vietnam UI Sign: one weight, an axis of width."""
+    path = FONTS / "variable" / "VietnamUISign[wdth].ttf"
+    fontmake("VietnamUISign", "-o", "variable", "--output-path", str(path))
+    font = TTFont(path)
+    smooth_unhinted(font)
+    widths = [{"value": value, "name": name} for value, name in WIDTHS]
+    widths[0]["flags"] = 0x2
+    buildStatTable(font, [{"tag": "wdth", "name": "Width", "values": widths}], macNames=False)
     font.save(path)
     to_woff2(path)
 
@@ -316,8 +331,10 @@ def main() -> None:
 
     with ProcessPoolExecutor(6) as pool:
         jobs = [pool.submit(build_variable, *style) for style in STYLES]
+        jobs.append(pool.submit(build_sign))
         if not options.variable:
             static = [pool.submit(build_static, *style) for style in STYLES]
+            static.append(pool.submit(build_static, "VietnamUISign", False))
             jobs += [pool.submit(finish_static, path) for job in static for path in job.result()]
         for job in jobs:
             job.result()
@@ -329,7 +346,7 @@ def main() -> None:
     css = [build_web("VietnamUIMono", italic, mono) for italic in slopes]
     (mono / "index.css").write_text("\n".join(css))
     build_serif_package(PACKAGES["VietnamUISerif"])
-    for style in STYLES:
+    for style in [*STYLES, ("VietnamUISign", False)]:
         if (FONTS / "ttf" / source_of(*style)).exists():
             shutil.rmtree(FONTS / "ttf" / source_of(*style))
     print(f"{len(list(FONTS.rglob('*.[tw]*')))} fonts in {FONTS.relative_to(ROOT)}/")

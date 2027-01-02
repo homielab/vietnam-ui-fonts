@@ -11,10 +11,14 @@ MONO_VARIABLE = sorted((FONTS / "variable").glob("VietnamUIMono*.ttf"))
 MONO_STATIC = sorted((FONTS / "ttf").glob("VietnamUIMono-*.ttf"))
 SERIF_VARIABLE = sorted((FONTS / "variable").glob("VietnamUISerif*.ttf"))
 SERIF_STATIC = sorted((FONTS / "ttf").glob("VietnamUISerif-*.ttf"))
+SIGN_VARIABLE = sorted((FONTS / "variable").glob("VietnamUISign*.ttf"))
+SIGN_STATIC = sorted((FONTS / "ttf").glob("VietnamUISign-*.ttf"))
+ALL = (VARIABLE, STATIC, MONO_VARIABLE, MONO_STATIC)
+ALL += (SERIF_VARIABLE, SERIF_STATIC, SIGN_VARIABLE, SIGN_STATIC)
 
 
 def pytest_configure():
-    if not all((VARIABLE, STATIC, MONO_VARIABLE, MONO_STATIC, SERIF_VARIABLE, SERIF_STATIC)):
+    if not all(ALL):
         pytest.exit("No fonts to test: run `uv run scripts/build.py` first", returncode=2)
 
 
