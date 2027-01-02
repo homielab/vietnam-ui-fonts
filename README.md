@@ -220,7 +220,7 @@ bun add @homielab/vietnam-ui-sign
 - Every Vietnamese letter, with two accents inside the line too; the letters of the other languages the Sans covers (Polish, Czech, Hungarian, Romanian, Turkish, Baltic, Pinyin and more); currencies, fractions, and the arrows, ticks, stars and small figures of notices and price boards. `tnum` lines up figures in prices and timetables.
 - The web file is 20 KB.
 
-The drawing is made by `scripts/draw_sign.py`; nothing is traced from a sign or another font.
+The drawing is made by `scripts/draw_sign.py`; nothing is traced from a sign or another font. `scripts/measure_sign.py` reads stems, clearances and white space back from the built font into `documentation/sign-measures.json`, the numbers behind the drawings in the docs.
 
 ## Changes from Be Vietnam Pro
 
